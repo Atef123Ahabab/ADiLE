@@ -103,7 +103,7 @@ st.caption("Ask questions in everyday English. Answers are calculated from the c
 
 with st.form("asset_query_form"):
     question = st.text_input("Your question", placeholder="Example: How many laptops are at the Johor centre?")
-    submitted = st.form_submit_button("Analyze Query", type="primary", use_container_width=True)
+    submitted = st.form_submit_button("Analyze Query", type="primary", width='stretch')
 
 st.markdown("**Try these example questions:**")
 examples = [
@@ -116,7 +116,7 @@ examples = [
 example_columns = st.columns(2)
 for index, example in enumerate(examples):
     with example_columns[index % 2]:
-        if st.button(example, key=f"example_{index}", use_container_width=True):
+        if st.button(example, key=f"example_{index}", width='stretch'):
             st.session_state["selected_question"] = example
 
 if "selected_question" in st.session_state:
@@ -149,7 +149,7 @@ if submitted:
                 st.markdown("### Supporting Evidence")
                 asset_ids = ", ".join(records["Asset ID"].astype(str).tolist())
                 st.info(f"Matching Asset IDs: {asset_ids}")
-                st.dataframe(records, use_container_width=True, hide_index=True)
+                st.dataframe(records, width='stretch', hide_index=True)
 
                 if intent == "sum":
                     st.markdown("### Calculation")
@@ -171,7 +171,7 @@ st.subheader("Asset Records Management")
 st.caption("Edit asset information below. Changes are applied to the local CSV only after you select Save Changes.")
 
 edited_df = st.data_editor(
-    df, use_container_width=True, num_rows="dynamic", hide_index=True, key="asset_editor",
+    df, width='stretch', num_rows="dynamic", hide_index=True, key="asset_editor",
     column_config={
         "Asset ID": st.column_config.TextColumn("Asset ID", required=True),
         "Asset": st.column_config.TextColumn("Asset", required=True),
@@ -183,7 +183,7 @@ edited_df = st.data_editor(
 
 save_col, download_col = st.columns(2)
 with save_col:
-    if st.button("Save Changes", type="primary", use_container_width=True):
+    if st.button("Save Changes", type="primary", width='stretch'):
         try:
             save_data(edited_df)
             st.success("Dataset successfully updated.")
@@ -197,7 +197,7 @@ with download_col:
         data=edited_df.to_csv(index=False),
         file_name="adile_assets.csv",
         mime="text/csv",
-        use_container_width=True,
+        width='stretch',
     )
 
 st.divider()
