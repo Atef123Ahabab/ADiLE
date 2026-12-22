@@ -28,6 +28,28 @@ st.markdown("""
         background: white; border: 1px solid #e2e8f0; padding: 16px; border-radius: 12px;
     }
     .small-muted { color: #64748b; font-size: 13px; }
+
+    /* Fix metric card visibility on dark backgrounds */
+    div[data-testid="stMetric"] {
+        background: white !important;
+        border: 1px solid #e2e8f0 !important;
+    }
+    div[data-testid="stMetric"] label,
+    div[data-testid="stMetricLabel"],
+    div[data-testid="stMetricLabel"] p,
+    div[data-testid="stMetricLabel"] div {
+        color: #334155 !important;
+    }
+    div[data-testid="stMetricValue"],
+    div[data-testid="stMetricValue"] div,
+    div[data-testid="stMetricValue"] p {
+        color: #0f172a !important;
+    }
+    div[data-testid="stMetricDelta"],
+    div[data-testid="stMetricDelta"] div {
+        color: #334155 !important;
+    }
+
 </style>
 """, unsafe_allow_html=True)
 
