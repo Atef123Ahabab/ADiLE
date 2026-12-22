@@ -1,0 +1,9 @@
+Asset ID,Asset,Centre,Status,Value (RM)
+A001,Laptop,Johor,Available,3000
+A002,Laptop,Johor,In use,3500
+A003,Projector,Johor,Maintenance,2200
+A004,Laptop,Kuala Lumpur,Available,4000
+A005,Projector,Kuala Lumpur,Available,2500
+A006,Printer,Kuala Lumpur,Maintenance,1800
+A007,Projector,Selangor,In use,2400
+A008,Scanner,Selangor,Available,1200
