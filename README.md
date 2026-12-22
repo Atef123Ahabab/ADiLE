@@ -31,6 +31,20 @@ ADiLE combines lightweight Natural Language Processing (NLP), TF-IDF, cosine sim
 
 ---
 
+## 🗂️ Module Map
+
+| Module | File | Responsibility | Brief requirement |
+|---|---|---|---|
+| UI layer | `app.py` | Streamlit screen: query input, results, evidence, editable table, CSV download | FR-01, FR-02, FR-03 |
+| NLP engine | `src/nlp_engine.py` | Normalization, TF-IDF intent classification, entity extraction, unsupported/unknown handling, answer computation | FR-02, FR-03, FR-04 |
+| Dataset | `data/assets.csv` | Editable local source of truth (8 fictional rows) | FR-01 |
+| Tests | `tests/test_nlp_engine.py` | 5 acceptance tests + 2 mutation tests + 1 unknown test | FR-03, FR-04 |
+| Documentation | `README.md` | Install/run, NLP pipeline, acceptance results, limitations, demo checklist | §04 criterion 4 |
+
+**Pipeline:** `question → normalize → TF-IDF intent + entity extraction → pandas filter → answer + evidence`
+
+---
+
 ## 📖 Project Overview
 
 ADiLE is an AI/NLP-powered asset query prototype designed to simplify how users retrieve information from an asset dataset.
