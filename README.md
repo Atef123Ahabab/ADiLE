@@ -2,6 +2,10 @@
 
 # ADiLE — AI-Powered Asset Query & Reporting
 
+
+**Repository:** https://github.com/Atef123Ahabab/ADiLE  
+**Live app:** https://adile-asset-ai.streamlit.app
+
 A local, evidence-backed asset query prototype that allows users to ask questions about assets in natural language and receive answers calculated directly from an editable dataset, with matching records displayed as supporting evidence.
 
 ADiLE combines lightweight Natural Language Processing (NLP), TF-IDF, cosine similarity, rule-based entity extraction, and deterministic data processing to make asset information easier to query and verify.
