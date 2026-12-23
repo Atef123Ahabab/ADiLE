@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import axios from 'axios'
+axios.defaults.headers.common['ngrok-skip-browser-warning'] = 'true'
 
 interface Asset {
   "Asset ID": string

@@ -43,6 +43,13 @@ app = FastAPI(
     lifespan=lifespan,
 )
 
+# ---- Strip /api prefix so frontend's /api/* reaches /* routes ----
+@app.middleware("http")
+async def strip_api_prefix(request, call_next):
+    if request.scope["path"].startswith("/api/"):
+        request.scope["path"] = request.scope["path"][4:]
+    return await call_next(request)
+
 # CORS
 app.add_middleware(
     CORSMiddleware,
@@ -152,3 +159,17 @@ def download_assets_csv():
     from fastapi.responses import FileResponse
     path = os.environ.get("ADILE_DATA_FILE", "data/assets.csv")
     return FileResponse(path, media_type="text/csv", filename="assets.csv")
+
+
+# ---- Serve built React frontend (frontend/dist) ----
+from fastapi.staticfiles import StaticFiles
+from fastapi.responses import FileResponse as _FR
+from pathlib import Path as _Path
+
+_frontend_dist = _Path(__file__).resolve().parent.parent / "frontend" / "dist"
+if _frontend_dist.exists():
+    app.mount("/static", StaticFiles(directory=_frontend_dist / "assets"), name="static")
+
+    @app.get("/", include_in_schema=False)
+    async def serve_index():
+        return _FR(_frontend_dist / "index.html")
