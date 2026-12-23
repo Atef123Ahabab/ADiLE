@@ -914,6 +914,128 @@ The project demonstrates how lightweight NLP can provide a practical natural-lan
 
 ---
 
+## 🤖 What is RAG Here and What It Does Not Do
+
+The RAG layer in ADiLE is a **verified** retrieval-augmented generation pipeline with a strict contract:
+
+- **Retrieve**: The top-k asset rows most similar to the user's question (TF-IDF cosine similarity).
+- **Generate**: A concise natural-language answer from Gemini (`gemini-1.5-flash`), restricted to the retrieved rows.
+- **Verify**: Every RM amount, count, and Asset ID mentioned by the LLM is compared against the deterministic pandas answer. If any check fails, the generated text is discarded and only the deterministic answer is shown.
+
+**What it does NOT do:**
+- It does **not** retrieve over documents, PDFs, or external knowledge bases — only the local `data/assets.csv`.
+- It does **not** compute numbers; the LLM is forbidden from inventing sums, counts, or IDs.
+- It does **not** replace the deterministic engine — `nlp_engine.answer_question_ai()` remains the source of truth.
+- It gracefully degrades: without `GEMINI_API_KEY`, or if retrieval returns zero rows, the app behaves exactly like the TF-IDF version.
+
+---
+
+## 🚀 Running the React + FastAPI Stack
+
+### Prerequisites
+- Python 3.11+
+- Node.js 18+ and npm
+- Optional: `GEMINI_API_KEY` for RAG + LLM fallback
+
+### 1. Start the FastAPI Backend
+```bash
+# From repo root
+cd api
+# Install deps once (or use the root venv)
+pip install fastapi uvicorn pydantic python-multipart google-generativeai scikit-learn pandas
+
+# Set optional RAG key
+export GEMINI_API_KEY="PASTE-YOUR-KEY-HERE"
+
+# Run
+uvicorn main:app --reload --port 8000
+```
+
+The API will be at `http://localhost:8000`. Interactive docs at `/docs`.
+
+### 2. Start the React Frontend
+```bash
+cd frontend
+npm install          # one-time install
+npm run dev          # Vite dev server at http://localhost:5173
+```
+
+The frontend proxies API calls to `http://localhost:8000` (configurable via `VITE_API_URL`).
+
+### 3. Combined Development (from repo root)
+```bash
+# With concurrently (install: pip install concurrently)
+make dev
+```
+This runs both servers in parallel.
+
+### Environment Variables (Backend)
+| Variable | Default | Purpose |
+|---|---|---|
+| `ADILE_DATA_FILE` | `data/assets.csv` | Path to the asset CSV |
+| `ADILE_MAX_UPLOAD_MB` | `25` | Max CSV upload size |
+| `FRONTEND_ORIGIN` | `http://localhost:5173` | CORS allowed origin |
+| `GEMINI_API_KEY` | *(unset)* | Enables RAG & LLM fallback |
+
+### Environment Variables (Frontend)
+| Variable | Default | Purpose |
+|---|---|---|
+| `VITE_API_URL` | `http://localhost:8000` | Backend base URL |
+
+---
+
+## ⚡ Scalability Notes
+
+| Concern | How ADiLE Handles It |
+|---|---|
+| **Large CSV (≥ 50k rows)** | TF-IDF vectorizer is cached keyed by a fast content hash (`_ROW_VECTOR_CACHE`). Subsequent `/rag-ask` calls skip the `fit()` step and run in O(N) per query. |
+| **Concurrent writers** | A single `threading.Lock` guards CSV writes; atomic `tempfile → replace` avoids partial files. |
+| **Pagination & filtering** | Server-side, vectorised pandas operations; default page size 50, hard cap 500. |
+| **Virtualised table** | Frontend uses `@tanstack/react-virtual` — renders only visible rows, so 100k rows stay smooth. |
+| **No database** | By design — local CSV keeps the prototype simple and portable. For production, swap `storage.py` for a real DB. |
+| **RAG cost** | One LLM call per `/rag-ask`; temperature 0.1, `max_output_tokens` low. The verify step costs ~O(k) and is negligible. |
+| **Streamlit coexistence** | The original `app.py` is unchanged and still works at `https://adile-asset-ai.streamlit.app`. |
+
+---
+
+## 🔐 Secret Handling
+
+**The API key is NEVER present in this repo, in any source file, in a test, in a log line, in a commit message, or in the README.**
+
+### Runtime Sources Only
+| Component | Reads Key From |
+|---|---|
+| Streamlit (`app.py`) | `st.secrets["GEMINI_API_KEY"]` |
+| FastAPI / CLI / tests | `os.environ.get("GEMINI_API_KEY")` |
+
+### How to Enable Locally
+Create `.streamlit/secrets.toml` (git-ignored):
+```toml
+GEMINI_API_KEY = "PASTE-YOUR-KEY-HERE"
+```
+
+### How to Enable on Streamlit Community Cloud
+1. Open your deployed app dashboard.
+2. **Manage app → Settings → Secrets**.
+3. Paste:
+   ```toml
+   GEMINI_API_KEY = "PASTE-YOUR-KEY-HERE"
+   ```
+
+### How to Enable for FastAPI
+```bash
+export GEMINI_API_KEY="PASTE-YOUR-KEY-HERE"
+uvicorn api.main:app --reload --port 8000
+```
+
+### Security Rules Enforced by This Project
+- `.streamlit/secrets.toml` and `.env*` are in `.gitignore` (enforced).
+- No test ever requires a live key; LLM calls are mocked.
+- If a key-shaped string (`AIza…` or `AQ.…`) is detected in the repo, CI will fail (add a pre-commit hook if needed).
+- Removing the key (or if the LLM call fails) **silently disables** RAG and the LLM fallback — the app behaves exactly like the deterministic TF-IDF version.
+
+---
+
 **Repository:** [Atef123Ahabab/ADiLE](https://github.com/Atef123Ahabab/ADiLE)
 
 ⭐ If you find this project interesting, consider giving the repository a star!
