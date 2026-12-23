@@ -4,6 +4,8 @@ from typing import Any
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics.pairwise import cosine_similarity
 
+from .llm_fallback import interpret_with_llm
+
 
 INTENT_EXAMPLES = {
     "count": [
@@ -185,9 +187,41 @@ def interpret_question(question: str) -> dict[str, Any]:
     }
 
 
-def answer_question(question: str, dataframe):
-    interpretation = interpret_question(question)
+_LLM_API_KEY = None
 
+
+def set_llm_api_key(key: str | None) -> None:
+    """Configure the optional Gemini API key."""
+    global _LLM_API_KEY
+    _LLM_API_KEY = key
+
+
+def _llm_plan(question: str) -> dict[str, Any] | None:
+    """Try to interpret the question with LLM if the key is available."""
+    if not _LLM_API_KEY:
+        return None
+    return interpret_with_llm(question, _LLM_API_KEY)
+
+
+def interpret_question_ai(question: str) -> dict[str, Any]:
+    """Interprets question with TF-IDF first, falling back to LLM if needed."""
+    # 1. Try TF-IDF (existing behavior)
+    interpretation = interpret_question(question)
+    interpretation["source"] = "tfidf"
+
+    # 2. If unknown and LLM is enabled, try LLM
+    if interpretation["intent"] == "unknown" and _LLM_API_KEY:
+        llm_result = _llm_plan(question)
+        if llm_result and llm_result["intent"] != "unknown":
+            interpretation.update(llm_result)
+            interpretation["source"] = "llm"
+            interpretation["message"] = None  # Clear the TF-IDF "unknown" message
+
+    return interpretation
+
+
+def _compute_from_interpretation(interpretation: dict[str, Any], dataframe) -> dict[str, Any]:
+    """Core logic to filter data and compute result based on interpretation."""
     if interpretation["intent"] in ("unknown", "unsupported"):
         return {
             "success": False,
@@ -236,3 +270,16 @@ def answer_question(question: str, dataframe):
         "records": matched,
         "result": result,
     }
+
+
+def answer_question(question: str, dataframe):
+    """Answers a question using the base TF-IDF engine."""
+    interpretation = interpret_question(question)
+    interpretation["source"] = "tfidf"
+    return _compute_from_interpretation(interpretation, dataframe)
+
+
+def answer_question_ai(question: str, dataframe):
+    """Answers a question using TF-IDF with optional LLM fallback."""
+    interpretation = interpret_question_ai(question)
+    return _compute_from_interpretation(interpretation, dataframe)

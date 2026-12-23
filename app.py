@@ -1,7 +1,7 @@
 from pathlib import Path
 import pandas as pd
 import streamlit as st
-from src.nlp_engine import answer_question
+from src.nlp_engine import answer_question_ai, set_llm_api_key
 
 BASE_DIR = Path(__file__).resolve().parent
 DATA_FILE = BASE_DIR / "data" / "assets.csv"
@@ -92,6 +92,11 @@ def save_data(df):
 
 try:
     df = load_data()
+    # Configure optional Gemini fallback
+    try:
+        set_llm_api_key(st.secrets.get("GEMINI_API_KEY"))
+    except Exception:
+        set_llm_api_key(None)
 except Exception as error:
     st.error(f"Unable to load asset data: {error}")
     st.stop()
@@ -152,7 +157,7 @@ if submitted:
         st.warning("Please enter a question first.")
     else:
         with st.spinner("Interpreting your question..."):
-            response = answer_question(question, df)
+            response = answer_question_ai(question, df)
 
         st.divider()
         st.subheader("Query Results")
@@ -184,6 +189,9 @@ if submitted:
 
             with st.expander("View NLP Interpretation"):
                 interpretation = response["interpretation"]
+                source = interpretation.get("source", "tfidf")
+                source_label = "Gemini fallback" if source == "llm" else "TF-IDF"
+                st.caption(f"Answered by: {source_label}")
                 st.write("**Detected intent:**", interpretation["intent"])
                 st.write("**Confidence score:**", interpretation["confidence"])
                 st.json(interpretation["filters"])

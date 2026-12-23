@@ -1,5 +1,11 @@
 import pandas as pd
-from src.nlp_engine import answer_question, interpret_question
+from src.nlp_engine import (
+    answer_question,
+    interpret_question,
+    answer_question_ai,
+    interpret_question_ai,
+    set_llm_api_key,
+)
 
 
 def sample_data():
@@ -64,3 +70,16 @@ def test_unknown_question():
     result = answer_question("What is the weather forecast tomorrow?", sample_data())
     assert not result["success"]
     assert result["interpretation"]["intent"] == "unknown"
+
+
+def test_llm_fallback_disabled_when_no_key():
+    set_llm_api_key(None)
+    interpretation = interpret_question_ai("How many laptops are in Johor?")
+    assert interpretation["source"] == "tfidf"
+    assert interpretation["intent"] == "count"
+
+
+def test_llm_fallback_rejects_unknown_when_llm_unavailable():
+    set_llm_api_key(None)
+    interpretation = interpret_question_ai("What equipment is broken?")
+    assert interpretation["intent"] == "unknown"

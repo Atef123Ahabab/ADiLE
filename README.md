@@ -483,7 +483,27 @@ What is the weather forecast tomorrow?
 
 The application returns an unknown-intent response rather than inventing an answer.
 
-### 6. Deterministic Answer Computation
+### 6. Optional LLM Fallback (Gemini)
+
+ADiLE includes an optional, pluggable LLM intent-extraction fallback powered by Google Gemini (`gemini-1.5-flash`).
+
+- **What it does:** When the primary TF-IDF engine classifies a paraphrased question as `unknown`, the LLM is optionally called with a strict JSON schema to extract *only* `{"intent", "filters"}`.
+- **Explicit honesty:** TF-IDF still satisfies core requirements on its own. The LLM is strictly an optional flexibility layer for paraphrases. **The LLM never sees or produces numbers, IDs, or rows.** All numeric calculations and filtering remain 100% deterministic, computed by pandas from `data/assets.csv`. This is an intent-extraction fallback, not Retrieval-Augmented Generation (RAG).
+- **How to enable locally:**
+  Create `.streamlit/secrets.toml` in your project root (this file is git-ignored):
+  ```toml
+  GEMINI_API_KEY = "your-gemini-api-key-here"
+  ```
+- **How to enable on Streamlit Community Cloud:**
+  Navigate to your deployed app dashboard → **Manage app** → **Settings** → **Secrets**, and add:
+  ```toml
+  GEMINI_API_KEY = "your-gemini-api-key-here"
+  ```
+- **How to disable:**
+  Remove or clear `GEMINI_API_KEY` from your secrets. Without the key (or if the API call fails), the app gracefully degrades and operates entirely offline via TF-IDF with zero crash risk.
+- **UI Indicator:** When the LLM successfully interprets a query, the NLP Interpretation expander displays a small caption: `Answered by: Gemini fallback` (compared to `Answered by: TF-IDF`).
+
+### 7. Deterministic Answer Computation
 
 The main answer function is:
 
@@ -866,7 +886,7 @@ Potential improvements include:
 | Data Processing | Pandas |
 | Dataset | Local CSV |
 | Testing Framework | Pytest |
-| AI API | Not Required |
+| AI API | Optional (Gemini for intent extraction only) |
 | Deployment Model | Local Application |
 | Project Scope | Educational Proof of Concept |
 
