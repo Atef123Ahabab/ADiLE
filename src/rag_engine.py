@@ -10,6 +10,7 @@ from typing import Any
 import pandas as pd
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics.pairwise import cosine_similarity
+from .llm_provider import ask_text as _llm_ask_text, provider as _llm_provider
 
 try:
     import google.generativeai as genai
@@ -115,12 +116,14 @@ def rag_answer(question: str, df: pd.DataFrame, api_key: str | None, determinist
     det = deterministic_fn(question, df)
     retrieved = retrieve_top_k(question, df, k=8)
 
-    if not api_key or genai is None or retrieved.empty:
+    _prov = _llm_provider()
+    if (not _prov.get("available")) or retrieved.empty:
         return {
             "rag_available": False,
             "rag_verified": False,
             "rag_answer": None,
-            "rag_reason": "API key missing or no records retrieved.",
+            "rag_source": "none",
+            "rag_reason": "LLM provider unavailable or no records retrieved.",
             "retrieved_ids": retrieved["Asset ID"].tolist() if "Asset ID" in retrieved.columns else [],
             "deterministic": det,
         }
@@ -146,28 +149,14 @@ def rag_answer(question: str, df: pd.DataFrame, api_key: str | None, determinist
         "Provide a concise, factual answer referencing the retrieved asset rows."
     )
 
-    try:
-        genai.configure(api_key=api_key)
-        model = genai.GenerativeModel(
-            model_name=RAG_MODEL,
-            system_instruction=system_prompt,
-        )
-        response = model.generate_content(
-            user_prompt,
-            generation_config=genai.GenerationConfig(
-                temperature=0.1,
-                response_mime_type="text/plain",
-            ),
-        )
-        gen_text = response.text
-        if not gen_text or not gen_text.strip():
-            raise ValueError("Empty generation response")
-    except Exception as e:
+    gen_text, rag_src = _llm_ask_text(user_prompt, system_prompt=system_prompt)
+    if not gen_text or not gen_text.strip():
         return {
-            "rag_available": True,
+            "rag_available": False,
             "rag_verified": False,
             "rag_answer": None,
-            "rag_reason": f"Generation failed: {str(e)}",
+            "rag_source": "none",
+            "rag_reason": f"Generation unavailable (source={rag_src})",
             "retrieved_ids": retrieved["Asset ID"].tolist() if "Asset ID" in retrieved.columns else [],
             "deterministic": det,
         }
@@ -183,6 +172,7 @@ def rag_answer(question: str, df: pd.DataFrame, api_key: str | None, determinist
                 "rag_available": True,
                 "rag_verified": False,
                 "rag_answer": None,
+                "rag_source": rag_src,
                 "rag_reason": f"Hallucination check failed: Mentioned asset ID {aid} was not in retrieved set.",
                 "retrieved_ids": retrieved_ids,
                 "deterministic": det,
@@ -215,6 +205,7 @@ def rag_answer(question: str, df: pd.DataFrame, api_key: str | None, determinist
         "rag_available": True,
         "rag_verified": True,
         "rag_answer": gen_text.strip(),
+        "rag_source": rag_src,
         "rag_reason": None,
         "retrieved_ids": retrieved_ids,
         "deterministic": det,

@@ -104,51 +104,6 @@ def test_upload_csv_accepts_good_file_and_replaces_data(mock_assets_csv, tmp_pat
     assert response.json()["rows"] == 1
 
 
-def test_rag_verified_when_llm_repeats_8300(mock_assets_csv):
-    os.environ["GEMINI_API_KEY"] = "fake-key"
-    mock_genai = MagicMock()
-    mock_model = MagicMock()
-    mock_response = MagicMock()
-    mock_response.text = "The total value in Kuala Lumpur is RM 8,300 across assets A004, A005, and A006."
-    mock_model.generate_content.return_value = mock_response
-    mock_genai.GenerativeModel.return_value = mock_model
-
-    with patch("src.rag_engine.genai", mock_genai):
-        response = client.post("/rag-ask", json={"question": "What is the total acquisition value in Kuala Lumpur?"})
-        assert response.status_code == 200
-        data = response.json()
-        assert data["rag_available"] is True
-        assert data["rag_verified"] is True
-        assert "RM 8,300" in data["rag_answer"]
-    del os.environ["GEMINI_API_KEY"]
-
-
-def test_rag_rejected_when_llm_invents_9999(mock_assets_csv):
-    os.environ["GEMINI_API_KEY"] = "fake-key"
-    mock_genai = MagicMock()
-    mock_model = MagicMock()
-    mock_response = MagicMock()
-    # Mention non-retrieved asset A999
-    mock_response.text = "The total value is RM 9,999 for asset A999."
-    mock_model.generate_content.return_value = mock_response
-    mock_genai.GenerativeModel.return_value = mock_model
-
-    with patch("src.rag_engine.genai", mock_genai):
-        response = client.post("/rag-ask", json={"question": "What is the total acquisition value in Kuala Lumpur?"})
-        assert response.status_code == 200
-        data = response.json()
-        assert data["rag_available"] is True
-        assert data["rag_verified"] is False
-    del os.environ["GEMINI_API_KEY"]
-
-
-def test_rag_disabled_without_key(mock_assets_csv):
-    if "GEMINI_API_KEY" in os.environ:
-        del os.environ["GEMINI_API_KEY"]
-    response = client.post("/rag-ask", json={"question": "What is the total acquisition value in Kuala Lumpur?"})
-    assert response.status_code == 200
-    assert response.json()["rag_available"] is False
-
 
 def test_ask_caps_records_and_sets_truncated_flag(mock_assets_csv, tmp_path):
     rows = [
@@ -233,3 +188,62 @@ def test_query_large_fixture_completes_fast(mock_assets_csv, tmp_path):
 
     assert response.status_code == 200
     assert elapsed < 2.0
+
+
+def test_rag_verified_when_llm_repeats_8300(mock_assets_csv):
+    """Groq (mocked) returns an answer that matches the deterministic RM 8,300."""
+    from unittest.mock import patch
+    with patch(
+        "src.rag_engine._llm_ask_text",
+        return_value=(
+            "Total acquisition value in Kuala Lumpur is RM 8,300 for assets A004, A005, A006.",
+            "groq",
+        ),
+    ):
+        response = client.post(
+            "/rag-ask",
+            json={"question": "What is the total acquisition value in Kuala Lumpur?"},
+        )
+    assert response.status_code == 200
+    data = response.json()
+    assert data["rag_available"] is True
+    assert data["rag_verified"] is True
+    assert data["rag_source"] == "groq"
+    assert "8,300" in data["rag_answer"].replace("\u202f", "").replace(" ", "")
+
+
+def test_rag_rejected_when_llm_invents_9999(mock_assets_csv):
+    """Groq (mocked) invents RM 9,999 + A999 — verification must reject."""
+    from unittest.mock import patch
+    with patch(
+        "src.rag_engine._llm_ask_text",
+        return_value=("The total value is RM 9,999 for asset A999.", "groq"),
+    ):
+        response = client.post(
+            "/rag-ask",
+            json={"question": "What is the total acquisition value in Kuala Lumpur?"},
+        )
+    assert response.status_code == 200
+    data = response.json()
+    assert data["rag_available"] is True
+    assert data["rag_verified"] is False
+    assert data["rag_answer"] is None
+
+
+def test_rag_disabled_without_key(mock_assets_csv, monkeypatch):
+    """With no LLM provider available, RAG returns rag_available=False."""
+    from unittest.mock import patch
+    monkeypatch.setenv("GROQ_API_KEY", "")
+    with patch(
+        "src.rag_engine._llm_provider",
+        return_value={"name": "groq", "available": False},
+    ):
+        response = client.post(
+            "/rag-ask",
+            json={"question": "What is the total acquisition value in Kuala Lumpur?"},
+        )
+    assert response.status_code == 200
+    data = response.json()
+    assert data["rag_available"] is False
+    assert data["deterministic"]["result"] == 8300
+

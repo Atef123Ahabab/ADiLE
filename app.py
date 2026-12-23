@@ -190,7 +190,7 @@ if submitted:
             with st.expander("View NLP Interpretation"):
                 interpretation = response["interpretation"]
                 source = interpretation.get("source", "tfidf")
-                source_label = "Gemini fallback" if source == "llm" else "TF-IDF"
+                source_label = "Groq fallback" if source in ("groq", "llm", "gemini") else "TF-IDF"
                 st.caption(f"Answered by: {source_label}")
                 st.write("**Detected intent:**", interpretation["intent"])
                 st.write("**Confidence score:**", interpretation["confidence"])

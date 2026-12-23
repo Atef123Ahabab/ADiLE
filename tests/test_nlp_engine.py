@@ -79,7 +79,22 @@ def test_llm_fallback_disabled_when_no_key():
     assert interpretation["intent"] == "count"
 
 
-def test_llm_fallback_rejects_unknown_when_llm_unavailable():
+def test_llm_fallback_rejects_unknown_when_llm_unavailable(monkeypatch):
+    """With TF-IDF returning unknown and no LLM reachable, intent stays unknown."""
+    from unittest.mock import patch
+    monkeypatch.delenv("GROQ_API_KEY", raising=False)
+    monkeypatch.delenv("GEMINI_API_KEY", raising=False)
     set_llm_api_key(None)
-    interpretation = interpret_question_ai("What equipment is broken?")
+    fake_tfidf = {
+        "intent": "unknown",
+        "confidence": 0.0,
+        "filters": {"asset": None, "centre": None, "status": None, "asset_id": None},
+        "message": "unknown",
+    }
+    with patch("src.nlp_engine.interpret_question", return_value=fake_tfidf), \
+         patch("src.nlp_engine._llm_plan", return_value=None):
+        interpretation = interpret_question_ai("What equipment is broken?")
     assert interpretation["intent"] == "unknown"
+    assert interpretation["source"] in ("tfidf", "none")
+
+

@@ -157,6 +157,7 @@ class AssetService:
             "rag_verified": rag_result["rag_verified"],
             "rag_answer": rag_result["rag_answer"],
             "rag_reason": rag_result["rag_reason"],
+            "rag_source": rag_result.get("rag_source"),
             "retrieved": retrieved_list,
         }
 

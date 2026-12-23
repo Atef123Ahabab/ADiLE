@@ -4,7 +4,7 @@ from typing import Any
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics.pairwise import cosine_similarity
 
-from .llm_fallback import interpret_with_llm
+from .llm_provider import ask_json as llm_ask_json
 
 
 INTENT_EXAMPLES = {
@@ -204,20 +204,41 @@ def _llm_plan(question: str) -> dict[str, Any] | None:
 
 
 def interpret_question_ai(question: str) -> dict[str, Any]:
-    """Interprets question with TF-IDF first, falling back to LLM if needed."""
-    # 1. Try TF-IDF (existing behavior)
-    interpretation = interpret_question(question)
-    interpretation["source"] = "tfidf"
+    """Interpret a question with TF-IDF first, then fall back to Groq."""
+    base = interpret_question(question)
+    if base.get("intent") not in ("unknown",):
+        base.setdefault("source", "tfidf")
+        return base
 
-    # 2. If unknown and LLM is enabled, try LLM
-    if interpretation["intent"] == "unknown" and _LLM_API_KEY:
-        llm_result = _llm_plan(question)
-        if llm_result and llm_result["intent"] != "unknown":
-            interpretation.update(llm_result)
-            interpretation["source"] = "llm"
-            interpretation["message"] = None  # Clear the TF-IDF "unknown" message
+    # Guard: no key configured -> do not call the LLM at all.
+    if _LLM_API_KEY is None:
+        base.setdefault("source", "none")
+        return base
 
-    return interpretation
+    plan, src = llm_ask_json(
+        question,
+        'Return ONLY JSON. Shape: {"intent": one of "count"|"sum"|"list"|"unknown", '
+        '"filters": {"asset": one of "Laptop"|"Projector"|"Printer"|"Scanner"|null, '
+        '"centre": one of "Johor"|"Kuala Lumpur"|"Selangor"|null, '
+        '"status": one of "Available"|"In use"|"Maintenance"|null, '
+        '"asset_id": "A###" or null}}. '
+        'Use ONLY those exact values. No numbers. No extra keys. '
+        'If nothing matches, intent "unknown".',
+    )
+
+    if not isinstance(plan, dict) or plan.get("intent") in (None, "unknown"):
+        base.setdefault("source", "none")
+        return base
+
+    return {
+        "intent": plan["intent"],
+        "confidence": 0.75,
+        "filters": plan.get("filters") or {
+            "asset": None, "centre": None, "status": None, "asset_id": None
+        },
+        "message": None,
+        "source": src if src in ("groq", "none") else "none",
+    }
 
 
 def _compute_from_interpretation(interpretation: dict[str, Any], dataframe) -> dict[str, Any]:

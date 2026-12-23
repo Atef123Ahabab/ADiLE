@@ -6,3 +6,9 @@ __pycache__/
 .streamlit/secrets.toml
 .env
 .env.*
+
+# Never commit anything that looks like a key file
+groq_api keys*
+*api*key*
+.env.local
+.env.*.local

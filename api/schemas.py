@@ -100,6 +100,7 @@ class RagAskResponse(BaseModel):
     deterministic: AskResponse
     rag_available: bool
     rag_verified: bool
+    rag_source: str | None = None
     rag_answer: Optional[str] = None
     rag_reason: Optional[str] = None
     retrieved: List[AssetRow] = []
