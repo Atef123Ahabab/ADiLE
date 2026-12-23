@@ -2,6 +2,8 @@
 
 from typing import Optional, List, Dict, Any
 import pandas as pd
+import os
+from pathlib import Path
 
 from .storage import load_data, save_data, validate_dataframe, filter_assets, compute_summary
 from src.nlp_engine import answer_question_ai, interpret_question
@@ -13,17 +15,27 @@ class AssetService:
 
     def __init__(self):
         self._df_cache: Optional[pd.DataFrame] = None
-        self._cache_lock = False
+        self._cached_path: Optional[str] = None
+
+    def _get_data_path(self) -> str:
+        """Get the current data file path from environment."""
+        env_path = os.environ.get("ADILE_DATA_FILE")
+        if env_path:
+            return str(env_path)
+        return str(Path(__file__).resolve().parent.parent / "data" / "assets.csv")
 
     def _get_df(self) -> pd.DataFrame:
-        """Get DataFrame, loading if needed."""
-        if self._df_cache is None:
+        """Get DataFrame, loading if needed or if path changed."""
+        current_path = self._get_data_path()
+        if self._df_cache is None or self._cached_path != current_path:
             self._df_cache = load_data()
+            self._cached_path = current_path
         return self._df_cache
 
     def refresh_cache(self) -> None:
         """Force reload of dataset."""
         self._df_cache = None
+        self._cached_path = None
         self._get_df()
 
     def get_assets_paginated(
@@ -108,7 +120,6 @@ class AssetService:
         df = self._get_df()
 
         # Get Gemini API key from environment
-        import os
         api_key = os.environ.get("GEMINI_API_KEY")
 
         rag_result = rag_answer(question, df, api_key, deterministic_fn=answer_question_ai)
@@ -152,7 +163,6 @@ class AssetService:
     def get_health(self, max_upload_mb: int) -> Dict[str, Any]:
         """Get health status."""
         df = self._get_df()
-        import os
         rag_enabled = bool(os.environ.get("GEMINI_API_KEY"))
         return {
             "status": "ok",

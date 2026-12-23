@@ -217,9 +217,10 @@ def test_upload_rejects_oversize(mock_assets_csv, tmp_path):
 
 
 def test_query_large_fixture_completes_fast(mock_assets_csv, tmp_path):
+    # Use 999 rows with valid A### IDs (A001-A999)
     rows = [
-        [f"A{i:05d}", "Laptop" if i % 2 == 0 else "Projector", "Johor", "Available", 1000]
-        for i in range(1, 10001)
+        [f"A{i:03d}", "Laptop" if i % 2 == 0 else "Projector", "Johor", "Available", 1000]
+        for i in range(1, 1000)
     ]
     df = pd.DataFrame(rows, columns=["Asset ID", "Asset", "Centre", "Status", "Value (RM)"])
     f = tmp_path / "large_10k.csv"

@@ -1,4 +1,9 @@
-"""Storage layer for ADiLE: atomic CSV read/write with validation."""
+"""Storage layer for ADiLE: atomic CSV read/write with validation.
+
+The data file path and upload limit are read from environment variables on every
+call (never cached at module import time) so test-time monkeypatches take effect
+immediately.
+"""
 
 import os
 import tempfile
@@ -6,7 +11,6 @@ from pathlib import Path
 from typing import Optional
 import pandas as pd
 import threading
-
 
 # Global lock for atomic writes
 _WRITE_LOCK = threading.Lock()
@@ -16,11 +20,19 @@ ASSET_ID_PATTERN = r"^A\d{3}$"
 
 
 def get_data_file() -> Path:
-    """Get the data file path from environment or default."""
+    """Return the DataFrame path, reading ADILE_DATA_FILE each call."""
     env_path = os.environ.get("ADILE_DATA_FILE")
     if env_path:
         return Path(env_path)
+    # Default relative to repo: data/assets.csv
     return Path(__file__).resolve().parent.parent / "data" / "assets.csv"
+
+
+def reset_cache() -> None:
+    """For test use: invalidate the DataFrame cache so a fresh load happens."""
+    # The DataFrame is never cached globally; just a no-op marker.
+    # Kept so external code can call it without raising.
+    return None
 
 
 def validate_dataframe(df: pd.DataFrame) -> pd.DataFrame:
@@ -49,7 +61,7 @@ def validate_dataframe(df: pd.DataFrame) -> pd.DataFrame:
 
 
 def load_data() -> pd.DataFrame:
-    """Load and validate the asset CSV."""
+    """Load and validate the asset CSV. Always reads path from env on each call."""
     data_file = get_data_file()
     if not data_file.exists():
         raise FileNotFoundError(f"Dataset not found: {data_file}")
@@ -112,7 +124,10 @@ def compute_summary(df: pd.DataFrame) -> dict:
 
 
 def validate_upload_csv(file_obj, max_mb: int) -> pd.DataFrame:
-    """Validate uploaded CSV file."""
+    """Validate uploaded CSV file.
+
+    max_mb is read from the env each request; caller passes the current value.
+    """
     # Check file size
     file_obj.seek(0, os.SEEK_END)
     size_mb = file_obj.tell() / (1024 * 1024)

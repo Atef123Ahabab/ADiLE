@@ -21,7 +21,8 @@ from .services import asset_service
 
 
 # Environment configuration
-MAX_UPLOAD_MB = int(os.environ.get("ADILE_MAX_UPLOAD_MB", "25"))
+def max_upload_mb() -> int:
+    return int(os.environ.get("ADILE_MAX_UPLOAD_MB", "25"))
 FRONTEND_ORIGIN = os.environ.get("FRONTEND_ORIGIN", "http://localhost:5173")
 
 
@@ -64,7 +65,7 @@ async def global_exception_handler(request, exc):
 @app.get("/health", response_model=HealthResponse)
 async def health():
     """Health check endpoint."""
-    return asset_service.get_health(MAX_UPLOAD_MB)
+    return asset_service.get_health(max_upload_mb())
 
 
 @app.get("/assets", response_model=AssetsResponse)
@@ -122,7 +123,7 @@ async def upload_csv(file: UploadFile = File(...)):
         from .storage import validate_upload_csv, replace_data
 
         # Validate and load
-        df = validate_upload_csv(file.file, MAX_UPLOAD_MB)
+        df = validate_upload_csv(file.file, max_upload_mb())
 
         # Atomic replace
         replace_data(df)

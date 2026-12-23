@@ -1,7 +1,7 @@
 """Pydantic v2 schemas for ADiLE FastAPI endpoints."""
 
 from typing import Optional, List, Dict, Any
-from pydantic import BaseModel, Field, field_validator
+from pydantic import BaseModel, Field, field_validator, ConfigDict
 
 
 class AssetRow(BaseModel):
@@ -12,8 +12,7 @@ class AssetRow(BaseModel):
     status: str = Field(..., alias="Status")
     value_rm: float = Field(..., alias="Value (RM)")
 
-    class Config:
-        populate_by_name = True
+    model_config = ConfigDict(populate_by_name=True)
 
 
 class AssetSummary(BaseModel):
