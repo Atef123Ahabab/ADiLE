@@ -1,0 +1,146 @@
+"""FastAPI application for ADiLE."""
+
+import os
+from contextlib import asynccontextmanager
+from fastapi import FastAPI, File, UploadFile, HTTPException, Query
+from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse
+
+from .schemas import (
+    AssetsResponse,
+    AssetsPutRequest,
+    AskRequest,
+    AskResponse,
+    RagAskRequest,
+    RagAskResponse,
+    HealthResponse,
+    UploadResponse,
+    ErrorResponse,
+)
+from .services import asset_service
+
+
+# Environment configuration
+MAX_UPLOAD_MB = int(os.environ.get("ADILE_MAX_UPLOAD_MB", "25"))
+FRONTEND_ORIGIN = os.environ.get("FRONTEND_ORIGIN", "http://localhost:5173")
+
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    """Application lifespan - initialize on startup."""
+    # Pre-load data on startup
+    asset_service._get_df()
+    yield
+    # Cleanup on shutdown (if needed)
+    pass
+
+
+app = FastAPI(
+    title="ADiLE API",
+    description="AI-Powered Asset Query & Reporting API",
+    version="1.0.0",
+    lifespan=lifespan,
+)
+
+# CORS
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[FRONTEND_ORIGIN, "http://localhost:5173"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+
+@app.exception_handler(Exception)
+async def global_exception_handler(request, exc):
+    """Global exception handler - return JSON errors only."""
+    return JSONResponse(
+        status_code=500,
+        content={"detail": f"Internal server error: {str(exc)}"},
+    )
+
+
+@app.get("/health", response_model=HealthResponse)
+async def health():
+    """Health check endpoint."""
+    return asset_service.get_health(MAX_UPLOAD_MB)
+
+
+@app.get("/assets", response_model=AssetsResponse)
+async def get_assets(
+    page: int = Query(1, ge=1),
+    page_size: int = Query(50, ge=1, le=500),
+    q: str | None = Query(None, description="Search query on Asset ID or Asset"),
+    centre: str | None = Query(None),
+    status: str | None = Query(None),
+):
+    """Get paginated assets with optional filters."""
+    result = asset_service.get_assets_paginated(
+        page=page,
+        page_size=page_size,
+        q=q,
+        centre=centre,
+        status=status,
+    )
+    return result
+
+
+@app.put("/assets", response_model=AssetsResponse)
+async def put_assets(request: AssetsPutRequest):
+    """Replace or update assets."""
+    try:
+        result = asset_service.replace_assets(request.rows, replace=request.replace)
+        return result
+    except ValueError as e:
+        raise HTTPException(status_code=400, detail=str(e))
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"Failed to update assets: {str(e)}")
+
+
+@app.post("/ask", response_model=AskResponse)
+async def ask_question(request: AskRequest):
+    """Process a natural language question."""
+    result = asset_service.ask(request.question)
+    return result
+
+
+@app.post("/rag-ask", response_model=RagAskResponse)
+async def rag_ask_question(request: RagAskRequest):
+    """Process a question with RAG pipeline."""
+    result = asset_service.rag_ask(request.question, k=request.k)
+    return result
+
+
+@app.post("/upload-csv", response_model=UploadResponse)
+async def upload_csv(file: UploadFile = File(...)):
+    """Upload and validate a CSV file."""
+    if not file.filename or not file.filename.endswith(".csv"):
+        raise HTTPException(status_code=400, detail="File must be a CSV")
+
+    try:
+        from .storage import validate_upload_csv, replace_data
+
+        # Validate and load
+        df = validate_upload_csv(file.file, MAX_UPLOAD_MB)
+
+        # Atomic replace
+        replace_data(df)
+        asset_service.refresh_cache()
+
+        summary = asset_service.get_assets_paginated(page=1, page_size=1)["summary"]
+
+        return {
+            "ok": True,
+            "rows": len(df),
+            "summary": summary,
+        }
+    except ValueError as e:
+        raise HTTPException(status_code=400, detail=str(e))
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"Upload failed: {str(e)}")
+
+
+if __name__ == "__main__":
+    import uvicorn
+    uvicorn.run(app, host="0.0.0.0", port=8000)
