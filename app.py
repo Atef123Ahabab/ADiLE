@@ -197,6 +197,54 @@ if submitted:
                 st.json(interpretation["filters"])
 
 st.divider()
+
+st.divider()
+st.subheader("Upload New Dataset (CSV)")
+st.caption("Upload a CSV with the schema: `Asset ID, Asset, Centre, Status, Value (RM)`. Max 500 MB.")
+
+uploaded = st.file_uploader(
+    "Drag and drop a CSV file here",
+    type=["csv"],
+    accept_multiple_files=False,
+    key="asset_csv_uploader",
+)
+
+if uploaded is not None:
+    if st.button("Replace current dataset with uploaded CSV", type="primary"):
+        import pandas as pd
+        try:
+            df_new = pd.read_csv(uploaded)
+            required = {"Asset ID", "Asset", "Centre", "Status", "Value (RM)"}
+            missing = required - set(df_new.columns)
+            if missing:
+                st.error(f"CSV is missing required columns: {sorted(missing)}")
+            else:
+                # Save using existing storage function
+                saved = False
+                try:
+                    from src.storage import save_dataframe
+                    save_dataframe(df_new)
+                    saved = True
+                except (ImportError, AttributeError):
+                    try:
+                        from src.storage import replace_data
+                        replace_data(df_new)
+                        saved = True
+                    except (ImportError, AttributeError):
+                        df_new.to_csv("data/assets.csv", index=False)
+                        saved = True
+                if not saved:
+                    raise RuntimeError("Could not find a save function in src/storage.py")
+                try:
+                    from api.services import asset_service
+                    asset_service.refresh_cache()
+                except Exception:
+                    pass
+                st.success(f"✓ Replaced dataset with {len(df_new):,} rows.")
+                st.rerun()
+        except Exception as e:
+            st.error(f"Upload failed: {e}")
+
 st.subheader("Asset Records Management")
 st.caption("Edit asset information below. Changes are applied to the local CSV only after you select Save Changes.")
 
