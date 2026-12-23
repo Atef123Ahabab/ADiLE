@@ -1,16 +1,30 @@
-
-
 # ADiLE — AI-Powered Asset Query & Reporting
 
+<p align="center">
+  <img src="https://img.shields.io/badge/Python-3.10%2B-3776AB?style=for-the-badge&logo=python&logoColor=white" />
+  <img src="https://img.shields.io/badge/Streamlit-Interactive_UI-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white" />
+  <img src="https://img.shields.io/badge/FastAPI-Backend-009688?style=for-the-badge&logo=fastapi&logoColor=white" />
+  <img src="https://img.shields.io/badge/Pandas-Data_Processing-150458?style=for-the-badge&logo=pandas&logoColor=white" />
+  <img src="https://img.shields.io/badge/Scikit--learn-NLP-F7931E?style=for-the-badge&logo=scikitlearn&logoColor=white" />
+  <img src="https://img.shields.io/badge/Groq-LLM_Integration-F55036?style=for-the-badge" />
+  <img src="https://img.shields.io/badge/Pytest-28_Tests-0A9EDC?style=for-the-badge&logo=pytest&logoColor=white" />
+  <img src="https://img.shields.io/badge/Deployment-Streamlit_Cloud-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white" />
+</p>
 
-**Repository:** https://github.com/Atef123Ahabab/ADiLE  
-**Live app:** https://adile-asset-ai.streamlit.app
+<p align="center">
+  <strong>Natural Language Asset Queries · Deterministic Data Processing · Verified AI Answers</strong>
+</p>
 
-A local, evidence-backed asset query prototype that allows users to ask questions about assets in natural language and receive answers calculated directly from an editable dataset, with matching records displayed as supporting evidence.
+**Repository:** [Atef123Ahabab/ADiLE](https://github.com/Atef123Ahabab/ADiLE)  
+**Live Application:** [adile-asset-ai.streamlit.app](https://adile-asset-ai.streamlit.app)
 
-ADiLE combines lightweight Natural Language Processing (NLP), TF-IDF, cosine similarity, rule-based entity extraction, and deterministic data processing to make asset information easier to query and verify.
+ADiLE is an AI-powered asset query and reporting prototype that allows users to ask natural-language questions about asset records and receive answers supported by actual dataset records.
 
-> **Project scope:** This is an educational proof of concept, not a production ADiLE module. It uses local processing with scikit-learn and does not require a paid AI API or cloud database.
+The system combines **TF-IDF intent classification, rule-based entity extraction, deterministic Pandas calculations, Groq-powered LLM interpretation, and retrieval-augmented answer verification**.
+
+Users can ask questions, retrieve matching assets, calculate acquisition values, inspect supporting records, edit the dataset, and upload replacement CSV files.
+
+> **Core principle:** The AI interprets and explains the question, but the dataset and deterministic processing engine remain the source of truth for numerical results.
 
 ---
 
@@ -19,132 +33,131 @@ ADiLE combines lightweight Natural Language Processing (NLP), TF-IDF, cosine sim
 1. [Project Overview](#-project-overview)
 2. [Key Features](#-key-features)
 3. [Technology Stack](#-technology-stack)
-4. [Project Structure](#-project-structure)
-5. [Dataset Schema](#-dataset-schema)
-6. [Installation and Setup](#-installation-and-setup)
-7. [How the NLP Engine Works](#-how-the-nlp-engine-works)
-8. [Evidence and Traceability](#-evidence-and-traceability)
-9. [Acceptance Test Scenarios](#-acceptance-test-scenarios)
-10. [Data Validation](#-data-validation)
-11. [Running Tests](#-running-tests)
-12. [Demo Guide](#-demo-guide)
-13. [Limitations](#-limitations)
-14. [Security and Privacy](#-security-and-privacy)
-15. [Future Improvements](#-future-improvements)
-16. [Project Information](#-project-information)
-
----
-
-## 🗂️ Module Map
-
-| Module | File | Responsibility | Brief requirement |
-|---|---|---|---|
-| UI layer | `app.py` | Streamlit screen: query input, results, evidence, editable table, CSV download | FR-01, FR-02, FR-03 |
-| NLP engine | `src/nlp_engine.py` | Normalization, TF-IDF intent classification, entity extraction, unsupported/unknown handling, answer computation | FR-02, FR-03, FR-04 |
-| Dataset | `data/assets.csv` | Editable local source of truth (8 fictional rows) | FR-01 |
-| Tests | `tests/test_nlp_engine.py` | 5 acceptance tests + 2 mutation tests + 1 unknown test | FR-03, FR-04 |
-| Documentation | `README.md` | Install/run, NLP pipeline, acceptance results, limitations, demo checklist | §04 criterion 4 |
-
-**Pipeline:** `question → normalize → TF-IDF intent + entity extraction → pandas filter → answer + evidence`
+4. [System Architecture](#-system-architecture)
+5. [Project Structure](#-project-structure)
+6. [Dataset Schema](#-dataset-schema)
+7. [Getting Started](#-getting-started)
+8. [Environment Configuration](#-environment-configuration)
+9. [Four-Layer AI Architecture](#-four-layer-ai-architecture)
+10. [Supported Queries and Entities](#-supported-queries-and-entities)
+11. [Evidence and RAG Verification](#-evidence-and-rag-verification)
+12. [FastAPI Documentation](#-fastapi-documentation)
+13. [CSV Upload and Dataset Management](#-csv-upload-and-dataset-management)
+14. [Automated Testing](#-automated-testing)
+15. [Demo Guide](#-demo-guide)
+16. [Security and Secret Management](#-security-and-secret-management)
+17. [Deployment](#-deployment)
+18. [Limitations](#-limitations)
+19. [Future Improvements](#-future-improvements)
+20. [Project Information](#-project-information)
 
 ---
 
 ## 📖 Project Overview
 
-ADiLE is an AI/NLP-powered asset query prototype designed to simplify how users retrieve information from an asset dataset.
+ADiLE is designed to simplify asset information retrieval through natural-language interaction.
 
-Instead of manually searching through rows and columns, users can ask questions such as:
+Instead of manually searching through spreadsheets, users can ask questions such as:
 
 - How many laptops are at the Johor centre?
 - Which assets need maintenance?
 - What is the total acquisition value in Kuala Lumpur?
 - Which projectors are available?
 - When does the warranty for A001 expire?
+- What equipment is broken?
 
-The application interprets supported questions, identifies relevant asset information, and calculates answers using the current dataset.
+The application interprets the question, identifies relevant filters, retrieves matching asset records, and calculates the answer using the current dataset.
 
 ### How It Works
 
-The prototype combines four main components:
+1. **Natural-language input:** The user submits a question in English.
+2. **NLP interpretation:** The system identifies the intended operation and extracts relevant asset filters.
+3. **Data retrieval:** Matching records are selected from the current CSV dataset.
+4. **Deterministic processing:** Pandas calculates counts, sums, and matching records.
+5. **AI-assisted explanation:** The optional Groq integration can interpret unfamiliar phrasing and generate a response based on retrieved evidence.
+6. **Verification:** The generated answer is checked against deterministic results before it is accepted.
+7. **Evidence presentation:** The interface displays the answer and supporting records.
 
-1. **Natural-language querying:** Users submit questions in English.
-2. **NLP interpretation:** TF-IDF and cosine similarity classify the intended operation, while rule-based extraction identifies asset categories, centres, statuses, and asset IDs.
-3. **Deterministic calculation:** Pandas filters the current CSV dataset and calculates the result.
-4. **Evidence and transparency:** The application displays matching Asset IDs, matching records, calculation details, and an NLP interpretation panel.
+### Project Scope
 
-The dataset is editable within the application. After saving changes, subsequent queries use the updated data.
+ADiLE is an educational proof of concept for AI-assisted asset querying and reporting.
 
-### Core Design Principle
+It uses a local CSV dataset and does not require a cloud database. The application includes a Streamlit interface and a FastAPI backend for API-based access.
 
-**The NLP engine interprets the question; the dataset determines the answer.**
-
-Numbers are calculated from the supplied data rather than generated by an AI model.
+It is not intended to replace a complete enterprise asset-management platform.
 
 ---
 
 ## ✨ Key Features
 
-### 🧠 Natural Language Processing
+### 🧠 1. Natural Language Processing
 
 - English-language asset queries.
-- TF-IDF text vectorization.
+- Text normalization.
+- TF-IDF vectorization.
 - Cosine similarity-based intent classification.
 - Rule-based entity extraction.
-- Intent confidence score.
+- Intent confidence scoring.
 - Domain-word validation.
-- Explicit handling of unsupported and unknown questions.
+- Unknown and unsupported query handling.
 
-### 🔍 Supported Query Types
+### 🤖 2. Groq LLM Integration
 
-| Intent | Description | Example |
-|---|---|---|
-| `count` | Counts matching assets | How many laptops are in Johor? |
-| `sum` | Calculates total acquisition value | What is the total asset value in Kuala Lumpur? |
-| `list` | Displays matching asset records | Show all available projectors. |
+- Optional Groq API integration.
+- LLM-assisted interpretation of unfamiliar questions.
+- JSON-based intent and filter extraction.
+- Natural-language answer synthesis.
+- Evidence-constrained generation.
+- Graceful fallback when the API key is unavailable.
 
-### 📦 Entity Extraction
+### 🔎 3. Retrieval-Augmented Answer Generation
 
-The application identifies the following entities:
+- Retrieves relevant asset records.
+- Uses retrieved records as the evidence context.
+- Generates concise natural-language answers.
+- Checks referenced Asset IDs against retrieved records.
+- Checks numerical amounts against deterministic calculations.
+- Rejects unverified generated answers.
 
-| Entity | Supported Values |
-|---|---|
-| Asset Category | Laptop, Computer, Projector, Printer, Scanner |
-| Centre | Johor, Kuala Lumpur, KL, Selangor |
-| Status | Available, In use, Maintenance, Under repair |
-| Asset ID | A001-style identifiers |
-
-### 📊 Evidence-Based Answers
+### 📊 4. Evidence-Based Reporting
 
 - Displays matching Asset IDs.
-- Shows complete matching dataset rows.
+- Shows supporting dataset records.
 - Provides arithmetic calculations for SUM queries.
-- Shows the detected NLP intent.
-- Displays confidence scores.
-- Shows extracted filters in a collapsible NLP Interpretation panel.
+- Displays detected intent and extracted filters.
+- Provides an NLP interpretation panel.
+- Distinguishes deterministic answers from Groq-assisted answers.
 
-### 📝 Dataset Management
+### 📁 5. Dataset Management
 
-- Editable dataset table.
-- Save-time validation.
+- Editable asset records.
+- CSV dataset upload.
+- Dataset schema validation.
 - Unique Asset ID validation.
-- Numeric and non-negative asset-value validation.
-- Updated query results after saving changes.
-- CSV download of the current dataset.
+- Numeric and non-negative value validation.
+- Updated query results after dataset changes.
+- CSV download support.
 
-### 🛡️ Reliable Query Handling
+### ⚡ 6. Performance and Scalability
 
-- Explicit unavailable response for unsupported warranty questions.
-- Unknown response for out-of-domain questions.
-- No fabricated numerical results.
-- Answers are calculated from the current CSV data.
+- Cached TF-IDF vectorization.
+- Content-hash-based vector cache.
+- Vectorized Pandas operations.
+- Paginated asset retrieval.
+- Delta-based dataset updates.
+- Atomic CSV replacement.
+- Virtualized frontend table support where implemented.
 
-### 🧪 Automated Testing
+### 🧪 7. Automated Testing
 
-- Eight automated acceptance tests.
+- NLP classification tests.
+- Entity extraction tests.
 - Dataset mutation tests.
-- Unsupported-query tests.
-- Unknown-intent tests.
-- Query calculation verification.
+- API endpoint tests.
+- RAG verification tests.
+- CSV upload tests.
+- Pagination and truncation tests.
+- LLM-disabled and fallback scenarios.
 
 ---
 
@@ -152,16 +165,67 @@ The application identifies the following entities:
 
 | Technology | Purpose |
 |---|---|
-| Python 3.10+ | Application logic |
+| Python | Main application and backend logic |
 | Streamlit | Interactive browser interface |
-| Pandas | Dataset loading, filtering, validation, and aggregation |
-| Scikit-learn | TF-IDF vectorization and cosine similarity |
+| FastAPI | REST API backend |
+| Pandas | Dataset processing and calculations |
+| Scikit-learn | TF-IDF and cosine similarity |
+| Groq | LLM inference provider |
+| `openai/gpt-oss-120b` | Model used for RAG answer synthesis |
+| Pydantic | API request and response validation |
 | Pytest | Automated testing |
 | CSV | Local dataset storage |
+| Uvicorn | FastAPI application server |
 | Git | Version control |
-| GitHub | Repository hosting and project submission |
+| GitHub | Source-code hosting |
+| Streamlit Community Cloud | Live application hosting |
 
-**No generative AI or LLM API is used.** The NLP implementation is a lightweight, explainable intent classifier rather than a general-purpose language model.
+**AI architecture:** The system combines conventional NLP and deterministic data processing with optional LLM-based interpretation and answer synthesis. The LLM does not replace the deterministic calculation engine.
+
+---
+
+## 🏗️ System Architecture
+
+ADiLE uses a layered architecture to separate question interpretation, data retrieval, numerical computation, and generated-answer verification.
+
+```mermaid
+flowchart TD
+    A[User Question] --> B[Text Normalization]
+    B --> C[Layer 1: TF-IDF + Rules]
+
+    C --> D{Intent Recognized?}
+
+    D -->|Yes| E[Extract Entities and Filters]
+    D -->|No| F[Layer 2: Groq Fallback]
+
+    F --> E
+    E --> G[Dataset Retrieval]
+    G --> H[Deterministic Pandas Processing]
+
+    H --> I[Verified Numerical Result]
+    G --> J[Layer 3: RAG Synthesis]
+    I --> J
+
+    J --> K[Layer 4: Answer Verification]
+    K --> L{Verification Passed?}
+
+    L -->|Yes| M[Verified Natural-Language Answer]
+    L -->|No| N[Discard Generated Answer]
+
+    N --> O[Deterministic Answer]
+    M --> P[Result + Evidence]
+    O --> P
+    I --> P
+```
+
+### Architecture Principles
+
+- The dataset is the source of truth.
+- Numerical calculations are performed using Pandas.
+- LLM-generated values are not trusted automatically.
+- Retrieved records provide the evidence context.
+- Generated answers must pass verification.
+- Missing AI credentials should not prevent deterministic functionality.
 
 ---
 
@@ -170,57 +234,93 @@ The application identifies the following entities:
 ```text
 ADiLE/
 │
-├── app.py
-│   └── Streamlit UI and dataset management
-│
-├── requirements.txt
-│   └── Project dependencies
-│
-├── README.md
-│   └── Project documentation
-│
-├── .gitignore
-│
-├── data/
-│   └── assets.csv
-│       └── Editable asset dataset
+├── api/
+│   ├── main.py
+│   │   └── FastAPI application and endpoints
+│   │
+│   ├── schemas.py
+│   │   └── Pydantic request and response models
+│   │
+│   ├── services.py
+│   │   └── Asset service and application facade
+│   │
+│   └── storage.py
+│       └── CSV loading, saving, and upload validation
 │
 ├── src/
 │   ├── __init__.py
-│   └── nlp_engine.py
-│       └── NLP interpretation and answer logic
+│   ├── nlp_engine.py
+│   │   └── TF-IDF, rules, intent classification,
+│   │       entity extraction, and Groq fallback
+│   │
+│   ├── rag_engine.py
+│   │   └── Retrieval, answer synthesis, and verification
+│   │
+│   └── llm_provider.py
+│       └── Groq client and LLM provider functions
 │
-└── tests/
-    ├── __init__.py
-    └── test_nlp_engine.py
-        └── Acceptance and mutation tests
+├── data/
+│   └── assets.csv
+│       └── Synthetic asset dataset
+│
+├── tests/
+│   ├── test_nlp_engine.py
+│   │   └── NLP and intent-classification tests
+│   │
+│   └── test_rag_api.py
+│       └── API, upload, pagination, and RAG tests
+│
+├── .streamlit/
+│   ├── config.toml
+│   │   └── Streamlit configuration
+│   │
+│   └── secrets.toml
+│       └── Local secrets (git-ignored)
+│
+├── app.py
+│   └── Streamlit user interface
+│
+├── requirements.txt
+│   └── Python dependencies
+│
+├── .gitignore
+│
+└── README.md
 ```
 
 ### Main Components
 
 | File | Responsibility |
 |---|---|
-| `app.py` | Streamlit interface and data management |
-| `nlp_engine.py` | Intent classification, entity extraction, and answer computation |
-| `assets.csv` | Source dataset |
-| `test_nlp_engine.py` | Automated acceptance tests |
-| `requirements.txt` | Python dependencies |
+| `app.py` | Streamlit UI, asset queries, dataset management |
+| `src/nlp_engine.py` | NLP interpretation and deterministic query processing |
+| `src/rag_engine.py` | RAG retrieval, generation, and verification |
+| `src/llm_provider.py` | Groq provider integration |
+| `api/main.py` | FastAPI endpoints |
+| `api/schemas.py` | API schemas |
+| `api/services.py` | Asset-processing service layer |
+| `api/storage.py` | CSV storage and upload handling |
+| `data/assets.csv` | Source dataset |
+| `tests/test_nlp_engine.py` | NLP tests |
+| `tests/test_rag_api.py` | API and RAG tests |
 
 ---
 
 ## 📊 Dataset Schema
 
-The source dataset is stored in:
+The primary dataset is stored in:
 
 ```text
 data/assets.csv
 ```
 
-It contains five columns:
+It contains eight synthetic asset records.
+
+### Dataset Fields
 
 | Column | Description |
 |---|---|
-| `Asset ID` | Unique identifier in A### format |
+| `Asset ID` | Unique asset identifier in A### format |
 | `Asset` | Asset category |
 | `Centre` | Asset location |
 | `Status` | Current asset status |
@@ -239,20 +339,19 @@ It contains five columns:
 | A007 | Projector | Selangor | In use | 2,400 |
 | A008 | Scanner | Selangor | Available | 1,200 |
 
-<text color="secondary" size="xs">The dataset contains fictional, synthetic records. All asset values are expressed in Malaysian Ringgit (RM).</text>
+<sub>All records are fictional and intended for demonstration. Asset values are expressed in Malaysian Ringgit (RM).</sub>
 
 ---
 
-## 🚀 Installation and Setup
+## 🚀 Getting Started
 
-### Requirements
-
-Before running the project, make sure you have:
+### Prerequisites
 
 - Python 3.10 or later.
 - pip.
 - Git.
 - A compatible operating system.
+- A Groq API key for optional LLM functionality.
 
 ### 1. Clone the Repository
 
@@ -287,181 +386,230 @@ venv\Scripts\Activate.ps1
 pip install -r requirements.txt
 ```
 
-### 5. Run Automated Tests
+### 5. Run the Tests
 
 ```bash
 pytest -v
 ```
 
-### 6. Launch the Application
+### 6. Start the Streamlit Application
 
 ```bash
 streamlit run app.py
 ```
 
-Open the application in your browser:
+Open the local application:
 
 ```text
 http://localhost:8501
 ```
 
-To stop the application, press:
+The Streamlit application can also be accessed through the live deployment:
 
-```text
-Ctrl + C
-```
+https://adile-asset-ai.streamlit.app
 
 ---
 
-## 🧠 How the NLP Engine Works
+## 🔐 Environment Configuration
 
-The NLP engine is designed to be lightweight, deterministic, and explainable.
+ADiLE uses an optional Groq API key for LLM-assisted intent interpretation and RAG answer synthesis.
 
-It interprets user questions and extracts filters before passing the request to the data-processing layer.
+### Environment Variables
 
-### NLP Processing Pipeline
+| Variable | Used By | Purpose |
+|---|---|---|
+| `GROQ_API_KEY` | LLM provider and NLP/RAG components | Enables Groq fallback and RAG synthesis |
+| `GEMINI_API_KEY` | Legacy | Previously used configuration; not required by the current Groq architecture |
 
-```text
-       User Natural-Language Query
-                   |
-                   v
-            Text Normalization
-                   |
-                   v
-          Intent Classification
-             TF-IDF + Cosine
-                   |
-                   v
-             Domain-Word Gate
-                   |
-                   v
-             Entity Extraction
-                   |
-                   v
-           Dataset Filtering
-                   |
-                   v
-         Deterministic Calculation
-                   |
-                   v
-           Evidence Generation
-                   |
-                   v
-              Final Answer
-```
+### Local Streamlit Configuration
 
-### 1. Text Normalization
-
-The original question is normalized before classification.
-
-The process includes:
-
-- Converting text to lowercase.
-- Removing punctuation while preserving relevant hyphens.
-- Collapsing unnecessary whitespace.
-
-Example:
-
-**Input:**
+Create:
 
 ```text
-How many laptops are at the Johor centre?
+.streamlit/secrets.toml
 ```
 
-**Normalized text:**
+Add:
 
-```text
-how many laptops are at the johor centre
+```toml
+GROQ_API_KEY = "YOUR_GROQ_API_KEY"
 ```
 
-### 2. Intent Classification
+Keep this file out of version control.
 
-The application supports three main intent classes:
+### FastAPI / CLI Environment
+
+Set the key in the shell:
+
+```bash
+export GROQ_API_KEY="YOUR_GROQ_API_KEY"
+```
+
+The backend and LLM provider read the key from the runtime environment.
+
+### Streamlit Community Cloud
+
+1. Open the deployed application dashboard.
+2. Select **Manage app**.
+3. Open **Settings → Secrets**.
+4. Add the following configuration:
+
+```toml
+GROQ_API_KEY = "YOUR_GROQ_API_KEY"
+```
+
+Do not paste an actual API key into the repository, README, source code, screenshots, or public issue reports.
+
+---
+
+## 🧠 Four-Layer AI Architecture
+
+ADiLE uses four distinct processing layers to combine natural-language understanding with evidence-based answer generation.
+
+| Layer | Component | Responsibility |
+|---|---|---|
+| 1 | TF-IDF + Rules | Intent classification and entity extraction |
+| 2 | Groq Fallback | Interprets questions not confidently understood by the primary NLP engine |
+| 3 | RAG Synthesis | Retrieves relevant asset records and generates an evidence-based explanation |
+| 4 | Hallucination Verification | Checks generated Asset IDs and numerical amounts against deterministic evidence |
+
+### Layer 1 — TF-IDF and Rule-Based NLP
+
+**Implementation:** `src/nlp_engine.py`
+
+The primary NLP engine interprets questions using TF-IDF vectorization, cosine similarity, and rule-based extraction.
+
+Supported intents:
 
 - `count`
 - `sum`
 - `list`
+- `unknown`
 
-The classifier uses TF-IDF vectorization and cosine similarity to compare a user's question against predefined training examples.
+The engine extracts relevant filters:
 
-Example training phrases:
+- Asset category.
+- Centre.
+- Status.
+- Asset ID.
 
-| Intent | Example Phrases |
+This layer provides fast, deterministic interpretation without requiring an external LLM request.
+
+### Layer 2 — Groq Intent Fallback
+
+**Implementation:** `src/nlp_engine.py` and `src/llm_provider.py`
+
+The Groq fallback is used when:
+
+- The primary TF-IDF engine returns `unknown`.
+- A valid `GROQ_API_KEY` is configured.
+
+The LLM receives the question and returns structured intent and filter information.
+
+It does not calculate asset counts, totals, or acquisition values.
+
+### Layer 3 — RAG Answer Synthesis
+
+**Implementation:** `src/rag_engine.py`
+
+The RAG engine retrieves relevant asset records from the current dataset.
+
+The retrieved context is passed to the Groq model:
+
+```text
+openai/gpt-oss-120b
+```
+
+The model generates a concise natural-language explanation based on the available records.
+
+The retrieval process uses TF-IDF and cosine similarity to identify relevant asset rows.
+
+The retrieval configuration uses:
+
+```text
+top_k = 8
+```
+
+The model is instructed not to invent asset identifiers, numerical values, or unsupported information.
+
+### Layer 4 — Hallucination Verification
+
+**Implementation:** `src/rag_engine.py`
+
+Generated answers are checked before they are accepted.
+
+The verification process includes:
+
+1. Extracting Asset IDs from the generated response.
+2. Checking each referenced ID against the retrieved Asset ID allow-list.
+3. Extracting numerical RM amounts.
+4. Comparing generated amounts against the deterministic calculation.
+5. Rejecting generated text when verification fails.
+
+The relevant response fields include:
+
+```text
+rag_available
+rag_verified
+rag_source
+rag_answer
+rag_reason
+```
+
+If verification fails, the generated answer is discarded:
+
+```text
+rag_verified = false
+rag_answer = null
+```
+
+The deterministic answer remains the source of truth.
+
+### Graceful Degradation
+
+If the Groq API key is missing or the service is unavailable:
+
+- Layer 1 continues to process supported queries.
+- Layer 2 is skipped.
+- Layer 3 is unavailable.
+- Deterministic results remain available.
+- The application does not need an active LLM connection to perform its core calculations.
+
+> The LLM is allowed to generate an incorrect explanation, but the verification layer is designed to prevent unverified results from being presented as trusted answers.
+
+---
+
+## 🔎 Supported Queries and Entities
+
+### Supported Query Types
+
+| Intent | Description | Example |
+|---|---|---|
+| `count` | Counts matching assets | How many laptops are in Johor? |
+| `sum` | Calculates total acquisition value | What is the total asset value in Kuala Lumpur? |
+| `list` | Displays matching asset records | Show all available projectors. |
+
+### Entity Extraction
+
+| Entity | Supported Values |
 |---|---|
-| Count | How many laptops are available? |
-| Count | Count all assets in Johor. |
-| Sum | What is the total acquisition value? |
-| Sum | How much are the assets worth? |
-| List | Show me all available projectors. |
-| List | Which assets need maintenance? |
+| Asset Category | Laptop, Computer, Projector, Printer, Scanner |
+| Centre | Johor, Kuala Lumpur, KL, Selangor |
+| Status | Available, In use, Maintenance, Under repair |
+| Asset ID | A001-style identifiers |
 
-The `TfidfVectorizer` uses:
+### Example Entity Normalization
 
-- Lowercase normalization.
-- Unigrams and bigrams (1–2 word n-grams).
-- Sublinear term frequency.
-- Unicode accent stripping.
-
-#### Classification Process
-
-1. Transform the user query using the fitted TF-IDF vectorizer.
-2. Calculate cosine similarity against the training examples.
-3. Determine the maximum similarity score for each intent.
-4. Apply keyword bonuses for explicit action words.
-5. Select the highest-scoring intent.
-6. Apply the domain-word gate.
-
-#### Keyword Bonuses
-
-| Keyword Pattern | Intent | Bonus |
-|---|---|---:|
-| How many, count, number of, quantity | Count | +0.20 |
-| Total value, acquisition value, worth, sum, amount, cost | Sum | +0.20 |
-| Show, list, find, display, identify | List | +0.10 |
-
-### 3. Domain-Word Gate
-
-A similarity score alone is not sufficient to accept a query.
-
-The application checks whether the normalized question contains at least one recognized domain word.
-
-Supported domain vocabulary includes:
-
-- Asset categories.
-- Centre names.
-- Asset statuses.
-- Asset IDs.
-- Supported action words.
-
-If no recognized domain word is found, or the intent confidence is below `0.20`, the query is classified as `unknown`.
-
-This helps prevent unrelated questions from being incorrectly interpreted as asset queries.
-
-### 4. Entity Extraction
-
-Entity extraction is rule-based.
-
-| Entity | Extraction Method |
+| User Input | Normalized Value |
 |---|---|
-| Asset ID | Regular expression matching A### |
-| Asset Category | Alias-to-canonical-name mapping |
-| Centre | Longest-match-first alias matching |
-| Status | Longest-match-first alias matching |
+| computer | Laptop |
+| printers | Printer |
+| KL | Kuala Lumpur |
+| under repair | Maintenance |
 
-Examples:
+### Unsupported Queries
 
-- `computer` → `Laptop`
-- `printers` → `Printer`
-- `KL` → `Kuala Lumpur`
-- `under repair` → `Maintenance`
-
-### 5. Unsupported and Unknown Queries
-
-The application distinguishes between two types of unsuccessful queries.
-
-**Unsupported query**
-
-A question references information that is not included in the dataset.
+A query is unsupported when the requested information is not represented in the dataset.
 
 Example:
 
@@ -469,11 +617,11 @@ Example:
 When does the warranty for A001 expire?
 ```
 
-Because warranty information is not modeled in the current dataset, the application returns an unavailable response.
+The current dataset does not include warranty information, so the system should return an unavailable response.
 
-**Unknown query**
+### Unknown Queries
 
-A question cannot confidently be mapped to a supported intent.
+A query is unknown when the system cannot confidently identify a supported asset operation.
 
 Example:
 
@@ -481,81 +629,17 @@ Example:
 What is the weather forecast tomorrow?
 ```
 
-The application returns an unknown-intent response rather than inventing an answer.
-
-### 6. Optional LLM Fallback (Gemini)
-
-ADiLE includes an optional, pluggable LLM intent-extraction fallback powered by Google Gemini (`gemini-1.5-flash`).
-
-- **What it does:** When the primary TF-IDF engine classifies a paraphrased question as `unknown`, the LLM is optionally called with a strict JSON schema to extract *only* `{"intent", "filters"}`.
-- **Explicit honesty:** TF-IDF still satisfies core requirements on its own. The LLM is strictly an optional flexibility layer for paraphrases. **The LLM never sees or produces numbers, IDs, or rows.** All numeric calculations and filtering remain 100% deterministic, computed by pandas from `data/assets.csv`. This is an intent-extraction fallback, not Retrieval-Augmented Generation (RAG).
-- **How to enable locally:**
-  Create `.streamlit/secrets.toml` in your project root (this file is git-ignored):
-  ```toml
-  GEMINI_API_KEY = "your-gemini-api-key-here"
-  ```
-- **How to enable on Streamlit Community Cloud:**
-  Navigate to your deployed app dashboard → **Manage app** → **Settings** → **Secrets**, and add:
-  ```toml
-  GEMINI_API_KEY = "your-gemini-api-key-here"
-  ```
-- **How to disable:**
-  Remove or clear `GEMINI_API_KEY` from your secrets. Without the key (or if the API call fails), the app gracefully degrades and operates entirely offline via TF-IDF with zero crash risk.
-- **UI Indicator:** When the LLM successfully interprets a query, the NLP Interpretation expander displays a small caption: `Answered by: Gemini fallback` (compared to `Answered by: TF-IDF`).
-
-### 7. Deterministic Answer Computation
-
-The main answer function is:
-
-```python
-answer_question(question, dataframe)
-```
-
-Its processing sequence is:
-
-1. Interpret the question.
-2. Check whether the intent is supported.
-3. Extract the relevant entities.
-4. Filter a copy of the supplied DataFrame.
-5. Calculate the requested result.
-6. Return the answer and supporting records.
-
-The calculation logic is:
-
-| Intent | Calculation |
-|---|---|
-| `count` | Number of matching rows |
-| `sum` | Sum of matching `Value (RM)` values |
-| `list` | Number of matching rows, with matching records displayed |
-
-The structured result contains:
-
-```text
-success
-message
-interpretation
-records
-result
-```
-
-The important principle is that changing the dataset changes the next answer automatically.
+The system should return an unknown-intent response instead of fabricating an asset result.
 
 ---
 
-## 🔎 Evidence and Traceability
+## 🔍 Evidence and RAG Verification
 
-Every successful query provides supporting evidence so that users can verify the result.
+ADiLE separates deterministic calculation from natural-language generation.
 
-The application displays:
+Every successful deterministic query is based on the current dataset.
 
-- The final answer.
-- Matching Asset IDs.
-- Matching dataset rows.
-- The arithmetic calculation for SUM queries.
-- The number of matching records for COUNT queries.
-- The NLP Interpretation panel.
-
-### Example: SUM Query
+### Example SUM Query
 
 **Question:**
 
@@ -571,145 +655,268 @@ What is the total acquisition value in Kuala Lumpur?
 | A005 | Projector | Kuala Lumpur | 2,500 |
 | A006 | Printer | Kuala Lumpur | 1,800 |
 
-**Calculation:**
+**Deterministic calculation:**
 
 ```text
 RM 4,000 + RM 2,500 + RM 1,800 = RM 8,300
 ```
 
-**Result:**
+**Expected result:**
 
 ```text
 Total acquisition value: RM 8,300.00
 ```
 
-The displayed records allow the evaluator to independently verify the calculation.
+The retrieved rows allow users to independently verify the result.
+
+### Verification Rules
+
+| Verification | Expected Behavior |
+|---|---|
+| Asset ID validation | Every generated Asset ID must belong to the retrieved records |
+| Amount validation | Generated RM amounts must match the deterministic result |
+| Verification failure | Discard generated answer |
+| Missing Groq API key | Use deterministic processing |
+| Empty retrieval | Do not generate an unsupported evidence-based answer |
+
+### RAG Response Example
+
+The `/rag-ask` endpoint returns a structured response.
+
+```json
+{
+  "deterministic": {
+    "success": true,
+    "intent": "sum",
+    "result": 8300,
+    "records": [],
+    "filters": {
+      "asset": null,
+      "centre": "Kuala Lumpur",
+      "status": null,
+      "asset_id": null
+    }
+  },
+  "rag_available": true,
+  "rag_verified": true,
+  "rag_source": "groq",
+  "rag_answer": "Total acquisition value in Kuala Lumpur is RM 8,300 across assets A004, A005, A006.",
+  "rag_reason": null,
+  "retrieved": []
+}
+```
+
+The example illustrates the response structure; the actual `records` and `retrieved` arrays contain returned dataset records.
+
+**`rag_source` values:**
+
+- `groq` — Groq was used and the generated answer was verified.
+- `none` — LLM unavailable; deterministic processing is used.
 
 ---
 
-## 🧪 Acceptance Test Scenarios
+## 📡 FastAPI Documentation
 
-The prototype includes eight automated acceptance tests.
+The FastAPI backend provides REST endpoints for querying, retrieving, updating, and uploading asset records.
 
-| Test ID | Query / Scenario | Expected Result |
+**Main implementation:** `api/main.py`
+
+### API Endpoint Reference
+
+| Method | Endpoint | Purpose |
 |---|---|---|
-| TC-01 | How many laptops are at the Johor centre? | 2 — A001, A002 |
-| TC-02 | Which assets need maintenance? | A003, A006 |
-| TC-03 | Total acquisition value in Kuala Lumpur? | RM 8,300 |
-| TC-04 | Which projectors are available? | A005 |
-| TC-05 | When does the warranty for A001 expire? | Unavailable |
-| TC-06 | Change A001 value to RM 5,000 | Johor total becomes RM 10,700 |
-| TC-07 | Change A001 status to Maintenance | A001, A003, A006 |
-| TC-08 | What is the weather forecast tomorrow? | Unknown intent |
+| POST | `/ask` | Deterministic NLP query with optional Groq fallback |
+| POST | `/rag-ask` | Full RAG query with answer verification |
+| GET | `/assets` | Paginated asset retrieval |
+| PUT | `/assets` | Update asset records |
+| POST | `/upload-csv` | Upload and validate a CSV dataset |
+| GET | `/health` | Application health and configuration information |
 
-### Expected Results Explained
+### 1. POST `/ask`
 
-**TC-01 — Count laptops in Johor**
+Processes a natural-language question using the deterministic NLP engine and optional Groq intent fallback.
+
+### 2. POST `/rag-ask`
+
+Runs the full retrieval, generation, and verification workflow.
+
+The response includes:
+
+- Deterministic result.
+- RAG availability.
+- Verification status.
+- RAG source.
+- Generated answer.
+- Verification reason.
+- Retrieved records.
+
+### 3. GET `/assets`
+
+Retrieves asset records with pagination.
+
+| Setting | Value |
+|---|---:|
+| Default page size | 50 |
+| Maximum page size | 500 |
+
+### 4. PUT `/assets`
+
+Supports asset record updates through the API.
+
+The documented implementation uses delta row updates so only changed rows need to be written.
+
+### 5. POST `/upload-csv`
+
+Accepts CSV dataset uploads and performs validation before updating the stored dataset.
+
+### 6. GET `/health`
+
+Returns application health information, including:
+
+- Dataset row count.
+- Maximum API upload size.
+- RAG enabled status.
+
+### Interactive API Documentation
+
+When the FastAPI backend is running, open:
 
 ```text
-A001
-A002
-
-Total: 2 laptops
+http://localhost:8000/docs
 ```
-
-**TC-02 — Maintenance assets**
-
-```text
-A003
-A006
-```
-
-**TC-03 — Kuala Lumpur total value**
-
-```text
-RM 4,000 + RM 2,500 + RM 1,800
-= RM 8,300
-```
-
-**TC-04 — Available projectors**
-
-```text
-A005
-```
-
-**TC-05 — Warranty information**
-
-The application reports that warranty information is unavailable because the dataset does not contain warranty fields.
-
-**TC-06 — Dataset mutation**
-
-After changing A001's value from RM 3,000 to RM 5,000:
-
-```text
-RM 5,000 + RM 3,500 + RM 2,200
-= RM 10,700
-```
-
-**TC-07 — Status mutation**
-
-After changing A001's status to Maintenance:
-
-```text
-A001
-A003
-A006
-```
-
-**TC-08 — Out-of-domain question**
-
-The application identifies the query as unknown instead of returning an unrelated asset result.
 
 ---
 
-## ✅ Data Validation
+## 📤 CSV Upload and Dataset Management
 
-The editable dataset is validated whenever the user saves changes.
+ADiLE supports uploading a replacement CSV dataset and editing asset records.
 
-### Validation Rules
+### Streamlit CSV Upload
 
-1. All five required columns must be present and in the correct order.
-2. Asset ID cannot be empty.
-3. Asset category cannot be empty.
-4. Centre cannot be empty.
-5. Status cannot be empty.
-6. Asset IDs must follow the `A###` format.
-7. Asset IDs must be unique.
-8. Asset values must be numeric.
-9. Asset values must be non-negative.
+The Streamlit interface provides an uploader in the **Upload New Dataset (CSV)** section.
 
-Invalid data blocks the save operation and produces an error message.
+The upload workflow is:
 
-This helps preserve dataset integrity and prevents invalid records from affecting query calculations.
+1. User selects a CSV file.
+2. The application validates the dataset schema.
+3. The validated CSV is written to the configured dataset location.
+4. The asset service refreshes its cache.
+5. The Streamlit interface reruns to display updated data.
+
+### Required CSV Schema
+
+```text
+Asset ID,Asset,Centre,Status,Value (RM)
+```
+
+All required columns must be present.
+
+### Streamlit Upload Limit
+
+The Streamlit uploader is configured through:
+
+```toml
+[server]
+maxUploadSize = 500
+```
+
+This sets the configured Streamlit upload limit to 500 MB.
+
+### FastAPI Upload Limit
+
+The FastAPI backend has a separate configuration:
+
+| Variable | Default | Purpose |
+|---|---:|---|
+| `ADILE_MAX_UPLOAD_MB` | 25 | Maximum CSV upload size for the API |
+
+The Streamlit and FastAPI upload limits are separate settings.
+
+### Other Backend Configuration
+
+| Variable | Default | Purpose |
+|---|---|---|
+| `ADILE_DATA_FILE` | `data/assets.csv` | CSV dataset location |
+| `ADILE_MAX_UPLOAD_MB` | `25` | API upload size limit |
+| `FRONTEND_ORIGIN` | `http://localhost:5173` | Allowed frontend origin |
+| `GROQ_API_KEY` | Unset | Enables optional LLM functionality |
+
+### Data Validation
+
+The application validates:
+
+- Required column presence.
+- Asset ID format.
+- Unique Asset IDs.
+- Non-empty asset fields.
+- Numeric asset values.
+- Non-negative asset values.
+
+Invalid data should not replace the existing valid dataset.
+
+### Important: Cloud Persistence
+
+Streamlit Community Cloud uses an ephemeral filesystem.
+
+Uploaded changes may be lost when the application restarts or a new deployment is made. After a reset, the dataset returns to the version available in the repository.
+
+Persistent multi-user dataset storage would require a database or another persistent storage service.
 
 ---
 
-## 🧪 Running Tests
+## 🧪 Automated Testing
 
-Run the automated test suite from the project root:
+ADiLE includes an automated test suite containing **28 tests**.
+
+<details>
+<summary><strong>Test suite summary</strong></summary>
+
+| Test File | Tests | Coverage |
+|---|---:|---|
+| `tests/test_nlp_engine.py` | 10 | TF-IDF intent classification, filters, mutations, unknown queries, disabled LLM fallback |
+| `tests/test_rag_api.py` | 18 | API behavior, RAG verification, CSV upload, pagination, truncation, performance, and fallback scenarios |
+| **Total** | **28** | **NLP, API, RAG, and data-management functionality** |
+
+</details>
+
+### Test Result
+
+```text
+28 passed, 2 warnings
+```
+
+### Run the Test Suite
 
 ```bash
 pytest -v
 ```
 
-The eight tests cover:
+The test suite covers:
 
-1. Johor laptop count.
-2. Maintenance asset identification.
-3. Kuala Lumpur acquisition-value calculation.
-4. Available projector identification.
-5. Unsupported warranty query.
-6. Updated calculation after dataset mutation.
-7. Updated maintenance records after dataset mutation.
-8. Unknown-intent handling.
+- Intent classification.
+- Asset filter extraction.
+- Count and sum calculations.
+- Dataset mutation.
+- Unsupported warranty queries.
+- Unknown-intent handling.
+- API endpoint behavior.
+- RAG verified and rejected paths.
+- RAG-disabled behavior.
+- CSV upload validation.
+- Pagination and response truncation.
+- Performance-related scenarios.
 
-Tests 6 and 7 are particularly important because they verify that the answer depends on the current dataset rather than hard-coded values.
+### Important Test Principle
+
+The dataset mutation tests verify that results are calculated from current data rather than hard-coded values.
+
+LLM calls are mocked in the automated tests, so a live Groq API key is not required to execute the test suite.
 
 ---
 
 ## 🎬 Demo Guide
 
-The following sequence demonstrates the main application capabilities.
+The following demonstration sequence showcases the application's main capabilities.
 
 ### Step 1 — Launch the Application
 
@@ -723,152 +930,324 @@ Open:
 http://localhost:8501
 ```
 
-Show the application interface and overview metrics.
+Alternatively, use the live application:
 
-### Step 2 — Demonstrate a COUNT Query
+https://adile-asset-ai.streamlit.app
 
-Enter:
+### Step 2 — COUNT Query
+
+**Question:**
 
 ```text
 How many laptops are at the Johor centre?
 ```
 
-Show the result, matching Asset IDs, and NLP Interpretation panel.
+**Expected result:**
 
-### Step 3 — Demonstrate a LIST Query
+```text
+2
+```
 
-Enter:
+Matching Asset IDs:
+
+```text
+A001
+A002
+```
+
+### Step 3 — LIST Query
+
+**Question:**
 
 ```text
 Which assets need maintenance?
 ```
 
-Expected records:
+**Expected records:**
 
 ```text
 A003
 A006
 ```
 
-### Step 4 — Demonstrate a SUM Query
+### Step 4 — SUM Query
 
-Enter:
+**Question:**
 
 ```text
 What is the total acquisition value in Kuala Lumpur?
 ```
 
-Show the RM 8,300 result and the arithmetic calculation.
+**Expected result:**
 
-### Step 5 — Demonstrate Unsupported Information
+```text
+RM 8,300
+```
 
-Enter:
+Show the supporting records and arithmetic calculation.
+
+### Step 5 — Groq Fallback
+
+**Question:**
+
+```text
+What equipment is broken?
+```
+
+Expected interpretation:
+
+```text
+Answered by: Groq fallback
+Intent: list
+Status: Maintenance
+```
+
+This demonstrates the optional LLM interpretation path when the primary classifier cannot confidently interpret the phrasing.
+
+### Step 6 — Unsupported Query
+
+**Question:**
 
 ```text
 When does the warranty for A001 expire?
 ```
 
-Show the unavailable response.
-
-### Step 6 — Demonstrate Dynamic Dataset Updates
-
-Change A001's value from:
+Expected behavior:
 
 ```text
-3000
+Warranty information is unavailable.
 ```
 
-to:
+The dataset does not contain warranty fields.
 
-```text
-5000
-```
+### Step 7 — Unknown Query
 
-Save the dataset and ask:
-
-```text
-What is the total acquisition value in Johor?
-```
-
-Expected result:
-
-```text
-RM 10,700
-```
-
-### Step 7 — Demonstrate Unknown Intent
-
-Enter:
+**Question:**
 
 ```text
 What is the weather forecast tomorrow?
 ```
 
-Show the unknown-intent response.
+Expected behavior:
+
+```text
+Unknown intent
+```
+
+The application should not generate an unrelated asset answer.
+
+### Step 8 — Dynamic Dataset Update
+
+Change the value of A001:
+
+```text
+Original value: RM 3,000
+Updated value:  RM 5,000
+```
+
+Save the changes and ask:
+
+```text
+What is the total acquisition value in Johor?
+```
+
+**Expected result:**
+
+```text
+RM 5,000 + RM 3,500 + RM 2,200 = RM 10,700
+```
+
+This demonstrates that the answer is calculated from the updated dataset.
+
+---
+
+## 🔐 Security and Secret Management
+
+ADiLE uses runtime secret configuration for API credentials.
+
+### API Key Protection
+
+The Groq API key should never be committed to:
+
+- GitHub repositories.
+- Python source files.
+- Test files.
+- Public logs.
+- Commit messages.
+- Documentation examples containing real credentials.
+
+### Runtime Secret Sources
+
+| Component | Secret Source |
+|---|---|
+| Streamlit | `st.secrets` or supported runtime environment configuration |
+| FastAPI | `os.environ` |
+| CLI | Environment variables |
+| Automated tests | Mocked LLM calls |
+
+### Git Ignore Configuration
+
+The following files should be excluded from version control:
+
+```gitignore
+.streamlit/secrets.toml
+.env
+.env.*
+venv/
+__pycache__/
+.pytest_cache/
+*.pyc
+```
+
+### Recommended Security Practices
+
+- Use a separate API key for development and production.
+- Rotate credentials if they are accidentally exposed.
+- Restrict file upload sizes.
+- Validate CSV schema and values before saving.
+- Avoid exposing sensitive exception messages.
+- Use appropriate CORS restrictions for the API.
+- Protect shared datasets against concurrent write conflicts.
+- Use persistent, access-controlled storage for confidential asset data.
+
+### Graceful API Failure
+
+If the Groq API key is missing or the API request fails, the application should fall back to deterministic processing instead of depending on the LLM for basic asset queries.
+
+---
+
+## ⚡ Scalability and Performance
+
+The application includes several implementation approaches intended to improve efficiency.
+
+| Concern | Implementation |
+|---|---|
+| Repeated TF-IDF fitting | Content-hash-based vector cache |
+| Large CSV processing | Vectorized Pandas operations |
+| Concurrent CSV writes | Threading lock |
+| Partial file writes | Temporary file followed by atomic replacement |
+| Asset retrieval | Paginated API |
+| Maximum API page size | 500 records |
+| Dataset updates | Delta row updates |
+| RAG retrieval | Top-k relevant asset records |
+| RAG verification | Asset ID and numerical amount checks |
+| LLM usage | Optional, only when configured |
+
+### TF-IDF Caching
+
+The implementation uses a content-based cache identified by a dataset hash.
+
+This avoids repeating the vectorizer fitting step when the underlying dataset has not changed.
+
+### CSV Write Safety
+
+The storage implementation uses a write lock and temporary-file replacement to reduce the risk of partial dataset writes.
+
+### Important Scalability Boundary
+
+ADiLE is still a CSV-backed prototype. Caching, pagination, and upload controls improve its operation, but they do not make it equivalent to a database-backed, distributed production asset-management system.
+
+---
+
+## 🌐 Deployment
+
+### Live Streamlit Application
+
+| Environment | URL | Provider |
+|---|---|---|
+| Production Streamlit App | [adile-asset-ai.streamlit.app](https://adile-asset-ai.streamlit.app) | Streamlit Community Cloud |
+| Source Repository | [Atef123Ahabab/ADiLE](https://github.com/Atef123Ahabab/ADiLE) | GitHub |
+| FastAPI Backend | Run locally or deploy separately | Uvicorn |
+
+### Streamlit Deployment
+
+The application is available at:
+
+https://adile-asset-ai.streamlit.app
+
+For the Groq functionality, configure the `GROQ_API_KEY` through the Streamlit application secrets settings.
+
+### Running the FastAPI Backend Locally
+
+From the repository root:
+
+```bash
+uvicorn api.main:app --reload --port 8000
+```
+
+The API is available at:
+
+```text
+http://localhost:8000
+```
+
+Interactive documentation:
+
+```text
+http://localhost:8000/docs
+```
+
+The backend can be deployed separately from Streamlit if an independent API hosting environment is configured.
 
 ---
 
 ## ⚠️ Limitations
 
-The current implementation is a focused proof of concept.
+ADiLE is a focused proof of concept rather than a complete production asset-management platform.
 
 | Limitation | Explanation |
 |---|---|
-| Small dataset | Uses eight synthetic asset records |
-| English-only | Queries are designed for English |
-| Phrase-based classifier | Unfamiliar paraphrases may return unknown |
-| Limited asset categories | Supports a predefined set of categories |
-| No database | Uses local CSV storage |
-| No authentication | Does not implement multi-user access |
-| No ADiLE integration | Operates independently as a prototype |
-| Local persistence | Concurrent editing is not handled |
-| Cloud persistence | Streamlit Community Cloud filesystem changes are not guaranteed to survive restarts |
-
-The application is not intended to replace a production asset-management system.
-
----
-
-## 🔐 Security and Privacy
-
-The prototype follows a local-processing approach.
-
-- No external AI API keys are required.
-- No cloud AI service is used.
-- The sample dataset contains fictional records.
-- Input and dataset values are validated.
-- Data is stored locally in CSV format.
-
-No real or confidential asset records should be added to a public demonstration repository.
+| Small sample dataset | Includes eight synthetic asset records |
+| English-language queries | Current examples and entity mappings target English |
+| CSV persistence | Does not provide full database-backed persistence |
+| Ephemeral cloud storage | Streamlit Cloud may reset uploaded dataset changes |
+| No authentication | Does not provide a complete multi-user identity system |
+| No enterprise permissions | No complete organization-based access-control model |
+| Limited entity vocabulary | Supports predefined asset categories, centres, statuses, and IDs |
+| No warranty fields | Warranty-related queries cannot be answered from the current schema |
+| LLM dependency | Optional Groq features require a valid API key and service availability |
+| Prototype scale | Not designed as a distributed enterprise asset platform |
 
 ---
 
 ## 🔮 Future Improvements
 
-Potential improvements include:
-
-### NLP Improvements
+### NLP and AI
 
 - Semantic embeddings for more flexible paraphrase handling.
 - Expanded intent classification.
 - Improved entity recognition.
-- Support for additional languages.
+- Multilingual natural-language queries.
 - Better handling of ambiguous questions.
+- More extensive verification of generated responses.
 
 ### Data and Reporting
 
 - Database-backed persistence.
+- PostgreSQL or SQLite integration.
 - Date fields and date-range queries.
-- PDF and CSV report generation.
-- Advanced asset filtering.
-- More detailed analytics and dashboards.
+- PDF report generation.
+- Advanced asset analytics.
+- Larger dataset support.
+- More detailed filtering and reporting.
 
-### Application Improvements
+### Application Development
 
+- React and Vite frontend.
+- Improved chat-style query interface.
 - Multi-user authentication.
 - Role-based access control.
 - Audit logs.
 - Concurrent editing support.
-- Integration with an ADiLE asset-management API.
+- Integration with an existing asset-management platform.
+
+### Scalability
+
+- DuckDB or database-backed processing for larger datasets.
+- Chunked CSV uploads.
+- Persistent object storage.
+- Background processing for large imports.
+- More comprehensive monitoring and logging.
 
 ---
 
@@ -878,23 +1257,28 @@ Potential improvements include:
 |---|---|
 | Project Name | ADiLE |
 | Full Name | AI-Powered Asset Query & Reporting |
-| Project Type | NLP-Based Asset Query Prototype |
+| Project Type | NLP + RAG Asset Query Prototype |
 | Programming Language | Python |
-| Interface | Streamlit |
+| User Interface | Streamlit |
+| Backend | FastAPI |
 | NLP Technique | TF-IDF + Cosine Similarity |
 | Entity Extraction | Rule-Based |
+| LLM Provider | Groq |
+| LLM Model | `openai/gpt-oss-120b` |
+| RAG Engine | Retrieval + Answer Synthesis |
+| Verification | Asset ID allow-list + Amount Matching |
 | Data Processing | Pandas |
 | Dataset | Local CSV |
 | Testing Framework | Pytest |
-| AI API | Optional (Gemini for intent extraction only) |
-| Deployment Model | Local Application |
+| Automated Tests | 28 |
+| Deployment | Streamlit Community Cloud |
 | Project Scope | Educational Proof of Concept |
 
 ---
 
 ## 🎓 Learning Outcomes
 
-This project demonstrates practical understanding of:
+This project demonstrates practical experience with:
 
 - Natural Language Processing.
 - Text normalization.
@@ -902,141 +1286,37 @@ This project demonstrates practical understanding of:
 - Cosine similarity.
 - Intent classification.
 - Rule-based entity extraction.
+- Large Language Model integration.
+- Retrieval-Augmented Generation.
 - Deterministic data processing.
-- Dataset validation.
-- Evidence-based reporting.
-- Python application development.
-- Streamlit interface development.
+- Hallucination verification.
+- REST API development.
+- FastAPI backend architecture.
+- Streamlit application development.
+- CSV upload and validation.
 - Automated acceptance testing.
-- Explainable and traceable AI workflows.
-
-The project demonstrates how lightweight NLP can provide a practical natural-language interface without relying on a large language model or external AI API.
-
----
-
-## 🤖 What is RAG Here and What It Does Not Do
-
-The RAG layer in ADiLE is a **verified** retrieval-augmented generation pipeline with a strict contract:
-
-- **Retrieve**: The top-k asset rows most similar to the user's question (TF-IDF cosine similarity).
-- **Generate**: A concise natural-language answer from Gemini (`gemini-1.5-flash`), restricted to the retrieved rows.
-- **Verify**: Every RM amount, count, and Asset ID mentioned by the LLM is compared against the deterministic pandas answer. If any check fails, the generated text is discarded and only the deterministic answer is shown.
-
-**What it does NOT do:**
-- It does **not** retrieve over documents, PDFs, or external knowledge bases — only the local `data/assets.csv`.
-- It does **not** compute numbers; the LLM is forbidden from inventing sums, counts, or IDs.
-- It does **not** replace the deterministic engine — `nlp_engine.answer_question_ai()` remains the source of truth.
-- It gracefully degrades: without `GEMINI_API_KEY`, or if retrieval returns zero rows, the app behaves exactly like the TF-IDF version.
+- API testing.
+- Data integrity and traceability.
+- AI-assisted application engineering.
 
 ---
 
-## 🚀 Running the React + FastAPI Stack
+## 👨‍💻 Author
 
-### Prerequisites
-- Python 3.11+
-- Node.js 18+ and npm
-- Optional: `GEMINI_API_KEY` for RAG + LLM fallback
+**Atef Ahabab**
 
-### 1. Start the FastAPI Backend
-```bash
-# From repo root
-cd api
-# Install deps once (or use the root venv)
-pip install fastapi uvicorn pydantic python-multipart google-generativeai scikit-learn pandas
+Computer Science & Engineering | Software Development | AI & NLP
 
-# Set optional RAG key
-export GEMINI_API_KEY="PASTE-YOUR-KEY-HERE"
-
-# Run
-uvicorn main:app --reload --port 8000
-```
-
-The API will be at `http://localhost:8000`. Interactive docs at `/docs`.
-
-### 2. Start the React Frontend
-```bash
-cd frontend
-npm install          # one-time install
-npm run dev          # Vite dev server at http://localhost:5173
-```
-
-The frontend proxies API calls to `http://localhost:8000` (configurable via `VITE_API_URL`).
-
-### 3. Combined Development (from repo root)
-```bash
-# With concurrently (install: pip install concurrently)
-make dev
-```
-This runs both servers in parallel.
-
-### Environment Variables (Backend)
-| Variable | Default | Purpose |
-|---|---|---|
-| `ADILE_DATA_FILE` | `data/assets.csv` | Path to the asset CSV |
-| `ADILE_MAX_UPLOAD_MB` | `25` | Max CSV upload size |
-| `FRONTEND_ORIGIN` | `http://localhost:5173` | CORS allowed origin |
-| `GEMINI_API_KEY` | *(unset)* | Enables RAG & LLM fallback |
-
-### Environment Variables (Frontend)
-| Variable | Default | Purpose |
-|---|---|---|
-| `VITE_API_URL` | `http://localhost:8000` | Backend base URL |
+- **GitHub:** [Atef123Ahabab](https://github.com/Atef123Ahabab)
+- **Project Repository:** [ADiLE](https://github.com/Atef123Ahabab/ADiLE)
+- **Live Application:** [ADiLE on Streamlit](https://adile-asset-ai.streamlit.app)
 
 ---
 
-## ⚡ Scalability Notes
+<p align="center">
+  <strong>ADiLE — Making Asset Information Accessible Through Natural Language and Verified AI.</strong>
+</p>
 
-| Concern | How ADiLE Handles It |
-|---|---|
-| **Large CSV (≥ 50k rows)** | TF-IDF vectorizer is cached keyed by a fast content hash (`_ROW_VECTOR_CACHE`). Subsequent `/rag-ask` calls skip the `fit()` step and run in O(N) per query. |
-| **Concurrent writers** | A single `threading.Lock` guards CSV writes; atomic `tempfile → replace` avoids partial files. |
-| **Pagination & filtering** | Server-side, vectorised pandas operations; default page size 50, hard cap 500. |
-| **Virtualised table** | Frontend uses `@tanstack/react-virtual` — renders only visible rows, so 100k rows stay smooth. |
-| **No database** | By design — local CSV keeps the prototype simple and portable. For production, swap `storage.py` for a real DB. |
-| **RAG cost** | One LLM call per `/rag-ask`; temperature 0.1, `max_output_tokens` low. The verify step costs ~O(k) and is negligible. |
-| **Streamlit coexistence** | The original `app.py` is unchanged and still works at `https://adile-asset-ai.streamlit.app`. |
-
----
-
-## 🔐 Secret Handling
-
-**The API key is NEVER present in this repo, in any source file, in a test, in a log line, in a commit message, or in the README.**
-
-### Runtime Sources Only
-| Component | Reads Key From |
-|---|---|
-| Streamlit (`app.py`) | `st.secrets["GEMINI_API_KEY"]` |
-| FastAPI / CLI / tests | `os.environ.get("GEMINI_API_KEY")` |
-
-### How to Enable Locally
-Create `.streamlit/secrets.toml` (git-ignored):
-```toml
-GEMINI_API_KEY = "PASTE-YOUR-KEY-HERE"
-```
-
-### How to Enable on Streamlit Community Cloud
-1. Open your deployed app dashboard.
-2. **Manage app → Settings → Secrets**.
-3. Paste:
-   ```toml
-   GEMINI_API_KEY = "PASTE-YOUR-KEY-HERE"
-   ```
-
-### How to Enable for FastAPI
-```bash
-export GEMINI_API_KEY="PASTE-YOUR-KEY-HERE"
-uvicorn api.main:app --reload --port 8000
-```
-
-### Security Rules Enforced by This Project
-- `.streamlit/secrets.toml` and `.env*` are in `.gitignore` (enforced).
-- No test ever requires a live key; LLM calls are mocked.
-- If a key-shaped string (`AIza…` or `AQ.…`) is detected in the repo, CI will fail (add a pre-commit hook if needed).
-- Removing the key (or if the LLM call fails) **silently disables** RAG and the LLM fallback — the app behaves exactly like the deterministic TF-IDF version.
-
----
-
-**Repository:** [Atef123Ahabab/ADiLE](https://github.com/Atef123Ahabab/ADiLE)
-
-⭐ If you find this project interesting, consider giving the repository a star!
-
+<p align="center">
+  ⭐ If you find this project interesting, consider giving the repository a star!
+</p>
