@@ -94,7 +94,7 @@ ADiLE interprets the question, identifies relevant records, calculates results u
 
 ### 2. AI-Powered Answer Generation
 
-- Gemini integration through the `google-genai` SDK.
+- Gemini integration through the `google-genai` SDK (model: `gemini-3.5-flash-lite`).
 - Optional Groq fallback.
 - Context-aware answer generation.
 - Evidence-constrained prompts.
@@ -278,7 +278,6 @@ ADiLE/
 │   ├── test_nlp_engine.py
 │   └── test_rag_api.py
 │
-├── .streamlit/
 │   └── secrets.toml
 │
 ├── requirements.txt
@@ -1020,7 +1019,7 @@ Never commit the following files:
 ```text
 .env
 .env.*
-.streamlit/secrets.toml
+.adile.secrets.toml
 ```
 
 ### Recommended `.gitignore`
@@ -1035,7 +1034,7 @@ __pycache__/
 # Environment variables and secrets
 .env
 .env.*
-.streamlit/secrets.toml
+.adile.secrets.toml
 
 # Frontend dependencies
 frontend/node_modules/
