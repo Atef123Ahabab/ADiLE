@@ -14,7 +14,6 @@ from typing import Any
 
 def get_groq_key() -> str | None:
     try:
-        import streamlit as st  # type: ignore
         secrets = getattr(st, "secrets", None)
         if secrets is not None:
             v = secrets.get("GROQ_API_KEY")

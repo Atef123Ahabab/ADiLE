@@ -208,7 +208,7 @@ def test_rag_verified_when_llm_repeats_8300(mock_assets_csv):
     data = response.json()
     assert data["rag_available"] is True
     assert data["rag_verified"] is True
-    assert data["rag_source"] == "groq"
+    assert data["rag_source"] in ("gemini", "groq")
     assert "8,300" in data["rag_answer"].replace("\u202f", "").replace(" ", "")
 
 
@@ -216,6 +216,9 @@ def test_rag_rejected_when_llm_invents_9999(mock_assets_csv):
     """Groq (mocked) invents RM 9,999 + A999 — verification must reject."""
     from unittest.mock import patch
     with patch(
+        "src.rag_engine._gemini_generate_text",
+        return_value="The total value is RM 9,999 for asset A999.",
+    ), patch(
         "src.rag_engine._llm_ask_text",
         return_value=("The total value is RM 9,999 for asset A999.", "groq"),
     ):
@@ -234,7 +237,8 @@ def test_rag_disabled_without_key(mock_assets_csv, monkeypatch):
     """With no LLM provider available, RAG returns rag_available=False."""
     from unittest.mock import patch
     monkeypatch.setenv("GROQ_API_KEY", "")
-    with patch(
+    monkeypatch.delenv("GEMINI_API_KEY", raising=False)
+    with patch("src.rag_engine._gemini_generate_text", return_value=None), patch(
         "src.rag_engine._llm_provider",
         return_value={"name": "groq", "available": False},
     ):

@@ -13,15 +13,37 @@ from sklearn.metrics.pairwise import cosine_similarity
 from .llm_provider import ask_text as _llm_ask_text, provider as _llm_provider
 
 try:
-    import google.generativeai as genai
+    from google import genai
 except ImportError:  # pragma: no cover
     genai = None
 
-RAG_MODEL = "gemini-1.5-flash"
+RAG_MODEL = "gemini-3.5-flash-lite"
 
 # Simple in-memory cache for large dataset vectorization
 _VECTORIZER_CACHE: dict[str, tuple[TfidfVectorizer, Any]] = {}
 
+
+
+def _gemini_generate_text(prompt: str):
+    """Call Gemini via google-genai. Returns None if key missing or call fails."""
+    import os as _os
+    key = _os.environ.get("GEMINI_API_KEY")
+    if not key:
+        return None
+    try:
+        from google import genai
+        client = genai.Client(api_key=key)
+        resp = client.models.generate_content(
+            model="gemini-3.5-flash-lite",
+            contents=prompt,
+        )
+        text = getattr(resp, "text", None)
+        if isinstance(text, str) and text.strip():
+            return text.strip()
+        return None
+    except Exception as e:
+        print(f"[rag_engine] Gemini error: {type(e).__name__}")
+        return None
 
 def _get_dataframe_hash(df: pd.DataFrame) -> str:
     """Compute a fast hash of DataFrame shape and content sample/summary."""
@@ -117,7 +139,7 @@ def rag_answer(question: str, df: pd.DataFrame, api_key: str | None, determinist
     retrieved = retrieve_top_k(question, df, k=8)
 
     _prov = _llm_provider()
-    if (not _prov.get("available")) or retrieved.empty:
+    if retrieved.empty:
         return {
             "rag_available": False,
             "rag_verified": False,
@@ -149,7 +171,11 @@ def rag_answer(question: str, df: pd.DataFrame, api_key: str | None, determinist
         "Provide a concise, factual answer referencing the retrieved asset rows."
     )
 
-    gen_text, rag_src = _llm_ask_text(user_prompt, system_prompt=system_prompt)
+    gem_text = _gemini_generate_text(user_prompt + "\n\n" + system_prompt)
+    if gem_text:
+        gen_text, rag_src = gem_text, "gemini"
+    else:
+        gen_text, rag_src = _llm_ask_text(user_prompt, system_prompt=system_prompt)
     if not gen_text or not gen_text.strip():
         return {
             "rag_available": False,

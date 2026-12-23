@@ -145,3 +145,10 @@ async def upload_csv(file: UploadFile = File(...)):
 if __name__ == "__main__":
     import uvicorn
     uvicorn.run(app, host="0.0.0.0", port=8000)
+
+@app.get("/assets.csv")
+def download_assets_csv():
+    import os
+    from fastapi.responses import FileResponse
+    path = os.environ.get("ADILE_DATA_FILE", "data/assets.csv")
+    return FileResponse(path, media_type="text/csv", filename="assets.csv")
