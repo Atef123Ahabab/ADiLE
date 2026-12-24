@@ -1,0 +1,6 @@
+Asset ID,Asset,Centre,Status,Value (RM),Purchase Date,Supplier,Serial Number,Warranty (years),Depreciation Rate,Category,Notes
+A001,Laptop,Kuala Lumpur,Available,4000,2024-03-15,TechCorp,TC-LP-001,3,0.25,IT Equipment,Standard office laptop
+A002,Projector,Kuala Lumpur,Available,2500,2023-11-20,AVSupply,AV-PR-002,2,0.20,AV Equipment,4K projector
+A003,Printer,Johor,Maintenance,1800,2022-06-10,PrintPlus,PP-007,1,0.15,Office Equipment,Needs toner replacement
+A004,Scanner,Selangor,Available,1200,2024-01-08,ScanWorld,SW-012,2,0.18,Office Equipment,Flatbed scanner
+A005,Desk,Johor,In use,800,2023-09-25,FurnitureCo,FC-100,5,0.10,Furniture,Standard 1.2m desk

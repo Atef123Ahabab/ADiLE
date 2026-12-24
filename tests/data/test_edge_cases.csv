@@ -1,0 +1,6 @@
+Asset ID,Asset,Centre,Status,Value (RM)
+A001,Laptop,Kuala Lumpur,Available,0
+A002,Server Rack,Kuala Lumpur,In use,99999.99
+A003,Printer/S scanner,Selangor,Maintenance,1500.50
+A004,All-in-One PC,Johor,Available,2750
+A005,UPS Battery,Johor,In use,899.99
