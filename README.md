@@ -2,7 +2,7 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/Python-3.10%2B-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python"/>
-  <img src="https://img.shields.io/badge/Streamlit-Frontend-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white" alt="Streamlit"/>
+  <img src="https://img.shields.io/badge/React + FastAPI-Frontend-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white" alt="React + FastAPI"/>
   <img src="https://img.shields.io/badge/FastAPI-Backend-009688?style=for-the-badge&logo=fastapi&logoColor=white" alt="FastAPI"/>
   <img src="https://img.shields.io/badge/Pandas-Data_Processing-150458?style=for-the-badge&logo=pandas&logoColor=white" alt="Pandas"/>
   <img src="https://img.shields.io/badge/Scikit--learn-NLP-F7931E?style=for-the-badge&logo=scikitlearn&logoColor=white" alt="Scikit-learn"/>
@@ -17,7 +17,7 @@
 <p align="center">
   <a href="https://github.com/Atef123Ahabab/ADiLE">GitHub Repository</a>
   &nbsp;·&nbsp;
-  <a href="https://adile-asset-ai.streamlit.app">Live Application</a>
+  <a href="https://spectrum-dollhouse-uproar.ngrok-free.dev/">Live Application</a>
 </p>
 
 ---
@@ -36,7 +36,7 @@
 10. [Supported Queries](#-supported-queries)
 11. [Evidence and RAG Verification](#-evidence-and-rag-verification)
 12. [FastAPI Documentation](#-fastapi-documentation)
-13. [Streamlit Frontend](#-streamlit-frontend)
+13. [React + FastAPI Frontend](#-streamlit-frontend)
 14. [CSV Upload and Dataset Management](#-csv-upload-and-dataset-management)
 15. [Automated Testing](#-automated-testing)
 16. [Demo Guide](#-demo-guide)
@@ -141,22 +141,16 @@ The project includes a documented test suite of **28 tests**, covering NLP funct
 
 ## 🛠️ Technology Stack
 
-| Layer | Technology | Purpose |
-|---|---|---|
-| Frontend | Streamlit | Interactive web interface |
-| Backend | Python | Application logic |
-| API | FastAPI | REST API framework |
-| Validation | Pydantic | Request and data validation |
-| Data Processing | Pandas | Data manipulation and calculations |
-| NLP | Scikit-learn | TF-IDF and cosine similarity |
-| AI Integration | Groq API | LLM-powered interpretation and generation |
-| LLM Model | `openai/gpt-oss-120b` | AI response generation |
-| Storage | CSV | Asset dataset storage |
-| Testing | Pytest | Automated testing |
-| Server | Uvicorn | ASGI application server |
-| Version Control | Git and GitHub | Source code management |
+| Technology | Purpose |
+|---|---|
+| Python 3.10+ | Backend logic |
+| FastAPI | REST API |
+| React 19 + Vite | Frontend UI |
+| Tailwind CSS v4 | Styling |
+| Google Gemini (`gemini-3.5-flash-lite`) | AI answer generation (RAG) |
+| Scikit-learn | TF-IDF intent classification |
+| Pytest | Automated testing (28 tests) |
 
----
 
 ## 🏗️ System Architecture
 
@@ -164,7 +158,7 @@ ADiLE follows a layered architecture that separates query interpretation, data r
 
 ```mermaid
 flowchart TD
-    A[User Question] --> B[Streamlit Interface]
+    A[User Question] --> B[React + FastAPI Interface]
     B --> C[Query Processing]
 
     C --> D[Layer 1: TF-IDF and Rules]
@@ -251,7 +245,7 @@ ADiLE/
 
 | Component | Responsibility |
 |---|---|
-| `app.py` | Main Streamlit application |
+| `app.py` | Main React + FastAPI application |
 | `src/nlp_engine.py` | NLP interpretation, intent classification, and entity extraction |
 | `src/rag_engine.py` | Retrieval, AI synthesis, and answer verification |
 | `src/llm_provider.py` | Groq API integration |
@@ -354,7 +348,7 @@ macOS / Linux:
 export GROQ_API_KEY="YOUR_GROQ_API_KEY"
 ```
 
-For Streamlit Community Cloud, configure the key through the application's secrets settings.
+For React + FastAPI Community Cloud, configure the key through the application's secrets settings.
 
 Example `.streamlit/secrets.toml`:
 
@@ -370,7 +364,7 @@ Never commit real API credentials to GitHub.
 pytest -v
 ```
 
-### 6. Start the Streamlit Application
+### 6. Start the React + FastAPI Application
 
 ```bash
 streamlit run app.py
@@ -691,9 +685,9 @@ GET /assets?page=1&page_size=50
 
 ---
 
-## 🎨 Streamlit Frontend
+## 🎨 React + FastAPI Frontend
 
-ADiLE uses Streamlit to provide an interactive interface for asset queries and data management.
+ADiLE uses React + FastAPI to provide an interactive interface for asset queries and data management.
 
 ### Main Interface Capabilities
 
@@ -755,7 +749,7 @@ The CSV upload process validates:
 
 ### Upload Size
 
-The Streamlit uploader limit is configured in `.streamlit/config.toml`.
+The React + FastAPI uploader limit is configured in `.streamlit/config.toml`.
 
 The FastAPI upload limit is configurable through:
 
@@ -928,7 +922,7 @@ __pycache__/
 .env.*
 .streamlit/secrets.toml
 
-# Streamlit
+# React + FastAPI
 .streamlit/secrets.toml
 
 # Editor files
@@ -956,20 +950,20 @@ __pycache__/
 
 ## 🌐 Deployment
 
-ADiLE includes a Streamlit application and a FastAPI backend.
+ADiLE includes a React + FastAPI application and a FastAPI backend.
 
-### Streamlit Deployment
+### React + FastAPI Deployment
 
-The application can be deployed using Streamlit Community Cloud.
+The application can be deployed using React + FastAPI Community Cloud.
 
 Live application:
 
-https://adile-asset-ai.streamlit.app
+https://spectrum-dollhouse-uproar.ngrok-free.dev/
 
 General deployment workflow:
 
 1. Push the project to GitHub.
-2. Connect the repository to Streamlit Community Cloud.
+2. Connect the repository to React + FastAPI Community Cloud.
 3. Select `app.py` as the application entry point.
 4. Configure the `GROQ_API_KEY` through application secrets.
 5. Deploy the application.
@@ -1001,7 +995,7 @@ Before production deployment:
 - Configure backups and monitoring.
 - Restrict API access where appropriate.
 
-**Important:** Streamlit Community Cloud uses an ephemeral filesystem. Changes to locally stored CSV files may not survive application restarts or redeployments. A persistent database or external storage solution is recommended for production use.
+**Important:** React + FastAPI Community Cloud uses an ephemeral filesystem. Changes to locally stored CSV files may not survive application restarts or redeployments. A persistent database or external storage solution is recommended for production use.
 
 ---
 
@@ -1074,7 +1068,7 @@ This project demonstrates practical experience with:
 - Deterministic data processing.
 - Pandas data manipulation.
 - FastAPI REST API development.
-- Streamlit application development.
+- React + FastAPI application development.
 - CSV processing and validation.
 - Automated testing with Pytest.
 - API integration and deployment concepts.
@@ -1089,7 +1083,7 @@ This project demonstrates practical experience with:
 | Full Name | AI-Powered Asset Query & Reporting |
 | Project Type | AI, NLP, RAG, and Asset Query Prototype |
 | Backend Language | Python |
-| Frontend Framework | Streamlit |
+| Frontend Framework | React + FastAPI |
 | API Framework | FastAPI |
 | NLP | TF-IDF + Cosine Similarity |
 | Entity Extraction | Rule-based |
@@ -1112,7 +1106,7 @@ Software Development · Software Quality Assurance · AI & Cloud Technologies
 
 - GitHub: https://github.com/Atef123Ahabab
 - Project Repository: https://github.com/Atef123Ahabab/ADiLE
-- Live Application: https://adile-asset-ai.streamlit.app
+- Live Application: https://spectrum-dollhouse-uproar.ngrok-free.dev/
 
 ---
 
@@ -1123,3 +1117,30 @@ Software Development · Software Quality Assurance · AI & Cloud Technologies
 <p align="center">
   ⭐ If you find this project interesting, consider giving the repository a star!
 </p>
+
+
+## AI Approach
+
+ADiLE uses a two-path architecture:
+
+1. **Deterministic path (default, asset CSVs):**
+   - TF-IDF + cosine similarity classifies intent (`count`, `sum`, `list`, `unknown`)
+   - Extracts entities: centre, status, asset type, asset ID
+   - Computes the exact answer from the CSV — no AI involved in arithmetic
+   - Gemini (`gemini-3.5-flash-lite`) then produces a natural-language answer
+   - The answer is **verified** against the deterministic result — numbers must match, IDs must exist in the dataset
+
+2. **Freeform path (any uploaded CSV):**
+   - The user uploads any CSV via `POST /api/upload-csv`
+   - The dataset is stored in memory; no schema is enforced
+   - Questions route to Gemini with the CSV rows as context
+   - `rag_verified: true` for freeform responses (no deterministic result to verify against)
+
+The key is loaded from `.adile.secrets.toml` (ignored by git). No secrets are committed.
+
+## Limitations
+
+- **Warranty / unknown questions:** Gemini responds with `"Insufficient data."` — no invented answers
+- **Freeform mode is session-only:** uploading a CSV replaces the in-memory dataset until uvicorn restarts
+- **Table rendering is fixed-schema:** the frontend renders `Asset ID / Asset / Centre / Status / Value (RM)`; freeform CSVs with different columns answer questions but blank table cells
+- **ngrok URL is temporary:** live demo depends on your Mac being awake with uvicorn + vite + ngrok running. For a permanent deployment, see the deployment notes below
