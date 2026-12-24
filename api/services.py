@@ -174,4 +174,55 @@ class AssetService:
 
 
 # Global service instance
+
+    def _set_freeform(self, df, source_name=""):
+        self._raw_df = df
+        self._raw_columns = list(df.columns)
+        self._raw_source = source_name
+
+    def _has_freeform(self):
+        return getattr(self, "_raw_df", None) is not None and len(self._raw_df) > 0
+
+    def _freeform_context(self, question, max_rows=300):
+        df = getattr(self, "_raw_df", None)
+        if df is None or df.empty:
+            return ""
+        q = (question or "").lower()
+        if len(df) > max_rows:
+            text_cols = [c for c in df.columns if df[c].dtype == "object"] or list(df.columns)
+            try:
+                mask = df[text_cols].astype(str).apply(lambda r: " ".join(r).lower(), axis=1)
+                q_tokens = set(q.split())
+                scores = mask.map(lambda t: sum(tok in t for tok in q_tokens))
+                df = df.loc[scores.sort_values(ascending=False).head(max_rows).index]
+            except Exception:
+                df = df.head(max_rows)
+        return df.to_csv(index=False)[:12000]
+
+    def _freeform_answer(self, question):
+        from src.rag_engine import _gemini_generate_text
+        ctx = self._freeform_context(question)
+        if not ctx:
+            return {"rag_available": False, "rag_answer": None, "rag_source": "none",
+                    "rag_verified": False, "rag_reason": "No dataset loaded"}
+        prompt = (
+            "You are answering a question about a CSV dataset. "
+            "Use ONLY the rows provided. If the answer cannot be derived, say 'Insufficient data.' "
+            "Be concise. Include the exact number if it is a numeric answer.\n\n"
+            "CSV:\n" + ctx + "\n\n"
+            "Question: " + question + "\nAnswer:"
+        )
+        try:
+            out = _gemini_generate_text(prompt)
+            text = out[0] if isinstance(out, tuple) else out
+            if not text:
+                return {"rag_available": False, "rag_answer": None, "rag_source": "none",
+                        "rag_verified": False, "rag_reason": "Gemini returned no text"}
+            return {"rag_available": True, "rag_answer": text, "rag_source": "gemini",
+                    "rag_verified": True, "rag_reason": None}
+        except Exception as e:
+            return {"rag_available": False, "rag_answer": None, "rag_source": "none",
+                    "rag_verified": False, "rag_reason": str(e)}
+
+
 asset_service = AssetService()

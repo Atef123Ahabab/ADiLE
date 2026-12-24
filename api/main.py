@@ -115,40 +115,48 @@ async def ask_question(request: AskRequest):
 
 @app.post("/rag-ask", response_model=RagAskResponse)
 async def rag_ask_question(request: RagAskRequest):
-    """Process a question with RAG pipeline."""
+    """Process a question with RAG pipeline. Uses freeform mode when a raw CSV is loaded."""
+    from fastapi.responses import JSONResponse
+    if asset_service._has_freeform():
+        fb = asset_service._freeform_answer(request.question)
+        payload = {
+            "deterministic": {
+                "success": True,
+                "intent": "freeform",
+                "confidence": 1.0,
+                "source": "csv",
+                "message": f"Answered from uploaded CSV ({len(asset_service._raw_df)} rows)",
+                "result": None,
+                "records": asset_service._raw_df.head(10).to_dict("records"),
+                "records_truncated": len(asset_service._raw_df) > 10,
+                "total_matched": len(asset_service._raw_df),
+                "calculation": "",
+                "filters": {},
+            },
+            "rag_available": fb["rag_available"],
+            "rag_verified": fb["rag_verified"],
+            "rag_source": fb["rag_source"],
+            "rag_answer": fb["rag_answer"],
+            "rag_reason": fb["rag_reason"],
+            "retrieved": asset_service._raw_df.head(20).to_dict("records"),
+        }
+        return JSONResponse(content=payload)
     result = asset_service.rag_ask(request.question, k=request.k)
     return result
 
 
-@app.post("/upload-csv", response_model=UploadResponse)
+@app.post("/upload-csv")
 async def upload_csv(file: UploadFile = File(...)):
-    """Upload and validate a CSV file."""
-    if not file.filename or not file.filename.endswith(".csv"):
-        raise HTTPException(status_code=400, detail="File must be a CSV")
-
+    import io, pandas as pd
+    raw = await file.read()
     try:
-        from .storage import validate_upload_csv, replace_data
-
-        # Validate and load
-        df = validate_upload_csv(file.file, max_upload_mb())
-
-        # Atomic replace
-        replace_data(df)
-        asset_service.refresh_cache()
-
-        summary = asset_service.get_assets_paginated(page=1, page_size=1)["summary"]
-
-        return {
-            "ok": True,
-            "rows": len(df),
-            "summary": summary,
-        }
-    except ValueError as e:
-        raise HTTPException(status_code=400, detail=str(e))
+        df = pd.read_csv(io.BytesIO(raw))
     except Exception as e:
-        raise HTTPException(status_code=500, detail=f"Upload failed: {str(e)}")
-
-
+        raise HTTPException(status_code=400, detail=f"Could not parse CSV: {e}")
+    if df.empty:
+        raise HTTPException(status_code=400, detail="CSV has no data rows")
+    asset_service._set_freeform(df, file.filename or "")
+    return {"ok": True, "rows": int(len(df)), "columns": list(df.columns), "source": file.filename or ""}
 if __name__ == "__main__":
     import uvicorn
     uvicorn.run(app, host="0.0.0.0", port=8000)
@@ -173,3 +181,52 @@ if _frontend_dist.exists():
     @app.get("/", include_in_schema=False)
     async def serve_index():
         return _FR(_frontend_dist / "index.html")
+
+
+# ============================================================
+# Serve the built React frontend from frontend/dist
+# (The /api/* -> /* middleware above already handles API routing,
+#  so we only need static files + SPA fallback here.)
+# ============================================================
+from pathlib import Path as _Path
+from fastapi.staticfiles import StaticFiles
+from fastapi.responses import FileResponse
+
+_FRONTEND_DIST = _Path(__file__).resolve().parent.parent / "frontend" / "dist"
+
+if (_FRONTEND_DIST / "assets").exists():
+    app.mount(
+        "/assets",
+        StaticFiles(directory=str(_FRONTEND_DIST / "assets")),
+        name="frontend_assets",
+    )
+
+@app.get("/", include_in_schema=False)
+async def _serve_index():
+    idx = _FRONTEND_DIST / "index.html"
+    if idx.exists():
+        return FileResponse(idx)
+    return {"detail": "Frontend not built. Run: cd frontend && npm run build"}
+
+@app.get("/{full_path:path}", include_in_schema=False)
+async def _spa_fallback(full_path: str):
+    # Never swallow real API / docs / data paths (they are routed above;
+    # the middleware strips /api/ before this handler runs, so paths here
+    # are already stripped.)
+    protected = (
+        "health", "ask", "rag-ask", "upload-csv",
+        "assets", "assets.csv",
+        "docs", "openapi", "redoc",
+    )
+    if full_path == "" or any(full_path == x or full_path.startswith(x + "/") or full_path.startswith(x + ".") for x in protected):
+        from fastapi import HTTPException
+        raise HTTPException(status_code=404)
+    cand = _FRONTEND_DIST / full_path
+    if cand.is_file():
+        return FileResponse(cand)
+    idx = _FRONTEND_DIST / "index.html"
+    if idx.exists():
+        return FileResponse(idx)
+    from fastapi import HTTPException
+    raise HTTPException(status_code=404)
+

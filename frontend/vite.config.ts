@@ -6,7 +6,8 @@ export default defineConfig({
   base: '/',
   plugins: [react(), tailwindcss()],
   server: {
-    port:5173,
+    port: 5173,
+    allowedHosts: ['spectrum-dollhouse-uproar.ngrok-free.dev'],
     proxy: {
       '/api': {
         target: 'http://localhost:8000',

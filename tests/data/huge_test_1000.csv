@@ -1,0 +1,1001 @@
+Asset ID,Asset,Centre,Status,Value (RM)
+A1001,Printer,Melaka,In use,5702.55
+A1002,Monitor,Sabah,Maintenance,775.23
+A1003,Projector,Melaka,In use,2924.55
+A1004,Desk,Kuala Lumpur,Maintenance,7020.26
+A1005,Chair,Sabah,Available,1906.87
+A1006,Router,Sarawak,Maintenance,3815.31
+A1007,Laptop,Penang,In use,4619.15
+A1008,Monitor,Sarawak,Maintenance,4135.34
+A1009,Laptop,Penang,Maintenance,1687.84
+A1010,Laptop,Sabah,Available,2185.25
+A1011,Projector,Sarawak,Available,5357.82
+A1012,Printer,Sarawak,Maintenance,2688.96
+A1013,Monitor,Sabah,In use,7851.83
+A1014,Scanner,Sarawak,Maintenance,1584.81
+A1015,Scanner,Selangor,Available,2571.86
+A1016,Desk,Melaka,Maintenance,2503.79
+A1017,Laptop,Perak,Maintenance,2739.17
+A1018,Chair,Selangor,In use,4539.35
+A1019,Router,Melaka,Maintenance,6221.55
+A1020,Desk,Sarawak,In use,7022.01
+A1021,Scanner,Sabah,Available,6920.1
+A1022,Desk,Kuala Lumpur,In use,6085.29
+A1023,Desk,Sabah,Maintenance,6442.95
+A1024,Printer,Sarawak,Available,1446.85
+A1025,Router,Johor,In use,1247.84
+A1026,Chair,Kuala Lumpur,Maintenance,1581.17
+A1027,Printer,Johor,In use,6361.44
+A1028,Monitor,Melaka,Maintenance,5695.28
+A1029,Projector,Melaka,Maintenance,6945.07
+A1030,Desk,Melaka,Maintenance,5890.38
+A1031,Chair,Kuala Lumpur,Maintenance,1013.16
+A1032,Monitor,Penang,Maintenance,1177.84
+A1033,Projector,Johor,In use,1747.74
+A1034,Monitor,Kuala Lumpur,Available,2932.81
+A1035,Laptop,Perak,In use,3311.31
+A1036,Printer,Penang,Maintenance,3590.39
+A1037,Printer,Selangor,Available,1092.26
+A1038,Desk,Penang,In use,7346.22
+A1039,Printer,Penang,In use,5284.28
+A1040,Chair,Perak,Maintenance,570.48
+A1041,Chair,Perak,Maintenance,4599.49
+A1042,Projector,Sarawak,In use,7907.39
+A1043,Monitor,Sabah,Maintenance,2375.74
+A1044,Monitor,Penang,In use,6900.02
+A1045,Projector,Penang,In use,4789.42
+A1046,Monitor,Perak,Available,7834.58
+A1047,Desk,Perak,Available,4744.47
+A1048,Laptop,Sarawak,In use,6318.06
+A1049,Scanner,Melaka,Available,5274.63
+A1050,Monitor,Selangor,Maintenance,1228.73
+A1051,Laptop,Perak,In use,750.23
+A1052,Router,Selangor,Available,7322.21
+A1053,Router,Sabah,Available,2005.96
+A1054,Router,Perak,Available,2427.28
+A1055,Chair,Perak,Maintenance,7027.98
+A1056,Projector,Sarawak,Available,1555.68
+A1057,Scanner,Sabah,Maintenance,3243.31
+A1058,Desk,Kuala Lumpur,In use,4524.29
+A1059,Chair,Melaka,Maintenance,6117.59
+A1060,Monitor,Sabah,Maintenance,7552.19
+A1061,Projector,Penang,In use,687.68
+A1062,Router,Penang,Maintenance,974.13
+A1063,Chair,Perak,Maintenance,3562.22
+A1064,Printer,Kuala Lumpur,Available,2782.73
+A1065,Chair,Johor,Available,2261.0
+A1066,Printer,Sabah,In use,3282.59
+A1067,Desk,Selangor,In use,5411.91
+A1068,Chair,Sabah,In use,745.37
+A1069,Router,Penang,In use,3835.22
+A1070,Scanner,Melaka,Available,7856.96
+A1071,Router,Melaka,Available,3486.05
+A1072,Scanner,Johor,In use,1187.55
+A1073,Scanner,Kuala Lumpur,Available,6400.96
+A1074,Scanner,Selangor,Maintenance,2039.04
+A1075,Scanner,Penang,Available,2964.2
+A1076,Printer,Kuala Lumpur,In use,6938.05
+A1077,Printer,Selangor,Maintenance,2379.91
+A1078,Printer,Johor,Maintenance,6998.36
+A1079,Printer,Kuala Lumpur,In use,6424.88
+A1080,Scanner,Melaka,Available,1806.85
+A1081,Laptop,Selangor,Maintenance,3657.2
+A1082,Projector,Johor,In use,3862.06
+A1083,Router,Johor,In use,4278.79
+A1084,Laptop,Perak,In use,5325.06
+A1085,Laptop,Kuala Lumpur,In use,6854.74
+A1086,Desk,Johor,In use,5843.01
+A1087,Chair,Johor,Available,2915.84
+A1088,Printer,Johor,Available,2562.62
+A1089,Router,Sabah,Maintenance,4479.18
+A1090,Chair,Sabah,Available,6448.22
+A1091,Projector,Penang,In use,3886.66
+A1092,Scanner,Sabah,In use,6705.64
+A1093,Desk,Sabah,Maintenance,1213.14
+A1094,Desk,Melaka,Maintenance,2411.67
+A1095,Printer,Sarawak,Available,1184.19
+A1096,Projector,Johor,In use,1224.23
+A1097,Router,Selangor,Maintenance,949.86
+A1098,Router,Johor,In use,3151.99
+A1099,Desk,Kuala Lumpur,In use,5003.08
+A1100,Router,Johor,Maintenance,4305.59
+A1101,Printer,Sarawak,Available,6854.56
+A1102,Router,Melaka,Available,6219.54
+A1103,Scanner,Sabah,Maintenance,7809.1
+A1104,Laptop,Perak,Available,1853.12
+A1105,Monitor,Melaka,In use,545.79
+A1106,Printer,Sabah,Available,1564.06
+A1107,Laptop,Johor,Maintenance,4478.62
+A1108,Desk,Sabah,In use,3056.72
+A1109,Router,Perak,Maintenance,2932.87
+A1110,Projector,Kuala Lumpur,Available,1680.57
+A1111,Laptop,Johor,In use,3823.35
+A1112,Desk,Sarawak,Maintenance,3815.33
+A1113,Monitor,Penang,Maintenance,1353.63
+A1114,Desk,Johor,In use,5586.63
+A1115,Chair,Perak,Available,2153.89
+A1116,Laptop,Kuala Lumpur,Available,2760.65
+A1117,Scanner,Selangor,In use,2670.85
+A1118,Projector,Kuala Lumpur,In use,6102.61
+A1119,Printer,Selangor,In use,4494.37
+A1120,Scanner,Melaka,Available,3478.03
+A1121,Laptop,Sabah,Available,3948.16
+A1122,Projector,Melaka,Maintenance,3719.63
+A1123,Desk,Sabah,In use,1363.8
+A1124,Laptop,Melaka,Available,6509.92
+A1125,Chair,Melaka,Available,3775.34
+A1126,Projector,Penang,In use,4916.53
+A1127,Projector,Sabah,In use,6093.54
+A1128,Scanner,Melaka,Available,1072.85
+A1129,Projector,Penang,In use,3133.25
+A1130,Printer,Penang,Available,1598.33
+A1131,Scanner,Selangor,Maintenance,1646.52
+A1132,Projector,Selangor,Maintenance,4205.88
+A1133,Chair,Melaka,Maintenance,2871.04
+A1134,Chair,Johor,In use,3816.56
+A1135,Monitor,Perak,Maintenance,921.29
+A1136,Projector,Perak,In use,3889.35
+A1137,Laptop,Melaka,In use,1075.48
+A1138,Projector,Sabah,In use,4852.47
+A1139,Laptop,Sarawak,Maintenance,5388.78
+A1140,Router,Sarawak,Maintenance,1631.46
+A1141,Laptop,Sarawak,Available,6582.25
+A1142,Router,Johor,Maintenance,5345.95
+A1143,Laptop,Penang,Maintenance,3783.19
+A1144,Chair,Selangor,In use,3296.39
+A1145,Monitor,Sabah,In use,6308.49
+A1146,Laptop,Melaka,Available,2972.68
+A1147,Desk,Perak,In use,5928.0
+A1148,Printer,Melaka,Available,4870.55
+A1149,Printer,Melaka,In use,7757.72
+A1150,Desk,Selangor,Maintenance,5816.26
+A1151,Projector,Perak,Maintenance,3325.09
+A1152,Router,Selangor,Maintenance,5771.23
+A1153,Projector,Sabah,Maintenance,3213.71
+A1154,Router,Perak,Available,7633.77
+A1155,Router,Sarawak,Available,2199.07
+A1156,Printer,Selangor,Available,2718.44
+A1157,Projector,Kuala Lumpur,Maintenance,3025.73
+A1158,Printer,Sabah,Available,1716.85
+A1159,Printer,Sarawak,Available,3581.44
+A1160,Scanner,Sarawak,Maintenance,2636.96
+A1161,Chair,Penang,Maintenance,2293.76
+A1162,Chair,Penang,In use,5587.3
+A1163,Chair,Sarawak,In use,6335.93
+A1164,Desk,Selangor,Available,6509.44
+A1165,Printer,Perak,Available,5308.84
+A1166,Router,Johor,Maintenance,6844.19
+A1167,Projector,Perak,Available,6223.38
+A1168,Monitor,Sarawak,Maintenance,1605.11
+A1169,Desk,Johor,Available,6625.27
+A1170,Router,Kuala Lumpur,In use,899.43
+A1171,Router,Penang,In use,7958.94
+A1172,Router,Penang,Available,2890.14
+A1173,Projector,Melaka,Available,1532.0
+A1174,Monitor,Sarawak,Maintenance,6733.33
+A1175,Chair,Sarawak,Maintenance,539.38
+A1176,Projector,Kuala Lumpur,In use,2117.41
+A1177,Printer,Sabah,Available,6321.29
+A1178,Scanner,Perak,Available,858.12
+A1179,Desk,Sarawak,Available,1331.43
+A1180,Chair,Kuala Lumpur,Maintenance,4365.32
+A1181,Scanner,Selangor,In use,3719.29
+A1182,Router,Penang,Maintenance,3624.26
+A1183,Projector,Melaka,Available,7650.53
+A1184,Laptop,Sabah,In use,826.51
+A1185,Desk,Melaka,In use,6104.87
+A1186,Router,Johor,In use,2308.44
+A1187,Projector,Melaka,Available,832.52
+A1188,Router,Selangor,Maintenance,3984.67
+A1189,Chair,Selangor,Available,973.25
+A1190,Chair,Kuala Lumpur,In use,2011.93
+A1191,Scanner,Kuala Lumpur,In use,7500.28
+A1192,Desk,Sarawak,In use,774.66
+A1193,Scanner,Perak,In use,6966.04
+A1194,Laptop,Melaka,In use,1433.56
+A1195,Router,Sabah,In use,6074.81
+A1196,Desk,Melaka,Available,4221.52
+A1197,Chair,Melaka,Maintenance,2500.41
+A1198,Projector,Sabah,Available,3729.55
+A1199,Printer,Perak,In use,1269.48
+A1200,Router,Perak,In use,3844.37
+A1201,Desk,Selangor,Maintenance,3829.31
+A1202,Chair,Kuala Lumpur,Maintenance,7025.28
+A1203,Router,Sabah,In use,5296.02
+A1204,Laptop,Johor,Maintenance,5281.34
+A1205,Router,Selangor,Available,1570.85
+A1206,Chair,Kuala Lumpur,Available,1004.25
+A1207,Router,Melaka,In use,7621.0
+A1208,Laptop,Selangor,Maintenance,3874.42
+A1209,Router,Melaka,In use,6223.13
+A1210,Printer,Melaka,In use,2857.89
+A1211,Monitor,Penang,Available,694.35
+A1212,Printer,Sarawak,Maintenance,3402.41
+A1213,Projector,Perak,In use,5780.28
+A1214,Scanner,Perak,Maintenance,7373.59
+A1215,Chair,Penang,Available,1517.96
+A1216,Projector,Sarawak,Available,7240.09
+A1217,Chair,Johor,Maintenance,7756.71
+A1218,Router,Melaka,Maintenance,987.04
+A1219,Monitor,Perak,Available,5838.57
+A1220,Printer,Melaka,Maintenance,2181.81
+A1221,Scanner,Selangor,Available,6427.8
+A1222,Laptop,Melaka,Maintenance,4792.08
+A1223,Chair,Selangor,Maintenance,7131.85
+A1224,Projector,Perak,In use,7996.96
+A1225,Chair,Sabah,In use,6675.05
+A1226,Projector,Selangor,In use,5317.54
+A1227,Chair,Sarawak,Maintenance,4380.2
+A1228,Printer,Selangor,Available,3744.64
+A1229,Laptop,Johor,Maintenance,1647.62
+A1230,Printer,Selangor,In use,7510.53
+A1231,Scanner,Melaka,Maintenance,7211.94
+A1232,Projector,Perak,Available,5262.93
+A1233,Monitor,Selangor,Maintenance,2771.18
+A1234,Projector,Selangor,Maintenance,7562.05
+A1235,Printer,Selangor,Maintenance,5183.59
+A1236,Router,Kuala Lumpur,Available,1109.17
+A1237,Monitor,Penang,Maintenance,3624.4
+A1238,Laptop,Sarawak,Maintenance,4591.83
+A1239,Monitor,Sarawak,Available,6535.16
+A1240,Desk,Perak,In use,1047.3
+A1241,Laptop,Selangor,In use,3617.16
+A1242,Chair,Penang,In use,5049.95
+A1243,Router,Melaka,Maintenance,7910.18
+A1244,Router,Sabah,Available,6204.99
+A1245,Projector,Melaka,Available,3998.54
+A1246,Monitor,Sarawak,Available,1556.58
+A1247,Laptop,Perak,In use,6981.23
+A1248,Desk,Penang,Available,6601.08
+A1249,Router,Penang,Available,4236.99
+A1250,Chair,Sarawak,In use,4230.28
+A1251,Projector,Sabah,Maintenance,3929.23
+A1252,Scanner,Penang,Maintenance,3146.71
+A1253,Laptop,Perak,In use,4981.39
+A1254,Chair,Perak,Maintenance,561.33
+A1255,Projector,Sabah,Available,7118.42
+A1256,Router,Sabah,In use,839.32
+A1257,Laptop,Penang,In use,4649.17
+A1258,Projector,Sabah,Maintenance,3877.66
+A1259,Monitor,Johor,Available,7813.12
+A1260,Desk,Melaka,In use,4683.74
+A1261,Router,Selangor,Available,5018.47
+A1262,Desk,Kuala Lumpur,Available,791.85
+A1263,Router,Sarawak,Maintenance,3927.41
+A1264,Printer,Melaka,Maintenance,2888.98
+A1265,Desk,Perak,Maintenance,3022.8
+A1266,Chair,Perak,In use,6618.12
+A1267,Router,Melaka,Maintenance,1322.03
+A1268,Desk,Perak,Maintenance,7040.74
+A1269,Laptop,Sarawak,In use,7753.03
+A1270,Scanner,Kuala Lumpur,Maintenance,4103.37
+A1271,Desk,Selangor,Maintenance,2316.47
+A1272,Projector,Penang,Available,3807.79
+A1273,Desk,Selangor,In use,5678.75
+A1274,Desk,Sarawak,Maintenance,5955.52
+A1275,Printer,Penang,Maintenance,2937.87
+A1276,Chair,Sabah,In use,7675.14
+A1277,Chair,Melaka,Maintenance,3157.15
+A1278,Monitor,Sarawak,Available,7680.03
+A1279,Monitor,Perak,Available,7561.14
+A1280,Monitor,Perak,Maintenance,2054.58
+A1281,Chair,Melaka,In use,3116.02
+A1282,Monitor,Perak,Available,4801.08
+A1283,Desk,Sabah,In use,7659.57
+A1284,Printer,Perak,Available,2657.23
+A1285,Projector,Melaka,In use,5419.79
+A1286,Chair,Penang,Available,6709.64
+A1287,Monitor,Perak,Available,1319.2
+A1288,Scanner,Penang,Available,5523.75
+A1289,Scanner,Penang,Available,1251.48
+A1290,Router,Sarawak,Available,5608.94
+A1291,Printer,Kuala Lumpur,Maintenance,7834.33
+A1292,Printer,Sabah,Maintenance,7512.74
+A1293,Chair,Sarawak,Maintenance,1995.92
+A1294,Monitor,Melaka,In use,5344.23
+A1295,Projector,Penang,Maintenance,6040.15
+A1296,Laptop,Selangor,In use,7116.84
+A1297,Printer,Kuala Lumpur,In use,6409.7
+A1298,Printer,Perak,Available,569.5
+A1299,Projector,Melaka,In use,3907.62
+A1300,Chair,Selangor,Maintenance,4010.16
+A1301,Scanner,Johor,In use,1718.71
+A1302,Chair,Perak,Maintenance,1896.49
+A1303,Router,Perak,Maintenance,5558.01
+A1304,Scanner,Selangor,Maintenance,6921.1
+A1305,Desk,Sabah,Maintenance,2959.45
+A1306,Desk,Johor,Available,7862.64
+A1307,Chair,Melaka,Available,551.23
+A1308,Desk,Penang,In use,6153.17
+A1309,Router,Perak,Maintenance,5921.62
+A1310,Laptop,Perak,Maintenance,3196.64
+A1311,Scanner,Kuala Lumpur,Maintenance,1386.69
+A1312,Monitor,Selangor,In use,5645.55
+A1313,Monitor,Johor,Maintenance,7370.98
+A1314,Monitor,Melaka,Maintenance,2156.37
+A1315,Printer,Sarawak,Available,3912.34
+A1316,Router,Sabah,Maintenance,4619.26
+A1317,Chair,Penang,Available,5602.56
+A1318,Projector,Sarawak,Maintenance,5778.25
+A1319,Projector,Johor,Available,6715.81
+A1320,Scanner,Selangor,Available,2960.88
+A1321,Chair,Johor,Maintenance,2040.51
+A1322,Chair,Johor,Maintenance,3841.12
+A1323,Laptop,Sarawak,Available,4349.36
+A1324,Chair,Kuala Lumpur,Maintenance,3967.84
+A1325,Monitor,Kuala Lumpur,In use,2408.43
+A1326,Laptop,Penang,Maintenance,1047.72
+A1327,Desk,Melaka,Maintenance,978.2
+A1328,Laptop,Johor,In use,738.01
+A1329,Desk,Selangor,Available,6243.71
+A1330,Desk,Melaka,In use,3864.03
+A1331,Desk,Sabah,Available,5620.48
+A1332,Printer,Melaka,Available,1838.55
+A1333,Desk,Selangor,Maintenance,7840.43
+A1334,Laptop,Kuala Lumpur,In use,3972.53
+A1335,Desk,Sabah,Available,2356.34
+A1336,Router,Selangor,In use,1913.6
+A1337,Projector,Kuala Lumpur,Maintenance,3644.3
+A1338,Laptop,Penang,Available,1004.68
+A1339,Laptop,Sarawak,Maintenance,5540.18
+A1340,Laptop,Penang,Maintenance,831.78
+A1341,Chair,Penang,Maintenance,2129.52
+A1342,Laptop,Selangor,Maintenance,7951.13
+A1343,Scanner,Melaka,Maintenance,4984.38
+A1344,Router,Penang,In use,7071.94
+A1345,Scanner,Sabah,In use,2563.65
+A1346,Printer,Sabah,Maintenance,4217.16
+A1347,Router,Sabah,Maintenance,2890.51
+A1348,Desk,Sabah,Available,2749.16
+A1349,Printer,Sarawak,Available,6870.06
+A1350,Monitor,Selangor,In use,7360.56
+A1351,Desk,Sabah,Maintenance,4474.94
+A1352,Desk,Penang,In use,2025.03
+A1353,Projector,Sarawak,In use,1193.48
+A1354,Scanner,Kuala Lumpur,In use,3328.76
+A1355,Laptop,Johor,Available,6534.88
+A1356,Scanner,Sarawak,Available,7021.05
+A1357,Router,Perak,Available,2088.56
+A1358,Scanner,Johor,Maintenance,7996.79
+A1359,Chair,Penang,Maintenance,5033.01
+A1360,Scanner,Sabah,Available,4640.59
+A1361,Monitor,Sabah,In use,4502.38
+A1362,Router,Perak,In use,3197.33
+A1363,Chair,Sarawak,Available,6521.12
+A1364,Chair,Melaka,Available,3280.29
+A1365,Desk,Kuala Lumpur,Maintenance,6980.64
+A1366,Printer,Kuala Lumpur,In use,4649.84
+A1367,Desk,Perak,Available,1971.44
+A1368,Scanner,Sabah,Maintenance,6750.22
+A1369,Chair,Melaka,In use,6225.2
+A1370,Chair,Sarawak,In use,1761.75
+A1371,Router,Selangor,Available,5902.35
+A1372,Chair,Selangor,Maintenance,7927.43
+A1373,Laptop,Kuala Lumpur,Available,7588.91
+A1374,Laptop,Kuala Lumpur,In use,1531.19
+A1375,Scanner,Johor,Maintenance,1632.72
+A1376,Scanner,Sarawak,In use,953.38
+A1377,Chair,Sarawak,Available,549.59
+A1378,Desk,Kuala Lumpur,Available,4470.63
+A1379,Monitor,Perak,Available,4266.62
+A1380,Desk,Selangor,Available,7385.37
+A1381,Printer,Penang,Available,5148.36
+A1382,Monitor,Melaka,In use,6462.02
+A1383,Projector,Melaka,In use,3942.48
+A1384,Scanner,Penang,In use,5630.31
+A1385,Projector,Kuala Lumpur,Available,3539.59
+A1386,Desk,Sarawak,Available,5275.61
+A1387,Printer,Johor,In use,6839.97
+A1388,Router,Johor,Maintenance,7393.64
+A1389,Scanner,Penang,Maintenance,7156.66
+A1390,Chair,Perak,Available,7431.19
+A1391,Monitor,Kuala Lumpur,Available,7465.75
+A1392,Router,Kuala Lumpur,Available,4902.77
+A1393,Desk,Johor,In use,1718.38
+A1394,Scanner,Sabah,Maintenance,7223.94
+A1395,Router,Sabah,Maintenance,1549.63
+A1396,Projector,Melaka,Available,1232.64
+A1397,Scanner,Johor,In use,5038.77
+A1398,Desk,Melaka,Available,5255.92
+A1399,Chair,Sarawak,Available,3168.58
+A1400,Desk,Sabah,Available,5597.71
+A1401,Desk,Johor,Maintenance,2715.35
+A1402,Scanner,Johor,Available,2509.79
+A1403,Desk,Selangor,Maintenance,3422.16
+A1404,Router,Johor,Available,538.96
+A1405,Monitor,Sarawak,In use,6210.1
+A1406,Projector,Selangor,Available,1905.44
+A1407,Chair,Sabah,Available,696.96
+A1408,Router,Johor,Maintenance,4985.33
+A1409,Router,Sabah,Available,2688.86
+A1410,Desk,Johor,Maintenance,7258.52
+A1411,Scanner,Selangor,Maintenance,3355.49
+A1412,Printer,Perak,In use,2513.05
+A1413,Printer,Johor,Available,3760.07
+A1414,Desk,Perak,In use,6370.0
+A1415,Router,Perak,Available,5906.75
+A1416,Chair,Penang,In use,1302.29
+A1417,Monitor,Kuala Lumpur,In use,2991.63
+A1418,Desk,Melaka,In use,3010.52
+A1419,Printer,Perak,In use,5024.08
+A1420,Scanner,Sarawak,In use,1832.28
+A1421,Desk,Melaka,In use,6011.56
+A1422,Chair,Penang,In use,3320.41
+A1423,Desk,Melaka,Available,7490.5
+A1424,Scanner,Selangor,Maintenance,6257.13
+A1425,Laptop,Sarawak,Maintenance,2072.36
+A1426,Monitor,Johor,In use,5547.33
+A1427,Printer,Perak,Available,2395.11
+A1428,Printer,Sabah,In use,1054.74
+A1429,Chair,Sabah,Maintenance,4299.59
+A1430,Desk,Kuala Lumpur,In use,5762.26
+A1431,Projector,Johor,Available,5432.01
+A1432,Router,Selangor,Maintenance,5095.08
+A1433,Desk,Melaka,In use,1294.58
+A1434,Projector,Perak,Available,4330.07
+A1435,Scanner,Sarawak,In use,3433.51
+A1436,Printer,Melaka,Available,4120.78
+A1437,Monitor,Sabah,Available,1370.52
+A1438,Printer,Melaka,In use,3073.0
+A1439,Scanner,Sarawak,In use,4071.22
+A1440,Chair,Sarawak,In use,1003.81
+A1441,Laptop,Johor,Available,6868.85
+A1442,Projector,Selangor,Maintenance,2329.35
+A1443,Printer,Selangor,In use,4698.87
+A1444,Chair,Penang,In use,5223.2
+A1445,Printer,Sabah,In use,718.94
+A1446,Scanner,Sarawak,Maintenance,3721.65
+A1447,Laptop,Penang,Available,2587.59
+A1448,Projector,Johor,Maintenance,1902.2
+A1449,Router,Penang,In use,1354.66
+A1450,Chair,Melaka,Maintenance,3414.79
+A1451,Desk,Johor,In use,3139.89
+A1452,Chair,Selangor,Maintenance,5794.91
+A1453,Monitor,Johor,Maintenance,1504.61
+A1454,Projector,Penang,In use,1377.12
+A1455,Router,Selangor,Maintenance,3413.47
+A1456,Printer,Sabah,In use,1893.15
+A1457,Printer,Selangor,In use,2666.26
+A1458,Printer,Melaka,In use,5145.57
+A1459,Router,Kuala Lumpur,In use,1524.01
+A1460,Desk,Sarawak,In use,5635.23
+A1461,Desk,Sarawak,In use,1754.4
+A1462,Laptop,Penang,In use,745.21
+A1463,Scanner,Perak,Available,6355.55
+A1464,Chair,Johor,Maintenance,1356.55
+A1465,Router,Kuala Lumpur,Maintenance,3810.25
+A1466,Scanner,Sabah,Available,6019.92
+A1467,Scanner,Perak,Available,3872.99
+A1468,Router,Johor,In use,6989.68
+A1469,Projector,Penang,Available,6580.27
+A1470,Router,Sabah,Available,5121.13
+A1471,Scanner,Penang,Available,4775.56
+A1472,Monitor,Selangor,In use,7842.5
+A1473,Monitor,Perak,Maintenance,2505.07
+A1474,Projector,Selangor,In use,7390.77
+A1475,Monitor,Selangor,Maintenance,6995.59
+A1476,Scanner,Selangor,Maintenance,2915.73
+A1477,Scanner,Sabah,In use,1566.29
+A1478,Monitor,Sabah,In use,3889.94
+A1479,Projector,Sabah,Maintenance,6123.52
+A1480,Router,Sarawak,In use,2954.67
+A1481,Laptop,Johor,Maintenance,7791.13
+A1482,Router,Johor,Maintenance,3482.87
+A1483,Desk,Penang,In use,2514.03
+A1484,Monitor,Melaka,Maintenance,4834.5
+A1485,Chair,Melaka,Maintenance,6216.91
+A1486,Laptop,Johor,Maintenance,6379.17
+A1487,Chair,Kuala Lumpur,Available,7470.75
+A1488,Printer,Sarawak,In use,505.07
+A1489,Desk,Penang,Maintenance,7320.55
+A1490,Monitor,Selangor,In use,1200.05
+A1491,Router,Perak,Available,3288.83
+A1492,Printer,Kuala Lumpur,In use,5192.03
+A1493,Scanner,Sabah,Maintenance,1183.99
+A1494,Projector,Kuala Lumpur,Available,4076.05
+A1495,Printer,Penang,Maintenance,5599.87
+A1496,Laptop,Kuala Lumpur,Maintenance,3076.81
+A1497,Projector,Sabah,Maintenance,1491.31
+A1498,Projector,Penang,In use,1169.98
+A1499,Projector,Johor,In use,3256.71
+A1500,Monitor,Selangor,In use,6300.95
+A1501,Printer,Selangor,Available,4478.81
+A1502,Laptop,Selangor,In use,3133.91
+A1503,Scanner,Selangor,In use,5120.57
+A1504,Chair,Penang,Available,7224.45
+A1505,Printer,Johor,Maintenance,5975.07
+A1506,Router,Sabah,In use,6433.07
+A1507,Scanner,Perak,Maintenance,1131.87
+A1508,Monitor,Kuala Lumpur,Maintenance,7068.7
+A1509,Scanner,Penang,Maintenance,3438.13
+A1510,Laptop,Penang,In use,3394.14
+A1511,Scanner,Sarawak,Maintenance,4954.47
+A1512,Laptop,Melaka,In use,1489.87
+A1513,Desk,Melaka,Maintenance,5622.07
+A1514,Chair,Johor,Available,4905.23
+A1515,Laptop,Perak,Available,798.7
+A1516,Laptop,Sabah,Maintenance,2648.66
+A1517,Desk,Sabah,Maintenance,3517.08
+A1518,Printer,Perak,Available,2824.3
+A1519,Scanner,Selangor,Maintenance,2950.63
+A1520,Projector,Perak,Maintenance,3781.15
+A1521,Scanner,Kuala Lumpur,Available,1146.6
+A1522,Desk,Johor,In use,5092.23
+A1523,Laptop,Perak,Maintenance,6062.7
+A1524,Printer,Johor,Available,5809.25
+A1525,Laptop,Selangor,In use,7647.62
+A1526,Monitor,Selangor,In use,1451.98
+A1527,Monitor,Johor,Available,3012.58
+A1528,Desk,Perak,Maintenance,979.04
+A1529,Projector,Sarawak,In use,4330.86
+A1530,Laptop,Sarawak,Maintenance,1751.61
+A1531,Printer,Perak,Available,7207.01
+A1532,Projector,Penang,Maintenance,4316.19
+A1533,Laptop,Kuala Lumpur,Available,844.86
+A1534,Router,Sabah,Available,1842.21
+A1535,Laptop,Sabah,Available,2913.52
+A1536,Desk,Melaka,In use,6694.98
+A1537,Router,Johor,Maintenance,5549.94
+A1538,Laptop,Selangor,Available,6532.54
+A1539,Laptop,Sabah,Available,7077.43
+A1540,Monitor,Perak,In use,1147.89
+A1541,Chair,Kuala Lumpur,In use,2005.03
+A1542,Monitor,Penang,In use,3262.05
+A1543,Chair,Penang,Maintenance,7253.32
+A1544,Scanner,Selangor,Available,7492.98
+A1545,Laptop,Penang,Maintenance,3098.18
+A1546,Laptop,Melaka,Available,6191.97
+A1547,Desk,Perak,Available,2038.96
+A1548,Scanner,Sabah,In use,7708.89
+A1549,Printer,Perak,Available,829.25
+A1550,Scanner,Sabah,Maintenance,7216.83
+A1551,Chair,Johor,Maintenance,1216.83
+A1552,Printer,Sabah,Available,4939.22
+A1553,Laptop,Sabah,Maintenance,7731.64
+A1554,Scanner,Perak,In use,6881.85
+A1555,Desk,Melaka,In use,3895.68
+A1556,Scanner,Johor,Available,1520.84
+A1557,Projector,Selangor,Available,1732.81
+A1558,Chair,Melaka,In use,1405.53
+A1559,Router,Penang,In use,2812.31
+A1560,Monitor,Johor,Available,1682.12
+A1561,Monitor,Kuala Lumpur,Available,6769.44
+A1562,Router,Selangor,Available,5833.68
+A1563,Router,Sabah,Maintenance,867.13
+A1564,Monitor,Perak,Available,733.12
+A1565,Desk,Sarawak,Maintenance,6110.59
+A1566,Scanner,Johor,In use,1264.31
+A1567,Printer,Johor,Available,962.52
+A1568,Scanner,Selangor,Available,6677.55
+A1569,Router,Johor,Maintenance,4895.89
+A1570,Projector,Kuala Lumpur,Available,1983.13
+A1571,Chair,Selangor,Available,7288.08
+A1572,Router,Johor,Available,7567.1
+A1573,Laptop,Selangor,Maintenance,3748.67
+A1574,Desk,Sarawak,Available,3370.47
+A1575,Desk,Selangor,In use,2110.37
+A1576,Printer,Perak,In use,3845.09
+A1577,Printer,Kuala Lumpur,Maintenance,5143.82
+A1578,Scanner,Perak,In use,3589.94
+A1579,Chair,Kuala Lumpur,Available,2598.32
+A1580,Printer,Sabah,Available,5319.89
+A1581,Scanner,Kuala Lumpur,In use,6364.37
+A1582,Router,Sarawak,Maintenance,6360.76
+A1583,Router,Melaka,In use,2528.27
+A1584,Laptop,Melaka,Maintenance,2142.65
+A1585,Monitor,Kuala Lumpur,In use,4470.74
+A1586,Scanner,Selangor,Available,2358.93
+A1587,Scanner,Perak,Maintenance,6622.14
+A1588,Laptop,Penang,Maintenance,6848.79
+A1589,Desk,Melaka,Available,1820.75
+A1590,Router,Melaka,Maintenance,711.55
+A1591,Router,Selangor,Maintenance,7612.76
+A1592,Chair,Perak,Available,4178.27
+A1593,Projector,Kuala Lumpur,Available,5012.47
+A1594,Laptop,Sarawak,Available,2988.0
+A1595,Scanner,Selangor,In use,5877.03
+A1596,Router,Kuala Lumpur,Available,1607.84
+A1597,Printer,Johor,Maintenance,6955.02
+A1598,Projector,Melaka,Maintenance,7564.42
+A1599,Desk,Johor,In use,2763.24
+A1600,Printer,Selangor,Maintenance,7615.2
+A1601,Chair,Melaka,Available,5803.87
+A1602,Router,Penang,Maintenance,4917.13
+A1603,Printer,Sabah,In use,6004.96
+A1604,Monitor,Selangor,Available,5966.23
+A1605,Desk,Kuala Lumpur,Available,5017.92
+A1606,Scanner,Johor,In use,1554.83
+A1607,Projector,Penang,In use,7867.85
+A1608,Printer,Johor,Maintenance,5525.18
+A1609,Router,Sarawak,Available,2489.09
+A1610,Scanner,Johor,In use,2424.93
+A1611,Projector,Kuala Lumpur,Available,3394.53
+A1612,Desk,Selangor,In use,4198.11
+A1613,Desk,Melaka,Maintenance,3315.11
+A1614,Chair,Penang,Available,3884.66
+A1615,Laptop,Perak,Available,2890.38
+A1616,Projector,Johor,In use,1775.79
+A1617,Desk,Selangor,Maintenance,1062.52
+A1618,Projector,Melaka,Maintenance,7889.57
+A1619,Chair,Kuala Lumpur,In use,7568.32
+A1620,Printer,Sabah,Available,901.67
+A1621,Router,Penang,Available,3569.6
+A1622,Monitor,Perak,In use,2281.61
+A1623,Laptop,Sabah,Maintenance,4622.47
+A1624,Chair,Selangor,Available,3206.22
+A1625,Desk,Johor,In use,6679.23
+A1626,Chair,Penang,Available,693.02
+A1627,Printer,Perak,Available,4051.78
+A1628,Projector,Perak,In use,4032.08
+A1629,Monitor,Johor,Maintenance,4580.95
+A1630,Printer,Melaka,In use,3270.51
+A1631,Chair,Kuala Lumpur,In use,3798.05
+A1632,Monitor,Penang,In use,4731.85
+A1633,Printer,Johor,Available,5511.06
+A1634,Desk,Penang,Maintenance,957.38
+A1635,Desk,Sabah,Maintenance,5653.01
+A1636,Chair,Penang,In use,2741.39
+A1637,Desk,Kuala Lumpur,Maintenance,4784.15
+A1638,Printer,Johor,In use,1796.59
+A1639,Printer,Penang,Available,1446.39
+A1640,Desk,Johor,Maintenance,3765.45
+A1641,Printer,Perak,In use,7331.03
+A1642,Projector,Johor,In use,4672.73
+A1643,Router,Perak,Maintenance,3936.18
+A1644,Laptop,Sabah,Available,3608.32
+A1645,Printer,Johor,Available,4720.13
+A1646,Projector,Perak,Maintenance,7101.02
+A1647,Desk,Perak,In use,5410.91
+A1648,Chair,Kuala Lumpur,Available,2565.61
+A1649,Printer,Sabah,Available,3468.45
+A1650,Router,Penang,Available,6093.12
+A1651,Monitor,Melaka,Available,3034.0
+A1652,Monitor,Perak,In use,6821.35
+A1653,Projector,Penang,Available,2753.6
+A1654,Chair,Melaka,In use,5966.0
+A1655,Projector,Penang,In use,2085.43
+A1656,Desk,Sarawak,Maintenance,7003.92
+A1657,Laptop,Selangor,Available,2833.42
+A1658,Desk,Selangor,Maintenance,7094.99
+A1659,Laptop,Selangor,Available,7063.85
+A1660,Scanner,Kuala Lumpur,Available,748.03
+A1661,Laptop,Melaka,Maintenance,1993.32
+A1662,Router,Sarawak,Maintenance,3477.07
+A1663,Projector,Kuala Lumpur,Available,3293.5
+A1664,Chair,Selangor,In use,4901.6
+A1665,Router,Melaka,Available,6782.4
+A1666,Monitor,Johor,In use,705.88
+A1667,Laptop,Selangor,Maintenance,6348.73
+A1668,Scanner,Penang,Maintenance,2188.34
+A1669,Scanner,Perak,Maintenance,3571.3
+A1670,Laptop,Kuala Lumpur,In use,7336.37
+A1671,Printer,Kuala Lumpur,Available,2392.93
+A1672,Monitor,Perak,In use,7216.12
+A1673,Router,Sarawak,In use,2136.57
+A1674,Monitor,Sabah,Maintenance,1267.34
+A1675,Router,Perak,In use,5633.1
+A1676,Chair,Johor,In use,7912.71
+A1677,Router,Perak,In use,5420.9
+A1678,Monitor,Penang,Available,4379.7
+A1679,Scanner,Kuala Lumpur,Maintenance,3530.74
+A1680,Router,Selangor,Maintenance,690.91
+A1681,Chair,Perak,In use,7301.84
+A1682,Desk,Sabah,Maintenance,764.89
+A1683,Scanner,Melaka,Maintenance,5850.27
+A1684,Chair,Melaka,Maintenance,2751.46
+A1685,Printer,Selangor,In use,1232.02
+A1686,Printer,Perak,Maintenance,6562.58
+A1687,Printer,Melaka,Maintenance,1169.75
+A1688,Router,Penang,Maintenance,7035.74
+A1689,Desk,Melaka,In use,2454.19
+A1690,Monitor,Sarawak,Available,4029.02
+A1691,Projector,Sarawak,Available,4253.58
+A1692,Desk,Perak,In use,905.46
+A1693,Printer,Selangor,Available,3070.02
+A1694,Chair,Selangor,In use,6967.95
+A1695,Printer,Johor,In use,2994.72
+A1696,Printer,Melaka,Maintenance,935.1
+A1697,Chair,Perak,Available,6208.95
+A1698,Printer,Selangor,In use,6389.08
+A1699,Projector,Selangor,Maintenance,3752.84
+A1700,Desk,Sabah,In use,7739.96
+A1701,Desk,Kuala Lumpur,Available,4503.37
+A1702,Router,Kuala Lumpur,In use,6176.36
+A1703,Scanner,Kuala Lumpur,Maintenance,530.93
+A1704,Scanner,Penang,Maintenance,7077.39
+A1705,Monitor,Selangor,Available,3376.63
+A1706,Monitor,Selangor,Available,6678.83
+A1707,Monitor,Perak,In use,5958.74
+A1708,Router,Sabah,Maintenance,7966.04
+A1709,Router,Sarawak,In use,6125.87
+A1710,Printer,Sabah,Available,2213.14
+A1711,Printer,Penang,Maintenance,664.35
+A1712,Printer,Johor,In use,5833.33
+A1713,Laptop,Sabah,Maintenance,2418.42
+A1714,Laptop,Kuala Lumpur,Maintenance,1310.85
+A1715,Laptop,Kuala Lumpur,Maintenance,1368.42
+A1716,Chair,Sabah,Available,4604.62
+A1717,Chair,Selangor,Available,5713.94
+A1718,Laptop,Perak,In use,5462.48
+A1719,Monitor,Selangor,In use,6729.9
+A1720,Projector,Johor,In use,1355.09
+A1721,Projector,Sarawak,Available,5067.51
+A1722,Monitor,Penang,In use,5775.78
+A1723,Monitor,Selangor,Available,4611.04
+A1724,Scanner,Sarawak,In use,2258.79
+A1725,Laptop,Johor,Available,6764.24
+A1726,Chair,Selangor,Available,6346.45
+A1727,Projector,Johor,In use,5332.53
+A1728,Chair,Perak,In use,3982.08
+A1729,Projector,Selangor,Available,6891.87
+A1730,Router,Melaka,In use,6039.05
+A1731,Projector,Kuala Lumpur,Available,6889.99
+A1732,Printer,Melaka,In use,7208.96
+A1733,Monitor,Johor,In use,6612.23
+A1734,Printer,Johor,In use,3501.88
+A1735,Chair,Perak,In use,5674.27
+A1736,Chair,Sabah,Maintenance,7145.93
+A1737,Printer,Johor,Available,5721.27
+A1738,Laptop,Selangor,Available,3620.21
+A1739,Chair,Sarawak,Available,5084.92
+A1740,Router,Kuala Lumpur,Maintenance,7099.63
+A1741,Printer,Sarawak,In use,1347.03
+A1742,Desk,Sarawak,Available,975.02
+A1743,Router,Kuala Lumpur,Maintenance,7012.49
+A1744,Scanner,Melaka,Maintenance,4423.27
+A1745,Projector,Sabah,Maintenance,5949.89
+A1746,Chair,Melaka,Maintenance,5572.22
+A1747,Desk,Selangor,Maintenance,7190.46
+A1748,Laptop,Kuala Lumpur,Maintenance,7507.79
+A1749,Chair,Sarawak,Available,1061.49
+A1750,Chair,Melaka,Available,2981.71
+A1751,Monitor,Kuala Lumpur,Maintenance,2170.3
+A1752,Desk,Sabah,Available,1091.23
+A1753,Chair,Sarawak,Available,6924.42
+A1754,Chair,Melaka,Available,7855.03
+A1755,Laptop,Johor,In use,3592.54
+A1756,Laptop,Johor,Maintenance,7723.78
+A1757,Monitor,Penang,Maintenance,5536.06
+A1758,Router,Melaka,Available,6624.42
+A1759,Chair,Melaka,Maintenance,6255.62
+A1760,Chair,Melaka,Maintenance,3893.99
+A1761,Projector,Penang,Available,3060.18
+A1762,Monitor,Melaka,Maintenance,1297.42
+A1763,Printer,Sarawak,Available,6663.79
+A1764,Desk,Johor,In use,5081.39
+A1765,Scanner,Johor,In use,2116.92
+A1766,Scanner,Melaka,Available,6178.62
+A1767,Laptop,Johor,In use,3930.41
+A1768,Printer,Sarawak,Available,4477.73
+A1769,Laptop,Sabah,Maintenance,4121.99
+A1770,Printer,Selangor,Maintenance,6614.33
+A1771,Projector,Sabah,Maintenance,5004.1
+A1772,Router,Sabah,In use,7846.26
+A1773,Scanner,Perak,In use,7726.95
+A1774,Monitor,Sarawak,Available,1536.35
+A1775,Monitor,Melaka,Maintenance,6026.14
+A1776,Scanner,Penang,Available,5181.26
+A1777,Monitor,Melaka,Maintenance,1495.04
+A1778,Printer,Melaka,Maintenance,1365.54
+A1779,Router,Sarawak,Maintenance,4779.79
+A1780,Desk,Perak,In use,6562.29
+A1781,Projector,Kuala Lumpur,In use,1589.95
+A1782,Laptop,Penang,In use,6126.39
+A1783,Printer,Perak,Maintenance,2379.21
+A1784,Laptop,Perak,Available,6151.95
+A1785,Laptop,Melaka,In use,1268.6
+A1786,Scanner,Sabah,Available,4331.92
+A1787,Monitor,Kuala Lumpur,In use,3406.66
+A1788,Router,Kuala Lumpur,Available,6077.52
+A1789,Scanner,Sarawak,Available,7336.15
+A1790,Router,Penang,Maintenance,7732.17
+A1791,Monitor,Sarawak,Available,7875.9
+A1792,Projector,Selangor,Available,6013.1
+A1793,Projector,Sabah,Available,3713.81
+A1794,Monitor,Selangor,Available,4879.9
+A1795,Monitor,Kuala Lumpur,In use,3997.49
+A1796,Printer,Kuala Lumpur,Available,7464.71
+A1797,Laptop,Perak,In use,6424.31
+A1798,Router,Johor,Maintenance,2883.94
+A1799,Scanner,Selangor,Maintenance,1011.32
+A1800,Printer,Sabah,Maintenance,4527.77
+A1801,Projector,Melaka,Available,7125.48
+A1802,Router,Melaka,In use,2701.81
+A1803,Chair,Kuala Lumpur,Available,5517.04
+A1804,Chair,Penang,Maintenance,5102.76
+A1805,Scanner,Kuala Lumpur,Maintenance,7142.45
+A1806,Desk,Johor,In use,2424.43
+A1807,Monitor,Kuala Lumpur,Maintenance,6665.82
+A1808,Router,Sarawak,In use,828.89
+A1809,Scanner,Melaka,Maintenance,1117.59
+A1810,Projector,Selangor,Maintenance,4499.04
+A1811,Projector,Penang,Maintenance,5221.36
+A1812,Scanner,Sabah,Available,2041.85
+A1813,Desk,Johor,Maintenance,5645.33
+A1814,Laptop,Sarawak,Maintenance,2987.87
+A1815,Projector,Johor,Available,1834.94
+A1816,Monitor,Johor,Maintenance,6662.14
+A1817,Monitor,Sabah,In use,3883.44
+A1818,Desk,Sabah,In use,626.68
+A1819,Projector,Kuala Lumpur,Maintenance,5902.14
+A1820,Projector,Kuala Lumpur,Maintenance,6861.88
+A1821,Router,Johor,In use,6401.69
+A1822,Monitor,Johor,In use,6239.56
+A1823,Chair,Sabah,In use,6665.92
+A1824,Laptop,Sarawak,Available,4501.01
+A1825,Printer,Sabah,Maintenance,2712.34
+A1826,Printer,Perak,Maintenance,7152.34
+A1827,Router,Kuala Lumpur,Maintenance,7060.75
+A1828,Printer,Johor,Available,537.72
+A1829,Desk,Johor,In use,2075.4
+A1830,Router,Penang,In use,7292.21
+A1831,Printer,Selangor,Available,2155.91
+A1832,Monitor,Penang,Available,1860.18
+A1833,Laptop,Sarawak,Maintenance,4622.48
+A1834,Monitor,Johor,In use,1236.52
+A1835,Chair,Melaka,In use,1461.61
+A1836,Scanner,Johor,In use,5146.37
+A1837,Scanner,Melaka,In use,3879.84
+A1838,Monitor,Selangor,Maintenance,4751.46
+A1839,Router,Sabah,Available,536.24
+A1840,Scanner,Penang,Maintenance,6048.62
+A1841,Desk,Perak,In use,1507.29
+A1842,Router,Sarawak,In use,3840.18
+A1843,Monitor,Sarawak,Maintenance,1316.24
+A1844,Projector,Perak,Available,7184.73
+A1845,Scanner,Perak,Maintenance,7147.52
+A1846,Projector,Johor,Available,6871.9
+A1847,Laptop,Sabah,Maintenance,2095.71
+A1848,Laptop,Perak,Maintenance,7204.89
+A1849,Chair,Selangor,In use,3443.74
+A1850,Monitor,Selangor,In use,4258.42
+A1851,Projector,Sabah,In use,4266.25
+A1852,Scanner,Selangor,Maintenance,1552.78
+A1853,Printer,Selangor,Maintenance,7615.34
+A1854,Printer,Sarawak,In use,803.15
+A1855,Chair,Penang,Available,2482.68
+A1856,Scanner,Kuala Lumpur,Maintenance,2050.81
+A1857,Router,Sabah,In use,7384.26
+A1858,Laptop,Kuala Lumpur,Maintenance,2930.53
+A1859,Monitor,Perak,Maintenance,4582.63
+A1860,Printer,Sabah,Maintenance,3338.89
+A1861,Projector,Perak,In use,7795.06
+A1862,Scanner,Sabah,In use,6629.28
+A1863,Router,Sarawak,In use,7153.79
+A1864,Laptop,Selangor,In use,1742.04
+A1865,Projector,Perak,Available,1626.8
+A1866,Printer,Melaka,Maintenance,5879.77
+A1867,Projector,Penang,In use,6583.79
+A1868,Projector,Sarawak,Maintenance,4091.11
+A1869,Scanner,Selangor,Maintenance,6750.24
+A1870,Laptop,Penang,Available,1459.14
+A1871,Printer,Selangor,Maintenance,4344.82
+A1872,Printer,Kuala Lumpur,Available,2436.95
+A1873,Printer,Sabah,Maintenance,7769.33
+A1874,Laptop,Perak,Available,2124.45
+A1875,Chair,Sarawak,Available,2145.23
+A1876,Desk,Selangor,Maintenance,6653.4
+A1877,Printer,Perak,Available,5931.4
+A1878,Router,Sarawak,Maintenance,4929.47
+A1879,Scanner,Sabah,In use,1491.6
+A1880,Laptop,Penang,Maintenance,6946.94
+A1881,Desk,Selangor,Maintenance,1222.24
+A1882,Chair,Kuala Lumpur,Maintenance,4274.97
+A1883,Projector,Johor,In use,5445.44
+A1884,Laptop,Sabah,Maintenance,3655.13
+A1885,Laptop,Sabah,Available,7538.16
+A1886,Chair,Sabah,In use,4917.86
+A1887,Projector,Sabah,Available,2408.89
+A1888,Scanner,Johor,In use,4987.19
+A1889,Desk,Perak,Available,541.02
+A1890,Laptop,Johor,Maintenance,553.96
+A1891,Scanner,Melaka,In use,3217.02
+A1892,Printer,Sabah,Maintenance,4890.28
+A1893,Monitor,Sabah,Maintenance,3242.33
+A1894,Monitor,Sabah,Available,3599.21
+A1895,Chair,Selangor,In use,4693.2
+A1896,Chair,Perak,In use,4832.38
+A1897,Desk,Selangor,Maintenance,1393.14
+A1898,Scanner,Sarawak,Maintenance,7619.34
+A1899,Projector,Penang,Maintenance,3504.21
+A1900,Router,Kuala Lumpur,Available,3418.28
+A1901,Laptop,Johor,Available,4037.51
+A1902,Desk,Johor,Available,2473.19
+A1903,Router,Johor,Maintenance,783.17
+A1904,Desk,Sabah,Maintenance,5421.31
+A1905,Monitor,Kuala Lumpur,Available,5302.18
+A1906,Chair,Kuala Lumpur,Available,6879.26
+A1907,Monitor,Penang,Available,6379.7
+A1908,Scanner,Selangor,Maintenance,770.46
+A1909,Scanner,Kuala Lumpur,Available,1151.32
+A1910,Monitor,Sabah,In use,5522.47
+A1911,Desk,Penang,Maintenance,615.25
+A1912,Projector,Johor,Maintenance,2633.7
+A1913,Router,Melaka,In use,2197.22
+A1914,Scanner,Sarawak,In use,4811.8
+A1915,Monitor,Selangor,In use,4296.79
+A1916,Projector,Perak,In use,7602.62
+A1917,Monitor,Perak,Maintenance,3820.76
+A1918,Desk,Sarawak,Available,6181.05
+A1919,Chair,Sarawak,Maintenance,6965.17
+A1920,Chair,Johor,In use,1006.66
+A1921,Scanner,Penang,In use,3593.19
+A1922,Router,Kuala Lumpur,Maintenance,6741.33
+A1923,Scanner,Perak,Available,3491.98
+A1924,Router,Johor,Maintenance,7485.47
+A1925,Chair,Melaka,In use,2139.25
+A1926,Monitor,Selangor,Maintenance,5623.3
+A1927,Scanner,Sarawak,Maintenance,1997.5
+A1928,Scanner,Perak,Available,2219.06
+A1929,Scanner,Melaka,Available,6342.04
+A1930,Projector,Johor,Maintenance,7668.35
+A1931,Chair,Kuala Lumpur,Maintenance,7684.95
+A1932,Chair,Melaka,Maintenance,2865.63
+A1933,Monitor,Sarawak,Available,7882.96
+A1934,Monitor,Sabah,Available,6126.27
+A1935,Printer,Kuala Lumpur,Maintenance,6494.52
+A1936,Chair,Kuala Lumpur,Maintenance,3104.67
+A1937,Printer,Sarawak,Available,5736.83
+A1938,Chair,Melaka,Maintenance,563.14
+A1939,Scanner,Sabah,Maintenance,1255.61
+A1940,Router,Perak,Available,4614.23
+A1941,Scanner,Perak,In use,7688.95
+A1942,Router,Melaka,Available,4240.78
+A1943,Scanner,Sabah,Maintenance,6141.47
+A1944,Router,Sabah,In use,3880.47
+A1945,Printer,Penang,Available,5906.12
+A1946,Scanner,Sabah,In use,1970.47
+A1947,Printer,Sarawak,Available,1824.55
+A1948,Chair,Selangor,Maintenance,4377.55
+A1949,Router,Sarawak,In use,2382.31
+A1950,Laptop,Sabah,Available,5679.07
+A1951,Laptop,Penang,In use,4074.05
+A1952,Projector,Sarawak,Maintenance,3009.92
+A1953,Router,Melaka,Maintenance,4681.19
+A1954,Monitor,Melaka,Available,3588.21
+A1955,Router,Penang,Maintenance,4819.21
+A1956,Printer,Perak,In use,2938.18
+A1957,Chair,Sarawak,Available,3358.03
+A1958,Monitor,Sarawak,Maintenance,7674.46
+A1959,Printer,Melaka,In use,5234.55
+A1960,Desk,Johor,Available,1715.0
+A1961,Scanner,Melaka,In use,5397.6
+A1962,Monitor,Sabah,In use,7157.69
+A1963,Router,Sarawak,In use,1754.89
+A1964,Laptop,Selangor,Maintenance,2259.7
+A1965,Monitor,Johor,Available,1751.83
+A1966,Projector,Johor,Available,7525.95
+A1967,Chair,Kuala Lumpur,Available,6282.0
+A1968,Projector,Johor,In use,5135.77
+A1969,Projector,Sabah,In use,2220.17
+A1970,Monitor,Sarawak,Maintenance,1448.09
+A1971,Printer,Kuala Lumpur,Available,5476.62
+A1972,Router,Sarawak,In use,7812.36
+A1973,Monitor,Sarawak,Available,7771.57
+A1974,Printer,Sarawak,Maintenance,6116.84
+A1975,Desk,Perak,In use,4112.39
+A1976,Scanner,Johor,In use,2809.01
+A1977,Desk,Perak,Available,2776.8
+A1978,Laptop,Selangor,In use,2650.72
+A1979,Laptop,Sarawak,In use,2747.08
+A1980,Desk,Perak,Maintenance,2234.12
+A1981,Laptop,Melaka,Available,3588.02
+A1982,Desk,Sabah,Available,1724.52
+A1983,Desk,Sabah,Available,2472.35
+A1984,Desk,Penang,Maintenance,6234.04
+A1985,Monitor,Perak,Maintenance,6071.95
+A1986,Monitor,Sabah,Available,6901.12
+A1987,Printer,Selangor,In use,1327.67
+A1988,Chair,Sarawak,In use,5753.54
+A1989,Chair,Penang,In use,645.47
+A1990,Laptop,Kuala Lumpur,Available,7792.49
+A1991,Monitor,Perak,Available,5863.97
+A1992,Laptop,Penang,Available,1630.13
+A1993,Chair,Penang,In use,3651.82
+A1994,Chair,Melaka,In use,5727.01
+A1995,Laptop,Melaka,Available,6826.6
+A1996,Printer,Kuala Lumpur,In use,6317.4
+A1997,Projector,Sarawak,Available,1941.44
+A1998,Monitor,Sabah,Available,1414.71
+A1999,Scanner,Sabah,In use,2353.72
+A2000,Laptop,Penang,In use,6014.92

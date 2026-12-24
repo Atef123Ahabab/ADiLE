@@ -54,8 +54,8 @@ class AssetsPutRequest(BaseModel):
                 if field not in row:
                     raise ValueError(f"Row {i}: missing required field '{field}'")
             aid = row["Asset ID"]
-            if not isinstance(aid, str) or not re.match(r"^A\d{3}$", aid):
-                raise ValueError(f"Row {i}: Asset ID must match A### format")
+            if not isinstance(aid, str) or not aid.strip():
+                raise ValueError(f"Row {i}: Asset ID must be a non-empty string")
             val = row["Value (RM)"]
             if not isinstance(val, (int, float)) or val < 0:
                 raise ValueError(f"Row {i}: Value (RM) must be non-negative number")

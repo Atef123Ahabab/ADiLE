@@ -37,26 +37,13 @@ def reset_cache() -> None:
 
 def validate_dataframe(df: pd.DataFrame) -> pd.DataFrame:
     """Validate DataFrame structure and content."""
-    if list(df.columns) != REQUIRED_COLUMNS:
-        raise ValueError(f"Dataset must contain these columns in order: {REQUIRED_COLUMNS}")
-
+        # Free-form mode: accept ANY CSV. Only strip string columns and drop fully-empty rows.
     df = df.copy()
-    for col in ["Asset ID", "Asset", "Centre", "Status"]:
-        df[col] = df[col].astype("string").str.strip()
-        if df[col].isna().any() or df[col].eq("").any():
-            raise ValueError(f"{col} cannot contain empty values.")
-
-    if not df["Asset ID"].str.fullmatch(ASSET_ID_PATTERN, na=False).all():
-        raise ValueError("Asset IDs must follow the format A001.")
-    if df["Asset ID"].duplicated().any():
-        raise ValueError("Asset IDs must be unique.")
-
-    df["Value (RM)"] = pd.to_numeric(df["Value (RM)"], errors="raise")
-    if df["Value (RM)"].isna().any():
-        raise ValueError("Asset values cannot be empty.")
-    if not (df["Value (RM)"] >= 0).all():
-        raise ValueError("Asset values cannot be negative.")
-
+    df = df.dropna(how="all")
+    # Trim whitespace on all string/object columns
+    for col in df.columns:
+        if df[col].dtype == "object" or str(df[col].dtype).startswith("string"):
+            df[col] = df[col].astype("string").str.strip()
     return df
 
 

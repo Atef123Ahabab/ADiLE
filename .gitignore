@@ -1,14 +1,22 @@
+# Python
 venv/
 __pycache__/
+*.pyc
+*.pyo
 .pytest_cache/
-*.py[cod]
-.DS_Store
+*.egg-info/
+
+# Node / Vite
+node_modules/
+frontend/dist/
+frontend/node_modules/
+
+# Secrets — never commit
 .adile.secrets.toml
+.streamlit/secrets.toml
+.streamlit/*.toml
 .env
 .env.*
 
-# Never commit anything that looks like a key file
-groq_api keys*
-*api*key*
-.env.local
-.env.*.local
+# OS
+.DS_Store
