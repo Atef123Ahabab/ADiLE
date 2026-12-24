@@ -1,0 +1,6 @@
+order_id,customer,country,product,quantity,price_usd,order_date
+1001,Alice,Malaysia,Laptop,2,4200,2024-01-15
+1002,Bob,Singapore,Printer,1,800,2024-02-03
+1003,Charlie,Malaysia,Monitor,3,900,2024-02-20
+1004,Diana,Thailand,Laptop,1,4500,2024-03-10
+1005,Eve,Malaysia,Printer,4,750,2024-03-25

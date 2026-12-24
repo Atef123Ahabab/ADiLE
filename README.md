@@ -1144,3 +1144,21 @@ The key is loaded from `.adile.secrets.toml` (ignored by git). No secrets are co
 - **Freeform mode is session-only:** uploading a CSV replaces the in-memory dataset until uvicorn restarts
 - **Table rendering is fixed-schema:** the frontend renders `Asset ID / Asset / Centre / Status / Value (RM)`; freeform CSVs with different columns answer questions but blank table cells
 - **ngrok URL is temporary:** live demo depends on your Mac being awake with uvicorn + vite + ngrok running. For a permanent deployment, see the deployment notes below
+
+
+## Test Datasets
+
+The `tests/data/` folder contains example CSVs you can drag onto the UI to test the freeform capability:
+
+| File | Schema | What it demonstrates |
+|---|---|---|
+| `test_asset_alt.csv` | `Asset ID, Asset, Centre, Status, Value (RM)` | Asset-style CSV with `T001` prefix IDs → total RM 9,500 |
+| `test_kaggle.csv` | `product, year, revenue_usd, region` | Arbitrary schema → North revenue = 420,000 USD |
+| `test_sales.csv` | `order_id, customer, country, product, quantity, price_usd, order_date` | Sales records with dates → Malaysia revenue = 14,100 USD |
+| `test_employees.csv` | `Employee ID, Name, Department, Role, Salary (RM), Joining Date` | Employee records → avg Engineering salary = 8,566.67 RM |
+
+**How to test:**
+1. Open the live URL in Chrome
+2. Drag any of these files onto the UI dropzone
+3. Ask a question in `mode: rag` — Gemini will answer from the uploaded rows
+4. To restore the canonical 8-row dataset, restart uvicorn or upload `data/assets.csv`
