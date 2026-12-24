@@ -115,9 +115,23 @@ async def ask_question(request: AskRequest):
 
 @app.post("/rag-ask", response_model=RagAskResponse)
 async def rag_ask_question(request: RagAskRequest):
-    """Process a question with RAG pipeline. Uses freeform mode when a raw CSV is loaded."""
+    """RAG ask. Route asset-schema CSVs to deterministic (exact), others to freeform."""
     from fastapi.responses import JSONResponse
+
+    # If a freeform dataset is loaded
     if asset_service._has_freeform():
+        df = asset_service._raw_df
+        asset_cols = {"Asset ID", "Asset", "Centre", "Status", "Value (RM)"}
+        has_asset_schema = asset_cols.issubset(set(df.columns))
+
+        if has_asset_schema:
+            # Use deterministic asset path — exact arithmetic over ALL rows.
+            # asset_service.rag_ask reads _get_df() which now reads data/assets.csv
+            # (upload_csv persisted the uploaded df to disk). So all 5000 rows included.
+            result = asset_service.rag_ask(request.question, k=request.k)
+            return result
+
+        # Non-asset schema → freeform Gemini
         fb = asset_service._freeform_answer(request.question)
         payload = {
             "deterministic": {
@@ -125,11 +139,11 @@ async def rag_ask_question(request: RagAskRequest):
                 "intent": "freeform",
                 "confidence": 1.0,
                 "source": "csv",
-                "message": f"Answered from uploaded CSV ({len(asset_service._raw_df)} rows)",
+                "message": f"Answered from uploaded CSV ({len(df)} rows)",
                 "result": None,
-                "records": asset_service._raw_df.head(10).to_dict("records"),
-                "records_truncated": len(asset_service._raw_df) > 10,
-                "total_matched": len(asset_service._raw_df),
+                "records": df.head(10).to_dict("records"),
+                "records_truncated": len(df) > 10,
+                "total_matched": len(df),
                 "calculation": "",
                 "filters": {},
             },
@@ -138,9 +152,11 @@ async def rag_ask_question(request: RagAskRequest):
             "rag_source": fb["rag_source"],
             "rag_answer": fb["rag_answer"],
             "rag_reason": fb["rag_reason"],
-            "retrieved": asset_service._raw_df.head(20).to_dict("records"),
+            "retrieved": df.head(20).to_dict("records"),
         }
         return JSONResponse(content=payload)
+
+    # No upload — deterministic path on disk
     result = asset_service.rag_ask(request.question, k=request.k)
     return result
 
@@ -155,11 +171,39 @@ async def upload_csv(file: UploadFile = File(...)):
         raise HTTPException(status_code=400, detail=f"Could not parse CSV: {e}")
     if df.empty:
         raise HTTPException(status_code=400, detail="CSV has no data rows")
+
+    # Store in memory (freeform path)
     asset_service._set_freeform(df, file.filename or "")
+
+    # ALSO persist to data/assets.csv so /api/assets + the frontend table refresh
+        # Persist to data/assets.csv with absolute path + force cache refresh
+    try:
+        from pathlib import Path as _Path
+        _root = _Path(__file__).resolve().parent.parent
+        _data = _root / "data" / "uploaded.csv"
+        _data.parent.mkdir(exist_ok=True)
+        df.to_csv(_data, index=False)
+        # Force asset_service to drop any cached DataFrame
+        if hasattr(asset_service, "_df"):
+            asset_service._df = None
+        if hasattr(asset_service, "refresh_cache"):
+            try:
+                asset_service.refresh_cache()
+            except Exception:
+                pass
+        # Verify the write
+        import pandas as _pd
+        _check = _pd.read_csv(_data)
+        print(f"✅ persisted {len(_check)} rows to {_data}")
+    except Exception as e:
+        import traceback
+        print(f"❌ persist failed: {e}")
+        traceback.print_exc()
+
+
+
     return {"ok": True, "rows": int(len(df)), "columns": list(df.columns), "source": file.filename or ""}
-if __name__ == "__main__":
-    import uvicorn
-    uvicorn.run(app, host="0.0.0.0", port=8000)
+
 
 @app.get("/assets.csv")
 def download_assets_csv():

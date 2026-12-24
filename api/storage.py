@@ -20,12 +20,15 @@ ASSET_ID_PATTERN = r"^A\d{3}$"
 
 
 def get_data_file() -> Path:
-    """Return the DataFrame path, reading ADILE_DATA_FILE each call."""
+    """Return the active data file. Prefer uploaded.csv, else assets.csv."""
     env_path = os.environ.get("ADILE_DATA_FILE")
     if env_path:
         return Path(env_path)
-    # Default relative to repo: data/assets.csv
-    return Path(__file__).resolve().parent.parent / "data" / "assets.csv"
+    root = Path(__file__).resolve().parent.parent
+    uploaded = root / "data" / "uploaded.csv"
+    if uploaded.exists() and uploaded.stat().st_size > 0:
+        return uploaded
+    return root / "data" / "assets.csv"
 
 
 def reset_cache() -> None:
