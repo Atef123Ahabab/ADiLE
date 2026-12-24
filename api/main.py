@@ -115,19 +115,73 @@ async def ask_question(request: AskRequest):
 
 @app.post("/rag-ask", response_model=RagAskResponse)
 async def rag_ask_question(request: RagAskRequest):
-    """RAG ask. Route asset-schema CSVs to deterministic (exact), others to freeform."""
+    """RAG ask. Smart routing:
+    - If question mentions extra columns (supplier, purchase date, warranty, etc.) → freeform Gemini (sees all columns)
+    - Otherwise → deterministic path (exact arithmetic on asset-schema columns)
+    - Non-asset schemas → freeform
+    """
     from fastapi.responses import JSONResponse
 
-    # If a freeform dataset is loaded
     if asset_service._has_freeform():
         df = asset_service._raw_df
         asset_cols = {"Asset ID", "Asset", "Centre", "Status", "Value (RM)"}
         has_asset_schema = asset_cols.issubset(set(df.columns))
 
         if has_asset_schema:
-            # Use deterministic asset path — exact arithmetic over ALL rows.
-            # asset_service.rag_ask reads _get_df() which now reads data/assets.csv
-            # (upload_csv persisted the uploaded df to disk). So all 5000 rows included.
+            # Check if question mentions extra columns beyond the standard 5
+            extra_col_words = {
+                "supplier": ["supplier", "supplied", "vendor"],
+                "purchase date": ["purchase", "purchased", "bought", "purchase date"],
+                "warranty": ["warranty"],
+                "serial": ["serial", "sn"],
+                "depreciation": ["depreciation", "depreciate"],
+                "category": ["category", "categories"],
+                "notes": ["note", "notes", "remark"],
+                "reasoning": [
+                    "highest", "lowest", "most", "least", "largest", "smallest",
+                    "average", "avg", "mean", "median",
+                    "top", "bottom", "first", "last", "max", "min",
+                    "group by", "grouped by", "per centre", "by centre", "per status", "by status",
+                    "after ", "before ", "since ", "until ", "during ", "in 20", "in 19",
+                    "not ", "except ", "excluding ", "without ",
+                    "compare", "comparison", "difference", "delta",
+                    "trend", "trends", "over time", "monthly", "yearly", "quarterly",
+                    "who ", "where ", "why ",
+                    "categorize", "classify", "summarize", "summary of",
+                ],
+            }
+            q_lower = request.question.lower()
+            use_freeform = any(
+                any(w in q_lower for w in words)
+                for words in extra_col_words.values()
+            )
+
+            if use_freeform:
+                fb = asset_service._freeform_answer(request.question)
+                payload = {
+                    "deterministic": {
+                        "success": True,
+                        "intent": "freeform",
+                        "confidence": 1.0,
+                        "source": "csv",
+                        "message": f"Answered from {getattr(asset_service, '_raw_source', 'uploaded CSV')} ({len(df)} rows) — extra columns",
+                        "result": None,
+                        "records": df.head(10).to_dict("records"),
+                        "records_truncated": len(df) > 10,
+                        "total_matched": len(df),
+                        "calculation": "",
+                        "filters": {},
+                    },
+                    "rag_available": fb["rag_available"],
+                    "rag_verified": fb["rag_verified"],
+                    "rag_source": fb["rag_source"],
+                    "rag_answer": fb["rag_answer"],
+                    "rag_reason": fb["rag_reason"],
+                    "retrieved": df.head(20).to_dict("records"),
+                }
+                return JSONResponse(content=payload)
+
+            # Otherwise deterministic path
             result = asset_service.rag_ask(request.question, k=request.k)
             return result
 
@@ -139,7 +193,7 @@ async def rag_ask_question(request: RagAskRequest):
                 "intent": "freeform",
                 "confidence": 1.0,
                 "source": "csv",
-                "message": f"Answered from uploaded CSV ({len(df)} rows)",
+                "message": f"Answered from {getattr(asset_service, '_raw_source', 'uploaded CSV')} ({len(df)} rows)",
                 "result": None,
                 "records": df.head(10).to_dict("records"),
                 "records_truncated": len(df) > 10,
