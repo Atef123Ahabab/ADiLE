@@ -205,6 +205,41 @@ async def upload_csv(file: UploadFile = File(...)):
     return {"ok": True, "rows": int(len(df)), "columns": list(df.columns), "source": file.filename or ""}
 
 
+@app.delete("/upload-csv")
+async def delete_uploaded_csv():
+    """Remove the uploaded CSV and revert to canonical data/assets.csv."""
+    from pathlib import Path as _Path
+    _root = _Path(__file__).resolve().parent.parent
+    _uploaded = _root / "data" / "uploaded.csv"
+
+    removed = False
+    if _uploaded.exists():
+        _uploaded.unlink()
+        removed = True
+
+    try:
+        asset_service._raw_df = None
+        if hasattr(asset_service, "_raw_columns"):
+            asset_service._raw_columns = []
+    except Exception:
+        pass
+
+    if hasattr(asset_service, "refresh_cache"):
+        try:
+            asset_service.refresh_cache()
+        except Exception:
+            pass
+
+    try:
+        df = asset_service._get_df()
+        row_count = int(len(df))
+    except Exception:
+        row_count = 0
+
+    return {"ok": True, "removed": removed, "rows": row_count, "source": "assets.csv"}
+
+
+
 @app.get("/assets.csv")
 def download_assets_csv():
     import os

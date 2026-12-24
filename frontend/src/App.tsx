@@ -71,6 +71,24 @@ export default function App() {
           <button onClick={() => setShowUpload((v) => !v)} className="text-slate-400 hover:text-slate-200">
             {showUpload ? 'Hide CSV upload' : 'Upload CSV'}
           </button>
+
+        <button
+          onClick={async () => {
+            if (!confirm('Remove the uploaded CSV and restore the canonical 8 rows?')) return;
+            try {
+              const r = await fetch('/api/upload-csv', { method: 'DELETE' });
+              const j = await r.json();
+              console.log('cleared:', j);
+              window.location.reload();
+            } catch (e) {
+              console.error('Clear failed', e);
+            }
+          }}
+          className="text-slate-400 hover:text-red-300"
+        >
+          Clear uploaded CSV
+        </button>
+
           <button onClick={() => setShowTable((v) => !v)} className="text-slate-400 hover:text-slate-200">
             {showTable ? 'Hide asset table' : 'Show asset table'}
           </button>
