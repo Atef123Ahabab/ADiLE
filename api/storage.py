@@ -28,7 +28,7 @@ def get_data_file() -> Path:
     uploaded = root / "data" / "uploaded.csv"
     if uploaded.exists() and uploaded.stat().st_size > 0:
         return uploaded
-    return root / "data" / "assets.csv"
+    return None  # no default: dataset is empty until a CSV is uploaded
 
 
 def reset_cache() -> None:

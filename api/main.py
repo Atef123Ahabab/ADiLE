@@ -29,8 +29,8 @@ FRONTEND_ORIGIN = os.environ.get("FRONTEND_ORIGIN", "http://localhost:5173")
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     """Application lifespan - initialize on startup."""
-    # Pre-load data on startup
-    asset_service._get_df()
+    # No pre-load: dataset is empty until a CSV is uploaded
+    pass
     yield
     # Cleanup on shutdown (if needed)
     pass
@@ -108,6 +108,11 @@ async def put_assets(request: AssetsPutRequest):
 
 @app.post("/ask", response_model=AskResponse)
 async def ask_question(request: AskRequest):
+    if asset_service._get_df().empty:
+        return AskResponse(success=False, intent='unknown', confidence=0.0,
+                           source='none', message='No CSV uploaded yet. Please upload a CSV first.',
+                           result=None, records=[], records_truncated=False,
+                           total_matched=0, calculation=None, filters={})
     """Process a natural language question."""
     result = asset_service.ask(request.question)
     return result
@@ -290,7 +295,7 @@ async def delete_uploaded_csv():
     except Exception:
         row_count = 0
 
-    return {"ok": True, "removed": removed, "rows": row_count, "source": "assets.csv"}
+    return {"ok": True, "removed": removed, "rows": 0, "source": "empty"}
 
 
 
