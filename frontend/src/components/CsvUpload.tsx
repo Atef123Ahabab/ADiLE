@@ -36,7 +36,7 @@ export default function CsvUpload({ onUploaded }: Props) {
           : 'border-slate-700 text-slate-400'
       }`}
     >
-      <input {...getInputProps()} />
+      <input key={uploadKey} {...getInputProps()} />
       {isDragActive ? 'Drop the CSV here…' : 'Drag & drop a CSV, or click to select'}
     </div>
   )

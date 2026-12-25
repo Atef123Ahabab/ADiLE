@@ -15,6 +15,12 @@ interface Props {
 }
 
 export default function AssetTable({ pageSize = 50 }: Props) {
+  useEffect(() => {
+    const handler = () => { if (typeof load === 'function') load(); };
+    window.addEventListener('adile:refresh-assets', handler);
+    return () => window.removeEventListener('adile:refresh-assets', handler);
+  }, []);
+
   const [rows, setRows] = useState<Asset[]>([])
   const [total, setTotal] = useState(0)
   const [page, setPage] = useState(1)
