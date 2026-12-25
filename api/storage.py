@@ -54,7 +54,6 @@ def load_data() -> pd.DataFrame:
     from .storage import get_data_file
     _p = get_data_file()
     if _p is None:
-        import pandas as pd
         return pd.DataFrame(columns=['Asset ID','Asset','Centre','Status','Value (RM)'])
     """Load and validate the asset CSV. Always reads path from env on each call."""
     data_file = get_data_file()
