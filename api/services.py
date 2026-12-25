@@ -25,6 +25,10 @@ class AssetService:
         return str(Path(__file__).resolve().parent.parent / "data" / "assets.csv")
 
     def _get_df(self) -> pd.DataFrame:
+        from .storage import get_data_file
+        path = get_data_file()
+        if path is None or not Path(path).exists():
+            return pd.DataFrame(columns=['Asset ID','Asset','Centre','Status','Value (RM)'])
         """Get DataFrame, loading if needed or if path changed."""
         current_path = self._get_data_path()
         if self._df_cache is None or self._cached_path != current_path:

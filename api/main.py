@@ -291,7 +291,7 @@ async def delete_uploaded_csv():
 
     try:
         df = asset_service._get_df()
-        row_count = int(len(df))
+        row_count = int(len(df)) if df is not None else 0
     except Exception:
         row_count = 0
 
