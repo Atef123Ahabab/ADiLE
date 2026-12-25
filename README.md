@@ -2,11 +2,11 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/Python-3.10%2B-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python"/>
-  <img src="https://img.shields.io/badge/React + FastAPI-Frontend-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white" alt="React + FastAPI"/>
+  <img src="https://img.shields.io/badge/React 19 + Vite-Frontend-646CFF?style=for-the-badge&logo=vite&logoColor=white" alt="React + Vite"/>
   <img src="https://img.shields.io/badge/FastAPI-Backend-009688?style=for-the-badge&logo=fastapi&logoColor=white" alt="FastAPI"/>
   <img src="https://img.shields.io/badge/Pandas-Data_Processing-150458?style=for-the-badge&logo=pandas&logoColor=white" alt="Pandas"/>
   <img src="https://img.shields.io/badge/Scikit--learn-NLP-F7931E?style=for-the-badge&logo=scikitlearn&logoColor=white" alt="Scikit-learn"/>
-  <img src="https://img.shields.io/badge/Groq-AI_Integration-F55036?style=for-the-badge" alt="Groq"/>
+  <img src="https://img.shields.io/badge/Google Gemini-AI_Integration-4285F4?style=for-the-badge&logo=google&logoColor=white" alt="Gemini"/>
   <img src="https://img.shields.io/badge/Pytest-Testing-0A9EDC?style=for-the-badge&logo=pytest&logoColor=white" alt="Pytest"/>
 </p>
 
@@ -17,7 +17,7 @@
 <p align="center">
   <a href="https://github.com/Atef123Ahabab/ADiLE">GitHub Repository</a>
   &nbsp;·&nbsp;
-  <a href="https://spectrum-dollhouse-uproar.ngrok-free.dev/">Live Application</a>
+  <a href="https://a-di-le.vercel.app/">Live Application</a>
 </p>
 
 ---
@@ -96,7 +96,7 @@ ADiLE interprets the question, identifies relevant records, calculates results u
 
 ### 2. AI-Powered Query Interpretation
 
-- Optional Groq API integration.
+- Optional Google Gemini API integration.
 - Structured JSON interpretation of unsupported query phrasing.
 - Context-aware query processing.
 - Graceful fallback when an AI provider is unavailable.
@@ -150,6 +150,8 @@ The project includes a documented test suite of **28 tests**, covering NLP funct
 | Google Gemini (`gemini-3.5-flash-lite`) | AI answer generation (RAG) |
 | Scikit-learn | TF-IDF intent classification |
 | Pytest | Automated testing (28 tests) |
+| Vercel | Frontend hosting (React/Vite) |
+| Render | Backend hosting (FastAPI) |
 
 
 ## 🏗️ System Architecture
@@ -165,7 +167,7 @@ flowchart TD
     D --> E{Intent Recognized?}
 
     E -->|Yes| F[Entity Extraction]
-    E -->|No| G[Layer 2: Optional Groq Fallback]
+    E -->|No| G[Layer 2: Optional Gemini Fallback]
 
     G --> F
 
@@ -176,7 +178,7 @@ flowchart TD
     H --> K[Layer 3: RAG Retrieval]
 
     J --> K
-    K --> L[Groq LLM Generation]
+    K --> L[Gemini LLM Generation]
 
     L --> M[Layer 4: Answer Verification]
 
@@ -248,7 +250,7 @@ ADiLE/
 | `app.py` | Main React + FastAPI application |
 | `src/nlp_engine.py` | NLP interpretation, intent classification, and entity extraction |
 | `src/rag_engine.py` | Retrieval, AI synthesis, and answer verification |
-| `src/llm_provider.py` | Groq API integration |
+| `src/llm_provider.py` | Google Gemini API integration |
 | `api/main.py` | FastAPI endpoints |
 | `api/schemas.py` | Request and response validation |
 | `api/services.py` | Asset service operations |
@@ -302,7 +304,7 @@ Install the following software:
 - pip.
 - Git.
 - A code editor such as Visual Studio Code.
-- A Groq API key for AI-powered features (optional).
+- A Gemini API key for AI-powered features (optional).
 
 ### 1. Clone the Repository
 
@@ -340,20 +342,20 @@ pip install -r requirements.txt
 
 ### 4. Configure the Groq API Key
 
-AI functionality is optional. To enable it, configure your Groq API key.
+AI functionality is optional. To enable it, configure your Gemini API key.
 
 macOS / Linux:
 
 ```bash
-export GROQ_API_KEY="YOUR_GROQ_API_KEY"
+export GEMINI_API_KEY="YOUR_GEMINI_API_KEY"
 ```
 
-For React + FastAPI Community Cloud, configure the key through the application's secrets settings.
+For Vercel + Render, configure the key through the application's secrets settings.
 
-Example `.streamlit/secrets.toml`:
+Example `.env`:
 
 ```toml
-GROQ_API_KEY = "YOUR_GROQ_API_KEY"
+GEMINI_API_KEY = "YOUR_GEMINI_API_KEY"
 ```
 
 Never commit real API credentials to GitHub.
@@ -367,13 +369,13 @@ pytest -v
 ### 6. Start the React + FastAPI Application
 
 ```bash
-streamlit run app.py
+cd frontend && npm install && npm run dev
 ```
 
 Open the application in your browser:
 
 ```text
-http://localhost:8501
+http://localhost:5173
 ```
 
 ### 7. Start the FastAPI Backend (Optional)
@@ -404,14 +406,14 @@ ADiLE uses environment variables to configure AI integration, dataset storage, a
 
 | Variable | Purpose |
 |---|---|
-| `GROQ_API_KEY` | Groq API authentication |
+| `GEMINI_API_KEY` | Groq API authentication |
 | `ADILE_DATA_FILE` | Custom asset dataset path |
 | `ADILE_MAX_UPLOAD_MB` | Maximum API CSV upload size |
 
 ### Example Configuration
 
 ```bash
-export GROQ_API_KEY="YOUR_GROQ_API_KEY"
+export GEMINI_API_KEY="YOUR_GEMINI_API_KEY"
 
 export ADILE_DATA_FILE="data/assets.csv"
 
@@ -423,7 +425,7 @@ For local development, you can use a `.env` file if your application is configur
 Example:
 
 ```env
-GROQ_API_KEY=YOUR_GROQ_API_KEY
+GEMINI_API_KEY=YOUR_GEMINI_API_KEY
 ADILE_DATA_FILE=data/assets.csv
 ADILE_MAX_UPLOAD_MB=25
 ```
@@ -439,8 +441,8 @@ ADiLE uses four logical layers to combine traditional NLP, optional LLM interpre
 | Layer | Component | Responsibility |
 |---|---|---|
 | 1 | TF-IDF + Rules | Intent classification and entity extraction |
-| 2 | Optional Groq Fallback | Interpretation of unsupported query phrasing |
-| 3 | RAG + Groq | Evidence-based answer synthesis |
+| 2 | Optional Gemini Fallback | Interpretation of unsupported query phrasing |
+| 3 | RAG + Gemini | Evidence-based answer synthesis |
 | 4 | Verification | Asset ID and numerical result validation |
 
 ### Layer 1 — TF-IDF and Rule-Based NLP
@@ -465,7 +467,7 @@ list
 unknown
 ```
 
-### Layer 2 — Optional Groq Fallback
+### Layer 2 — Optional Gemini Fallback
 
 **Files:**
 
@@ -501,7 +503,7 @@ The generation process uses:
 The configured Groq model is:
 
 ```text
-openai/gpt-oss-120b
+gemini-3.5-flash-lite
 ```
 
 ### Layer 4 — Hallucination Verification
@@ -520,7 +522,7 @@ If verification fails, the generated answer is discarded and the deterministic r
 
 ### Graceful Degradation
 
-If the Groq API key is missing or the provider is unavailable:
+If the Gemini API key is missing or the provider is unavailable:
 
 - The deterministic NLP engine remains available.
 - Supported queries can still be processed.
@@ -631,7 +633,7 @@ The RAG API can return fields such as:
 {
   "rag_available": true,
   "rag_verified": true,
-  "rag_source": "groq",
+  "rag_source": "gemini",
   "rag_answer": "The total acquisition value in Kuala Lumpur is RM 8,300.00.",
   "rag_reason": null,
   "retrieved": [],
@@ -704,13 +706,13 @@ ADiLE uses React + FastAPI to provide an interactive interface for asset queries
 ### Run the Frontend
 
 ```bash
-streamlit run app.py
+cd frontend && npm install && npm run dev
 ```
 
 Open:
 
 ```text
-http://localhost:8501
+http://localhost:5173
 ```
 
 ---
@@ -905,7 +907,7 @@ Never commit the following files:
 ```text
 .env
 .env.*
-.streamlit/secrets.toml
+.env
 ```
 
 ### Recommended `.gitignore`
@@ -920,10 +922,10 @@ __pycache__/
 # Environment variables and secrets
 .env
 .env.*
-.streamlit/secrets.toml
+.env
 
 # React + FastAPI
-.streamlit/secrets.toml
+.env
 
 # Editor files
 .vscode/
@@ -950,54 +952,29 @@ __pycache__/
 
 ## 🌐 Deployment
 
-ADiLE includes a React + FastAPI application and a FastAPI backend.
+ADiLE is deployed with the backend on **Render** and the frontend on **Vercel**, so it runs 24/7 without your local machine.
 
-### React + FastAPI Deployment
+| Component | Host | URL |
+|---|---|---|
+| Frontend (React + Vite) | Vercel | https://a-di-le.vercel.app |
+| Backend (FastAPI + Gemini) | Render | https://adile-1.onrender.com |
 
-The application can be deployed using React + FastAPI Community Cloud.
+### Backend (Render)
+- Build Command: `pip install -r requirements.txt`
+- Start Command: `uvicorn api.main:app --host 0.0.0.0 --port $PORT`
+- Env vars: `GEMINI_API_KEY`, `FRONTEND_ORIGIN=https://a-di-le.vercel.app`
+- Python 3.12 via `.python-version`
 
-Live application:
+### Frontend (Vercel)
+- Root Directory: `frontend`
+- Framework: Vite
+- Build: `npm run build`
+- Output: `dist`
+- Env: `VITE_API_BASE_URL=https://adile-1.onrender.com`
 
-https://spectrum-dollhouse-uproar.ngrok-free.dev/
-
-General deployment workflow:
-
-1. Push the project to GitHub.
-2. Connect the repository to React + FastAPI Community Cloud.
-3. Select `app.py` as the application entry point.
-4. Configure the `GROQ_API_KEY` through application secrets.
-5. Deploy the application.
-
-### FastAPI Backend Deployment
-
-Suggested hosting platforms:
-
-- Render.
-- Railway.
-- Fly.io.
-
-Example start command:
-
-```bash
-uvicorn api.main:app --host 0.0.0.0 --port 8000
-```
-
-Configure the required environment variables in the hosting provider's dashboard.
-
-### Production Considerations
-
-Before production deployment:
-
-- Configure secure API credentials.
-- Use persistent storage for important asset data.
-- Enable HTTPS.
-- Add authentication and authorization.
-- Configure backups and monitoring.
-- Restrict API access where appropriate.
-
-**Important:** React + FastAPI Community Cloud uses an ephemeral filesystem. Changes to locally stored CSV files may not survive application restarts or redeployments. A persistent database or external storage solution is recommended for production use.
-
----
+### Free-tier notes
+- Render free instances sleep after ~15 min idle (~50s cold start).
+- Uploaded CSVs are lost when the instance restarts (ephemeral filesystem).
 
 ## ⚠️ Limitations
 
@@ -1088,7 +1065,7 @@ This project demonstrates practical experience with:
 | NLP | TF-IDF + Cosine Similarity |
 | Entity Extraction | Rule-based |
 | AI Integration | Groq |
-| LLM Model | `openai/gpt-oss-120b` |
+| LLM Model | `gemini-3.5-flash-lite` |
 | RAG | Retrieval-Augmented Generation |
 | Data Processing | Pandas |
 | Storage | CSV |
@@ -1106,7 +1083,7 @@ Software Development · Software Quality Assurance · AI & Cloud Technologies
 
 - GitHub: https://github.com/Atef123Ahabab
 - Project Repository: https://github.com/Atef123Ahabab/ADiLE
-- Live Application: https://spectrum-dollhouse-uproar.ngrok-free.dev/
+- Live Application: https://a-di-le.vercel.app/
 
 ---
 
@@ -1143,7 +1120,7 @@ The key is loaded from `.adile.secrets.toml` (ignored by git). No secrets are co
 - **Warranty / unknown questions:** Gemini responds with `"Insufficient data."` — no invented answers
 - **Freeform mode is session-only:** uploading a CSV replaces the in-memory dataset until uvicorn restarts
 - **Table rendering is fixed-schema:** the frontend renders `Asset ID / Asset / Centre / Status / Value (RM)`; freeform CSVs with different columns answer questions but blank table cells
-- **ngrok URL is temporary:** live demo depends on your Mac being awake with uvicorn + vite + ngrok running. For a permanent deployment, see the deployment notes below
+- **Hosted on Render + Vercel:** the public URLs work 24/7 without your Mac; Render free tier sleeps after 15 minutes of inactivity.
 
 
 ## Test Datasets
