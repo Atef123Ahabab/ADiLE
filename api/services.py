@@ -126,7 +126,29 @@ class AssetService:
         # Get Gemini API key from environment
         api_key = os.environ.get("GEMINI_API_KEY")
 
-        rag_result = rag_answer(question, df, api_key, deterministic_fn=answer_question_ai)
+        # Compute deterministic answer FIRST (to get filters)
+        from src.nlp_engine import answer_question_ai as _det_fn
+        _det = _det_fn(question, df)
+        _filt = ((_det.get("interpretation") or {}).get("filters") or _det.get("filters") or {}) if isinstance(_det, dict) else {}
+
+        # Pre-filter df so BOTH rag_answer (LLM prompt) AND retrieved_list see the same rows
+        pre = df
+        try:
+            if _filt.get("asset"):
+                pre = pre[pre["Asset"].astype(str).str.lower() == str(_filt["asset"]).lower()]
+            if _filt.get("centre"):
+                pre = pre[pre["Centre"].astype(str).str.lower() == str(_filt["centre"]).lower()]
+            if _filt.get("status"):
+                pre = pre[pre["Status"].astype(str).str.lower() == str(_filt["status"]).lower()]
+            if _filt.get("asset_id"):
+                pre = pre[pre["Asset ID"].astype(str).str.lower() == str(_filt["asset_id"]).lower()]
+        except Exception:
+            pre = df
+        if pre.empty:
+            pre = df  # fall back to full df if filter wipes everything
+
+        # Pass filtered df into rag_answer so Gemini sees the right rows
+        rag_result = rag_answer(question, pre, api_key, deterministic_fn=answer_question_ai)
 
         det = rag_result["deterministic"]
         interpretation = det["interpretation"]
@@ -159,20 +181,7 @@ class AssetService:
             _filt = ((_det.get("interpretation") or {}).get("filters") or _det.get("filters") or {}) if isinstance(_det, dict) else {}
         except Exception:
             _filt = {}
-
-        # Apply deterministic entity filters BEFORE retrieving top-k rows
-        pre = df
-        try:
-            if _filt.get("asset"):
-                pre = pre[pre["Asset"].astype(str).str.lower() == str(_filt["asset"]).lower()]
-            if _filt.get("centre"):
-                pre = pre[pre["Centre"].astype(str).str.lower() == str(_filt["centre"]).lower()]
-            if _filt.get("status"):
-                pre = pre[pre["Status"].astype(str).str.lower() == str(_filt["status"]).lower()]
-            if _filt.get("asset_id"):
-                pre = pre[pre["Asset ID"].astype(str).str.lower() == str(_filt["asset_id"]).lower()]
-        except Exception:
-            pre = df
+        # Reuse the pre-filtered `pre` computed above for the response's `retrieved` field
         retrieved_df = retrieve_top_k(question, pre, k=k) if not pre.empty else pre
         retrieved_list = retrieved_df.to_dict(orient="records") if not retrieved_df.empty else []
 
