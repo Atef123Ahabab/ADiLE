@@ -1,3 +1,4 @@
+import { API_BASE } from './lib/apiBase'
 import { useState } from 'react'
 import axios from 'axios'
 import { Sparkles, Send } from 'lucide-react'
@@ -27,7 +28,7 @@ export default function App() {
     if (!question) return
     setLoading(true); setErr(null)
     try {
-      const endpoint = mode === 'rag' ? '/api/rag-ask' : '/api/ask'
+      const endpoint = mode === 'rag' ? `${API_BASE}/rag-ask` : `${API_BASE}/ask`
       const { data } = await axios.post<RagAskResponse>(endpoint, { question })
       // /ask returns only deterministic — normalise shape so AnswerCard works
       const normalised: RagAskResponse = 'deterministic' in data
@@ -76,7 +77,7 @@ export default function App() {
           onClick={async () => {
             if (!confirm('Remove the uploaded CSV and restore the canonical 8 rows?')) return;
             try {
-              const r = await fetch('/api/upload-csv', { method: 'DELETE' });
+              const r = await fetch(`${API_BASE}/upload-csv`, { method: 'DELETE' });
               const j = await r.json();
               console.log('cleared:', j);
               window.location.reload();

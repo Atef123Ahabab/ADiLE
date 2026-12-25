@@ -1,7 +1,8 @@
+import { API_BASE } from './apiBase'
 import axios from 'axios'
 
 const api = axios.create({
-  baseURL: '/api',
+  baseURL: API_BASE,
   headers: {
     'Content-Type': 'application/json',
     'ngrok-skip-browser-warning': 'true',

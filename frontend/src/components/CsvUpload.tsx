@@ -1,3 +1,4 @@
+import { API_BASE } from '../lib/apiBase'
 import { useCallback } from 'react'
 import { useDropzone } from 'react-dropzone'
 import axios from 'axios'
@@ -11,7 +12,7 @@ export default function CsvUpload({ onUploaded }: Props) {
     const form = new FormData()
     form.append('file', f)
     try {
-      await axios.post('/api/upload-csv', form, {
+      await axios.post(`${API_BASE}/upload-csv`, form, {
         headers: { 'Content-Type': 'multipart/form-data' },
       })
       onUploaded()

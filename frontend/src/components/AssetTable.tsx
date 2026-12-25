@@ -1,6 +1,6 @@
+import { API_BASE } from '../lib/apiBase'
 import { useEffect, useState } from 'react'
 import axios from 'axios'
-axios.defaults.headers.common['ngrok-skip-browser-warning'] = 'true'
 
 interface Asset {
   "Asset ID": string
@@ -27,7 +27,7 @@ export default function AssetTable({ pageSize = 50 }: Props) {
   const load = async (p: number) => {
     setLoading(true); setErr(null)
     try {
-      const { data } = await axios.get('/api/assets', { params: { page: p, page_size: pageSize } })
+      const { data } = await axios.get(`${API_BASE}/assets`, { params: { page: p, page_size: pageSize } })
       setRows(data.items ?? data.records ?? data.rows ?? [])
       setTotal(data.total ?? data.count ?? 0)
     } catch (e: any) {
@@ -47,7 +47,7 @@ export default function AssetTable({ pageSize = 50 }: Props) {
     if (!editingId) return
     setSaving(true); setErr(null)
     try {
-      await axios.put('/api/assets', { updates: [draft] })
+      await axios.put(`${API_BASE}/assets`, { updates: [draft] })
       setEditingId(null); setDraft({})
       await load(page)
     } catch (e: any) {
@@ -61,7 +61,7 @@ export default function AssetTable({ pageSize = 50 }: Props) {
     <div className="bg-slate-900 border border-slate-700 rounded-lg p-4 space-y-3">
       <div className="flex items-center justify-between">
         <h2 className="text-lg font-semibold">Assets</h2>
-        <a href="/api/assets.csv" download className="text-xs text-blue-300 hover:text-blue-200 underline">
+        <a href={`${API_BASE}/assets.csv`} download className="text-xs text-blue-300 hover:text-blue-200 underline">
           Download CSV
         </a>
       </div>
