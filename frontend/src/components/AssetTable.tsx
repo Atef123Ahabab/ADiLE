@@ -35,7 +35,7 @@ export default function AssetTable({ pageSize = 50 }: Props) {
     try {
       const { data } = await axios.get(`${API_BASE}/assets`, { params: { page: p, page_size: pageSize } })
       setRows(data.rows ?? data.items ?? data.records ?? [])
-      setTotal(data.total ?? data.total_rows ?? data.count ?? 0)
+      setTotal(data.total_rows ?? data.total ?? data.count ?? 0)
     } catch (e: any) {
       setErr(e?.response?.data?.detail ?? e?.message ?? 'Failed to load assets')
     } finally { setLoading(false) }
