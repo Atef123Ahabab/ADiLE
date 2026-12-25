@@ -14,6 +14,7 @@ type Mode = 'rag' | 'deterministic'
 
 export default function App() {
   const [q, setQ] = useState('')
+  const [hasUploaded, setHasUploaded] = useState(false)
   const [latest, setLatest] = useState<RagAskResponse | null>(null)
   const [loading, setLoading] = useState(false)
   const [err, setErr] = useState<string | null>(null)
@@ -69,7 +70,7 @@ export default function App() {
             className="px-2 py-1 border border-slate-700 rounded hover:border-blue-500 text-slate-300">
             mode: <span className="font-mono">{mode}</span>
           </button>
-          <button onClick={() => setShowUpload((v) => !v)} className="text-slate-400 hover:text-slate-200">
+          <button onClick={() => { setHasUploaded(true); setShowUpload((v) => !v)} className="text-slate-400 hover:text-slate-200">
             {showUpload ? 'Hide CSV upload' : 'Upload CSV'}
           </button>
 
@@ -80,7 +81,7 @@ export default function App() {
               const r = await fetch(`${API_BASE}/upload-csv`, { method: 'DELETE' });
               const j = await r.json();
               console.log('cleared:', j);
-              window.location.reload();
+              setHasUploaded(false); window.location.reload();
             } catch (e) {
               console.error('Clear failed', e);
             }
@@ -96,7 +97,7 @@ export default function App() {
         </div>
 
         {showUpload && <CsvUpload onUploaded={() => setShowTable(true)} />}
-        {showTable && <AssetTable />}
+        {hasUploaded && showAssetTable && <AssetTable />}
         {err && <ErrorState message={err} />}
 
         <ChatHistory />
