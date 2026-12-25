@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { API_BASE } from '../lib/apiBase'
 import { useCallback } from 'react'
 import { useDropzone } from 'react-dropzone'
@@ -6,6 +7,8 @@ import axios from 'axios'
 interface Props { onUploaded: () => void }
 
 export default function CsvUpload({ onUploaded }: Props) {
+  const [uploadKey, setUploadKey] = useState(0);
+
   const onDrop = useCallback(async (files: File[]) => {
     const f = files[0]
     if (!f) return
