@@ -252,8 +252,7 @@ async def upload_csv(file: UploadFile = File(...)):
             except Exception:
                 pass
         # Verify the write
-        import pandas as _pd
-        _check = _pd.read_csv(_data)
+        _check = pd.read_csv(_data)
         print(f"✅ persisted {len(_check)} rows to {_data}")
     except Exception as e:
         import traceback
