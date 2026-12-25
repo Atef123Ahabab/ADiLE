@@ -171,7 +171,7 @@ class AssetService:
         rag_enabled = bool(os.environ.get("GEMINI_API_KEY"))
         return {
             "status": "ok",
-            "rows": len(df),
+            "rows": (len(df) if df is not None else 0),
             "max_upload_mb": max_upload_mb,
             "rag_enabled": rag_enabled,
         }
