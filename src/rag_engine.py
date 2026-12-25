@@ -129,7 +129,23 @@ def rag_answer(question: str, df: pd.DataFrame, api_key: str | None, determinist
         deterministic_fn = answer_question_ai
 
     det = deterministic_fn(question, df)
-    retrieved = retrieve_top_k(question, df, k=8)
+    # Pre-filter df by entity filters so retrieval sees only the relevant rows
+    _filt = ((det.get("interpretation") or {}).get("filters") or det.get("filters") or {}) if isinstance(det, dict) else {}
+    _pre = df
+    try:
+        if _filt.get("asset"):
+            _pre = _pre[_pre["Asset"].astype(str).str.lower() == str(_filt["asset"]).lower()]
+        if _filt.get("centre"):
+            _pre = _pre[_pre["Centre"].astype(str).str.lower() == str(_filt["centre"]).lower()]
+        if _filt.get("status"):
+            _pre = _pre[_pre["Status"].astype(str).str.lower() == str(_filt["status"]).lower()]
+        if _filt.get("asset_id"):
+            _pre = _pre[_pre["Asset ID"].astype(str).str.lower() == str(_filt["asset_id"]).lower()]
+    except Exception:
+        _pre = df
+    if _pre.empty:
+        _pre = df  # fall back if the filter accidentally wipes everything
+    retrieved = retrieve_top_k(question, _pre, k=8)
 
     _prov = _llm_provider()
     if retrieved.empty:
