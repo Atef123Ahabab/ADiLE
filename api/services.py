@@ -156,7 +156,7 @@ class AssetService:
         try:
             from src.nlp_engine import answer_question_ai as _det_fn
             _det = _det_fn(question, df)
-            _filt = (_det.get("filters") or {}) if isinstance(_det, dict) else {}
+            _filt = ((_det.get("interpretation") or {}).get("filters") or _det.get("filters") or {}) if isinstance(_det, dict) else {}
         except Exception:
             _filt = {}
 
