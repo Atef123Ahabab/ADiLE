@@ -2,11 +2,12 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/Python-3.10%2B-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python"/>
-  <img src="https://img.shields.io/badge/React 19 + Vite-Frontend-646CFF?style=for-the-badge&logo=vite&logoColor=white" alt="React + Vite"/>
+  <img src="https://img.shields.io/badge/React-19-61DAFB?style=for-the-badge&logo=react&logoColor=black" alt="React 19"/>
+  <img src="https://img.shields.io/badge/Vite-Frontend-646CFF?style=for-the-badge&logo=vite&logoColor=white" alt="Vite"/>
   <img src="https://img.shields.io/badge/FastAPI-Backend-009688?style=for-the-badge&logo=fastapi&logoColor=white" alt="FastAPI"/>
   <img src="https://img.shields.io/badge/Pandas-Data_Processing-150458?style=for-the-badge&logo=pandas&logoColor=white" alt="Pandas"/>
   <img src="https://img.shields.io/badge/Scikit--learn-NLP-F7931E?style=for-the-badge&logo=scikitlearn&logoColor=white" alt="Scikit-learn"/>
-  <img src="https://img.shields.io/badge/Google Gemini-AI_Integration-4285F4?style=for-the-badge&logo=google&logoColor=white" alt="Gemini"/>
+  <img src="https://img.shields.io/badge/Google_Gemini-AI_Integration-4285F4?style=for-the-badge&logo=google&logoColor=white" alt="Google Gemini"/>
   <img src="https://img.shields.io/badge/Pytest-Testing-0A9EDC?style=for-the-badge&logo=pytest&logoColor=white" alt="Pytest"/>
 </p>
 
@@ -33,27 +34,30 @@
 7. [Getting Started](#-getting-started)
 8. [Environment Configuration](#-environment-configuration)
 9. [Four-Layer AI Architecture](#-four-layer-ai-architecture)
-10. [Supported Queries](#-supported-queries)
-11. [Evidence and RAG Verification](#-evidence-and-rag-verification)
-12. [FastAPI Documentation](#-fastapi-documentation)
-13. [React + FastAPI Frontend](#-streamlit-frontend)
-14. [CSV Upload and Dataset Management](#-csv-upload-and-dataset-management)
-15. [Automated Testing](#-automated-testing)
-16. [Demo Guide](#-demo-guide)
-17. [Security](#-security)
-18. [Deployment](#-deployment)
-19. [Limitations](#-limitations)
-20. [Future Improvements](#-future-improvements)
-21. [Learning Outcomes](#-learning-outcomes)
-22. [Author](#-author)
+10. [AI Approach](#-ai-approach)
+11. [Supported Queries](#-supported-queries)
+12. [Evidence and RAG Verification](#-evidence-and-rag-verification)
+13. [FastAPI Documentation](#-fastapi-documentation)
+14. [React + Vite Frontend](#-react--vite-frontend)
+15. [CSV Upload and Dataset Management](#-csv-upload-and-dataset-management)
+16. [Test Datasets](#-test-datasets)
+17. [Automated Testing](#-automated-testing)
+18. [Demo Guide](#-demo-guide)
+19. [Security](#-security)
+20. [Deployment](#-deployment)
+21. [Limitations](#-limitations)
+22. [Future Improvements](#-future-improvements)
+23. [Learning Outcomes](#-learning-outcomes)
+24. [Project Information](#-project-information)
+25. [Author](#-author)
 
 ---
 
 ## 📖 Project Overview
 
-**ADiLE (AI-Powered Asset Query & Reporting)** is an AI-assisted asset information retrieval and reporting prototype. It enables users to interact with asset records through natural-language questions instead of manually searching spreadsheets or database tables.
+**ADiLE (AI-Powered Asset Query & Reporting)** is an AI-assisted asset information retrieval and reporting application. It enables users to interact with asset records through natural-language questions instead of manually searching spreadsheets or database tables.
 
-The application combines Natural Language Processing (NLP), deterministic data processing, Retrieval-Augmented Generation (RAG), and answer verification to provide useful, evidence-based responses.
+The application combines Natural Language Processing (NLP), deterministic data processing, Retrieval-Augmented Generation (RAG), and AI-powered answer verification to provide useful, evidence-based responses.
 
 Users can ask questions such as:
 
@@ -63,7 +67,7 @@ Users can ask questions such as:
 - Which projectors are currently available?
 - What equipment is under maintenance?
 
-ADiLE interprets the question, identifies relevant records, calculates results using the dataset, and can generate a contextual natural-language explanation using an LLM.
+ADiLE interprets the question, identifies relevant records, calculates results using the dataset, and generates contextual natural-language explanations using Google Gemini.
 
 ### Core Principle
 
@@ -76,9 +80,9 @@ ADiLE interprets the question, identifies relevant records, calculates results u
 - Provide deterministic and reproducible calculations.
 - Use RAG to generate contextual explanations.
 - Verify generated answers against actual asset records.
-- Support CSV-based dataset updates.
-- Provide a user-friendly interface and REST API.
-- Maintain query functionality when external AI services are unavailable.
+- Support CSV-based dataset uploads.
+- Provide a user-friendly frontend and REST API.
+- Maintain deterministic query functionality when external AI services are unavailable.
 
 ---
 
@@ -96,10 +100,10 @@ ADiLE interprets the question, identifies relevant records, calculates results u
 
 ### 2. AI-Powered Query Interpretation
 
-- Optional Google Gemini API integration.
+- Google Gemini API integration.
 - Structured JSON interpretation of unsupported query phrasing.
 - Context-aware query processing.
-- Graceful fallback when an AI provider is unavailable.
+- Graceful fallback when the AI provider is unavailable.
 - Deterministic calculations independent of AI-generated numerical claims.
 
 ### 3. Retrieval-Augmented Generation
@@ -126,12 +130,12 @@ ADiLE interprets the question, identifies relevant records, calculates results u
 
 - Paginated asset retrieval.
 - Asset record updates.
-- CSV dataset upload.
-- CSV download.
+- CSV dataset uploads.
+- CSV download support.
 - Required-column validation.
 - Unique Asset ID validation.
 - Numeric and non-negative value validation.
-- Atomic CSV replacement to reduce the risk of incomplete updates.
+- Validation before dataset replacement.
 
 ### 6. Automated Testing
 
@@ -143,16 +147,19 @@ The project includes a documented test suite of **28 tests**, covering NLP funct
 
 | Technology | Purpose |
 |---|---|
-| Python 3.10+ | Backend logic |
+| Python 3.10+ | Backend programming |
 | FastAPI | REST API |
-| React 19 + Vite | Frontend UI |
-| Tailwind CSS v4 | Styling |
-| Google Gemini (`gemini-3.5-flash-lite`) | AI answer generation (RAG) |
+| React 19 | Frontend UI |
+| Vite | Frontend development and build tooling |
+| Tailwind CSS v4 | Frontend styling |
+| Google Gemini (`gemini-3.5-flash-lite`) | AI-powered interpretation and RAG generation |
 | Scikit-learn | TF-IDF intent classification |
-| Pytest | Automated testing (28 tests) |
-| Vercel | Frontend hosting (React/Vite) |
-| Render | Backend hosting (FastAPI) |
+| Pandas | Dataset processing |
+| Pytest | Automated testing |
+| Vercel | Frontend hosting |
+| Render | Backend hosting |
 
+---
 
 ## 🏗️ System Architecture
 
@@ -160,38 +167,39 @@ ADiLE follows a layered architecture that separates query interpretation, data r
 
 ```mermaid
 flowchart TD
-    A[User Question] --> B[React + FastAPI Interface]
-    B --> C[Query Processing]
+    A[User Question] --> B[React + Vite Frontend]
+    B --> C[FastAPI Backend]
+    C --> D[Query Processing]
 
-    C --> D[Layer 1: TF-IDF and Rules]
-    D --> E{Intent Recognized?}
+    D --> E[Layer 1: TF-IDF and Rules]
+    E --> F{Intent Recognized?}
 
-    E -->|Yes| F[Entity Extraction]
-    E -->|No| G[Layer 2: Optional Gemini Fallback]
+    F -->|Yes| G[Entity Extraction]
+    F -->|No| H[Layer 2: Optional Gemini Fallback]
 
-    G --> F
+    H --> G
 
-    F --> H[Asset Dataset Retrieval]
-    H --> I[Pandas Processing]
+    G --> I[Asset Dataset Retrieval]
+    I --> J[Pandas Processing]
 
-    I --> J[Deterministic Result]
-    H --> K[Layer 3: RAG Retrieval]
+    J --> K[Deterministic Result]
+    I --> L[Layer 3: RAG Retrieval]
 
-    J --> K
-    K --> L[Gemini LLM Generation]
+    K --> L
+    L --> M[Gemini LLM Generation]
 
-    L --> M[Layer 4: Answer Verification]
+    M --> N[Layer 4: Answer Verification]
 
-    M --> N{Verification Passed?}
+    N --> O{Verification Passed?}
 
-    N -->|Yes| O[Verified AI Answer]
-    N -->|No| P[Discard AI Answer]
+    O -->|Yes| P[Verified AI Answer]
+    O -->|No| Q[Discard AI Answer]
 
-    J --> Q[Final Response]
-    O --> Q
-    P --> Q
+    K --> R[Final Response]
+    P --> R
+    Q --> R
 
-    Q --> R[Display Answer and Evidence]
+    R --> S[Display Answer and Evidence]
 ```
 
 ### Architecture Principles
@@ -207,7 +215,7 @@ flowchart TD
 
 ## 📂 Project Structure
 
-The following structure represents the documented application organization. Check the repository for the exact current filenames before making structural changes.
+The following is the documented logical organization of the project. Check the repository for the exact current filenames before making structural changes.
 
 ```text
 ADiLE/
@@ -225,21 +233,29 @@ ADiLE/
 │   ├── rag_engine.py
 │   └── llm_provider.py
 │
+├── frontend/
+│   ├── src/
+│   ├── public/
+│   ├── package.json
+│   ├── index.html
+│   └── vite.config.js
+│
 ├── data/
 │   └── assets.csv
 │
 ├── tests/
 │   ├── __init__.py
 │   ├── test_nlp_engine.py
-│   └── test_rag_api.py
+│   ├── test_rag_api.py
+│   └── data/
+│       ├── test_asset_alt.csv
+│       ├── test_kaggle.csv
+│       ├── test_sales.csv
+│       └── test_employees.csv
 │
-├── .streamlit/
-│   ├── config.toml
-│   └── secrets.toml
-│
-├── app.py
-├── requirements.txt
+├── .env.example
 ├── .gitignore
+├── requirements.txt
 └── README.md
 ```
 
@@ -247,7 +263,7 @@ ADiLE/
 
 | Component | Responsibility |
 |---|---|
-| `app.py` | Main React + FastAPI application |
+| `frontend/` | React + Vite user interface |
 | `src/nlp_engine.py` | NLP interpretation, intent classification, and entity extraction |
 | `src/rag_engine.py` | Retrieval, AI synthesis, and answer verification |
 | `src/llm_provider.py` | Google Gemini API integration |
@@ -263,9 +279,9 @@ ADiLE/
 
 ## 📊 Dataset Schema
 
-ADiLE uses a CSV dataset containing asset information.
+ADiLE uses CSV datasets containing asset information.
 
-**Dataset location:** `data/assets.csv`
+**Default dataset location:** `data/assets.csv`
 
 ### Dataset Fields
 
@@ -301,10 +317,11 @@ All records above are synthetic demonstration data.
 Install the following software:
 
 - Python 3.10 or newer.
+- Node.js and npm.
 - pip.
 - Git.
 - A code editor such as Visual Studio Code.
-- A Gemini API key for AI-powered features (optional).
+- A Google Gemini API key for AI-powered features.
 
 ### 1. Clone the Repository
 
@@ -316,7 +333,7 @@ cd ADiLE
 
 ### 2. Create a Python Virtual Environment
 
-macOS / Linux:
+**macOS / Linux:**
 
 ```bash
 python3 -m venv venv
@@ -324,7 +341,7 @@ python3 -m venv venv
 source venv/bin/activate
 ```
 
-Windows:
+**Windows:**
 
 ```bash
 python -m venv venv
@@ -332,7 +349,7 @@ python -m venv venv
 venv\Scripts\activate
 ```
 
-### 3. Install Dependencies
+### 3. Install Backend Dependencies
 
 ```bash
 pip install --upgrade pip
@@ -340,47 +357,37 @@ pip install --upgrade pip
 pip install -r requirements.txt
 ```
 
-### 4. Configure the Groq API Key
+### 4. Configure the Gemini API Key
 
-AI functionality is optional. To enable it, configure your Gemini API key.
+AI functionality requires a Google Gemini API key.
 
-macOS / Linux:
+Set the key as an environment variable.
+
+**macOS / Linux:**
 
 ```bash
 export GEMINI_API_KEY="YOUR_GEMINI_API_KEY"
 ```
 
-For Vercel + Render, configure the key through the application's secrets settings.
+**Windows PowerShell:**
 
-Example `.env`:
+```powershell
+$env:GEMINI_API_KEY="YOUR_GEMINI_API_KEY"
+```
 
-```toml
-GEMINI_API_KEY = "YOUR_GEMINI_API_KEY"
+For Vercel and Render, configure the key through the respective environment-variable settings.
+
+Example `.env` file:
+
+```env
+GEMINI_API_KEY=YOUR_GEMINI_API_KEY
 ```
 
 Never commit real API credentials to GitHub.
 
-### 5. Run Automated Tests
+### 5. Start the FastAPI Backend
 
-```bash
-pytest -v
-```
-
-### 6. Start the React + FastAPI Application
-
-```bash
-cd frontend && npm install && npm run dev
-```
-
-Open the application in your browser:
-
-```text
-http://localhost:5173
-```
-
-### 7. Start the FastAPI Backend (Optional)
-
-If you want to run the REST API separately:
+From the project root:
 
 ```bash
 uvicorn api.main:app --reload --host 127.0.0.1 --port 8000
@@ -398,6 +405,32 @@ Interactive API documentation:
 http://localhost:8000/docs
 ```
 
+### 6. Start the React + Vite Frontend
+
+Open another terminal window:
+
+```bash
+cd frontend
+
+npm install
+
+npm run dev
+```
+
+Open the frontend:
+
+```text
+http://localhost:5173
+```
+
+### 7. Run Automated Tests
+
+From the project root:
+
+```bash
+pytest -v
+```
+
 ---
 
 ## 🔐 Environment Configuration
@@ -406,11 +439,13 @@ ADiLE uses environment variables to configure AI integration, dataset storage, a
 
 | Variable | Purpose |
 |---|---|
-| `GEMINI_API_KEY` | Groq API authentication |
+| `GEMINI_API_KEY` | Google Gemini API authentication |
 | `ADILE_DATA_FILE` | Custom asset dataset path |
 | `ADILE_MAX_UPLOAD_MB` | Maximum API CSV upload size |
+| `FRONTEND_ORIGIN` | Allowed frontend origin for backend CORS |
+| `VITE_API_BASE_URL` | Backend API URL used by the frontend |
 
-### Example Configuration
+### Example Backend Configuration
 
 ```bash
 export GEMINI_API_KEY="YOUR_GEMINI_API_KEY"
@@ -418,17 +453,25 @@ export GEMINI_API_KEY="YOUR_GEMINI_API_KEY"
 export ADILE_DATA_FILE="data/assets.csv"
 
 export ADILE_MAX_UPLOAD_MB=25
+
+export FRONTEND_ORIGIN="http://localhost:5173"
 ```
 
-For local development, you can use a `.env` file if your application is configured to load it.
+### Example Frontend Configuration
 
-Example:
+Create a `.env` file inside `frontend/`:
 
 ```env
-GEMINI_API_KEY=YOUR_GEMINI_API_KEY
-ADILE_DATA_FILE=data/assets.csv
-ADILE_MAX_UPLOAD_MB=25
+VITE_API_BASE_URL=http://localhost:8000
 ```
+
+For production, use:
+
+```env
+VITE_API_BASE_URL=https://adile-1.onrender.com
+```
+
+For local development, `.env` files can be used if the application is configured to load them.
 
 Make sure `.env` and other secret files are excluded from version control.
 
@@ -474,7 +517,7 @@ unknown
 - `src/nlp_engine.py`
 - `src/llm_provider.py`
 
-The optional Groq provider helps interpret questions when the primary NLP classifier cannot confidently identify the intent.
+The optional Gemini provider helps interpret questions when the primary NLP classifier cannot confidently identify the intent.
 
 It returns structured interpretation information, such as:
 
@@ -500,7 +543,7 @@ The generation process uses:
 4. Deterministic calculations.
 5. Instructions restricting unsupported claims.
 
-The configured Groq model is:
+The configured Gemini model is:
 
 ```text
 gemini-3.5-flash-lite
@@ -528,6 +571,31 @@ If the Gemini API key is missing or the provider is unavailable:
 - Supported queries can still be processed.
 - Numerical calculations continue to work.
 - AI-generated explanations are skipped.
+
+---
+
+## 🤖 AI Approach
+
+ADiLE uses a two-path architecture:
+
+### 1. Deterministic Path — Default Asset Dataset
+
+- TF-IDF and cosine similarity classify intent (`count`, `sum`, `list`, `unknown`).
+- The system extracts entities such as centre, status, asset type, and asset ID.
+- Exact results are calculated from the CSV dataset without relying on AI arithmetic.
+- Gemini (`gemini-3.5-flash-lite`) generates a natural-language explanation.
+- The generated answer is verified against deterministic results.
+- Numerical claims must match the calculated result.
+- Referenced Asset IDs must exist in the available evidence.
+
+### 2. Freeform Path — Uploaded CSV Files
+
+- The user uploads a CSV through the dataset upload interface.
+- The uploaded dataset is stored in memory according to the current implementation.
+- Questions are sent to Gemini with relevant CSV rows as context.
+- Freeform responses do not have the same deterministic calculation verification as the fixed-schema asset workflow.
+
+The key is loaded from environment variables (`GEMINI_API_KEY`). No secrets are committed.
 
 ---
 
@@ -687,9 +755,9 @@ GET /assets?page=1&page_size=50
 
 ---
 
-## 🎨 React + FastAPI Frontend
+## 🎨 React + Vite Frontend
 
-ADiLE uses React + FastAPI to provide an interactive interface for asset queries and data management.
+ADiLE uses React 19 and Vite to provide an interactive interface, with FastAPI handling backend operations and AI integration.
 
 ### Main Interface Capabilities
 
@@ -706,7 +774,11 @@ ADiLE uses React + FastAPI to provide an interactive interface for asset queries
 ### Run the Frontend
 
 ```bash
-cd frontend && npm install && npm run dev
+cd frontend
+
+npm install
+
+npm run dev
 ```
 
 Open:
@@ -714,6 +786,14 @@ Open:
 ```text
 http://localhost:5173
 ```
+
+### Production Build
+
+```bash
+npm run build
+```
+
+The production build is generated in the `dist/` directory.
 
 ---
 
@@ -745,13 +825,13 @@ The CSV upload process validates:
 2. Select the CSV upload option.
 3. Choose a CSV file.
 4. The application validates the dataset.
-5. Valid data is saved.
-6. The dataset cache is refreshed.
-7. The application reruns with the updated records.
+5. Valid data is saved or loaded according to the backend storage implementation.
+6. The dataset is refreshed.
+7. The application processes queries against the updated records.
 
 ### Upload Size
 
-The React + FastAPI uploader limit is configured in `.streamlit/config.toml`.
+The frontend uploader limit is configured in `frontend/`.
 
 The FastAPI upload limit is configurable through:
 
@@ -764,6 +844,27 @@ The actual configured limit may differ between environments.
 ### Download Dataset
 
 The FastAPI backend supports dataset downloading through its configured CSV download endpoint, where available.
+
+---
+
+## 🧪 Test Datasets
+
+The `tests/data/` folder contains example CSV files for testing the freeform capability.
+
+| File | Schema | What It Demonstrates |
+|---|---|---|
+| `test_asset_alt.csv` | `Asset ID, Asset, Centre, Status, Value (RM)` | Asset-style CSV with `T001` prefix IDs; expected total RM 9,500 |
+| `test_kaggle.csv` | `product, year, revenue_usd, region` | Arbitrary schema; North revenue = 420,000 USD |
+| `test_sales.csv` | `order_id, customer, country, product, quantity, price_usd, order_date` | Sales records with dates; Malaysia revenue = 14,100 USD |
+| `test_employees.csv` | `Employee ID, Name, Department, Role, Salary (RM), Joining Date` | Employee records; average Engineering salary = RM 8,566.67 |
+
+### How to Test
+
+1. Open the live application in Chrome.
+2. Upload one of the example CSV files through the interface.
+3. Ask a question about the uploaded rows.
+4. Use the RAG query mode where available to test Gemini-generated answers.
+5. Restore the canonical eight-row dataset by restarting the backend or uploading `data/assets.csv`.
 
 ---
 
@@ -866,7 +967,7 @@ RM 8,300.00
 
 ### 4. Test AI Answer Generation
 
-Submit a supported query while Groq is configured.
+Submit a supported query while Gemini is configured.
 
 The application should attempt to generate a contextual explanation based on retrieved records and deterministic results.
 
@@ -892,7 +993,7 @@ The system should identify that the question is outside the asset dataset's scop
 - View the asset records.
 - Upload a valid CSV file.
 - Confirm that the dataset updates.
-- Download the dataset.
+- Download the dataset where supported.
 
 ---
 
@@ -902,12 +1003,13 @@ Security is important when handling asset records and API credentials.
 
 ### Protect API Keys
 
-Never commit the following files:
+Never commit real API credentials or environment files.
+
+Keep the following patterns out of version control:
 
 ```text
 .env
 .env.*
-.env
 ```
 
 ### Recommended `.gitignore`
@@ -922,10 +1024,11 @@ __pycache__/
 # Environment variables and secrets
 .env
 .env.*
-.env
 
-# React + FastAPI
-.env
+# Frontend dependencies and builds
+node_modules/
+frontend/node_modules/
+frontend/dist/
 
 # Editor files
 .vscode/
@@ -952,29 +1055,54 @@ __pycache__/
 
 ## 🌐 Deployment
 
-ADiLE is deployed with the backend on **Render** and the frontend on **Vercel**, so it runs 24/7 without your local machine.
+ADiLE is deployed with the backend on **Render** and the frontend on **Vercel**.
 
 | Component | Host | URL |
 |---|---|---|
-| Frontend (React + Vite) | Vercel | https://a-di-le.vercel.app |
-| Backend (FastAPI + Gemini) | Render | https://adile-1.onrender.com |
+| Frontend (React + Vite) | Vercel | [https://a-di-le.vercel.app](https://a-di-le.vercel.app) |
+| Backend (FastAPI + Gemini) | Render | [https://adile-1.onrender.com](https://adile-1.onrender.com) |
 
-### Backend (Render)
-- Build Command: `pip install -r requirements.txt`
-- Start Command: `uvicorn api.main:app --host 0.0.0.0 --port $PORT`
-- Env vars: `GEMINI_API_KEY`, `FRONTEND_ORIGIN=https://a-di-le.vercel.app`
-- Python 3.12 via `.python-version`
+### Backend Deployment — Render
 
-### Frontend (Vercel)
-- Root Directory: `frontend`
-- Framework: Vite
-- Build: `npm run build`
-- Output: `dist`
-- Env: `VITE_API_BASE_URL=https://adile-1.onrender.com`
+**Build Command:**
 
-### Free-tier notes
-- Render free instances sleep after ~15 min idle (~50s cold start).
-- Uploaded CSVs are lost when the instance restarts (ephemeral filesystem).
+```bash
+pip install -r requirements.txt
+```
+
+**Start Command:**
+
+```bash
+uvicorn api.main:app --host 0.0.0.0 --port $PORT
+```
+
+**Environment Variables:**
+
+```text
+GEMINI_API_KEY=YOUR_GEMINI_API_KEY
+FRONTEND_ORIGIN=https://a-di-le.vercel.app
+```
+
+The Python version is configured through `.python-version` where used.
+
+### Frontend Deployment — Vercel
+
+| Setting | Value |
+|---|---|
+| Root Directory | `frontend` |
+| Framework | Vite |
+| Build Command | `npm run build` |
+| Output Directory | `dist` |
+| Environment Variable | `VITE_API_BASE_URL=https://adile-1.onrender.com` |
+
+### Free-Tier Notes
+
+- Render free instances may sleep after approximately 15 minutes of inactivity.
+- A sleeping instance may take time to respond to the first request after inactivity.
+- Uploaded CSV data stored on an ephemeral filesystem or in memory may be lost when the service restarts.
+- Use persistent storage for production data.
+
+---
 
 ## ⚠️ Limitations
 
@@ -986,7 +1114,9 @@ ADiLE is deployed with the backend on **Render** and the frontend on **Vercel**,
 | No authentication | No complete user identity or access-control system |
 | Limited entity vocabulary | Supported categories, centres, and statuses are predefined |
 | No warranty information | Warranty-related questions cannot be answered from the sample data |
-| External AI dependency | AI-generated explanations require an available LLM provider |
+| External AI dependency | AI-generated explanations require an available Gemini API service |
+| Freeform mode is session-only | Uploaded CSV data may remain in memory only until the backend restarts |
+| Fixed-schema table rendering | The frontend table is designed around the standard asset columns |
 | Prototype scope | Not designed as a complete enterprise asset-management platform |
 
 ---
@@ -1045,10 +1175,11 @@ This project demonstrates practical experience with:
 - Deterministic data processing.
 - Pandas data manipulation.
 - FastAPI REST API development.
-- React + FastAPI application development.
+- React 19 and Vite application development.
 - CSV processing and validation.
 - Automated testing with Pytest.
 - API integration and deployment concepts.
+- Frontend and backend integration.
 
 ---
 
@@ -1058,18 +1189,20 @@ This project demonstrates practical experience with:
 |---|---|
 | Project Name | ADiLE |
 | Full Name | AI-Powered Asset Query & Reporting |
-| Project Type | AI, NLP, RAG, and Asset Query Prototype |
+| Project Type | AI, NLP, RAG, and Asset Query Application |
 | Backend Language | Python |
-| Frontend Framework | React + FastAPI |
+| Frontend Framework | React 19 + Vite |
 | API Framework | FastAPI |
 | NLP | TF-IDF + Cosine Similarity |
 | Entity Extraction | Rule-based |
-| AI Integration | Groq |
+| AI Integration | Google Gemini |
 | LLM Model | `gemini-3.5-flash-lite` |
 | RAG | Retrieval-Augmented Generation |
 | Data Processing | Pandas |
-| Storage | CSV |
+| Storage | CSV and in-memory uploaded data |
 | Testing | Pytest |
+| Frontend Hosting | Vercel |
+| Backend Hosting | Render |
 | Scope | Educational proof of concept |
 
 ---
@@ -1081,9 +1214,9 @@ This project demonstrates practical experience with:
 Computer Science & Engineering  
 Software Development · Software Quality Assurance · AI & Cloud Technologies
 
-- GitHub: https://github.com/Atef123Ahabab
-- Project Repository: https://github.com/Atef123Ahabab/ADiLE
-- Live Application: https://a-di-le.vercel.app/
+- **GitHub:** [https://github.com/Atef123Ahabab](https://github.com/Atef123Ahabab)
+- **Project Repository:** [https://github.com/Atef123Ahabab/ADiLE](https://github.com/Atef123Ahabab/ADiLE)
+- **Live Application:** [https://a-di-le.vercel.app/](https://a-di-le.vercel.app/)
 
 ---
 
@@ -1094,48 +1227,3 @@ Software Development · Software Quality Assurance · AI & Cloud Technologies
 <p align="center">
   ⭐ If you find this project interesting, consider giving the repository a star!
 </p>
-
-
-## AI Approach
-
-ADiLE uses a two-path architecture:
-
-1. **Deterministic path (default, asset CSVs):**
-   - TF-IDF + cosine similarity classifies intent (`count`, `sum`, `list`, `unknown`)
-   - Extracts entities: centre, status, asset type, asset ID
-   - Computes the exact answer from the CSV — no AI involved in arithmetic
-   - Gemini (`gemini-3.5-flash-lite`) then produces a natural-language answer
-   - The answer is **verified** against the deterministic result — numbers must match, IDs must exist in the dataset
-
-2. **Freeform path (any uploaded CSV):**
-   - The user uploads any CSV via `POST /api/upload-csv`
-   - The dataset is stored in memory; no schema is enforced
-   - Questions route to Gemini with the CSV rows as context
-   - `rag_verified: true` for freeform responses (no deterministic result to verify against)
-
-The key is loaded from `.adile.secrets.toml` (ignored by git). No secrets are committed.
-
-## Limitations
-
-- **Warranty / unknown questions:** Gemini responds with `"Insufficient data."` — no invented answers
-- **Freeform mode is session-only:** uploading a CSV replaces the in-memory dataset until uvicorn restarts
-- **Table rendering is fixed-schema:** the frontend renders `Asset ID / Asset / Centre / Status / Value (RM)`; freeform CSVs with different columns answer questions but blank table cells
-- **Hosted on Render + Vercel:** the public URLs work 24/7 without your Mac; Render free tier sleeps after 15 minutes of inactivity.
-
-
-## Test Datasets
-
-The `tests/data/` folder contains example CSVs you can drag onto the UI to test the freeform capability:
-
-| File | Schema | What it demonstrates |
-|---|---|---|
-| `test_asset_alt.csv` | `Asset ID, Asset, Centre, Status, Value (RM)` | Asset-style CSV with `T001` prefix IDs → total RM 9,500 |
-| `test_kaggle.csv` | `product, year, revenue_usd, region` | Arbitrary schema → North revenue = 420,000 USD |
-| `test_sales.csv` | `order_id, customer, country, product, quantity, price_usd, order_date` | Sales records with dates → Malaysia revenue = 14,100 USD |
-| `test_employees.csv` | `Employee ID, Name, Department, Role, Salary (RM), Joining Date` | Employee records → avg Engineering salary = 8,566.67 RM |
-
-**How to test:**
-1. Open the live URL in Chrome
-2. Drag any of these files onto the UI dropzone
-3. Ask a question in `mode: rag` — Gemini will answer from the uploaded rows
-4. To restore the canonical 8-row dataset, restart uvicorn or upload `data/assets.csv`
