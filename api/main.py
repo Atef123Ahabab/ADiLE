@@ -47,7 +47,6 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
-
     title="ADiLE API",
     description="AI-Powered Asset Query & Reporting API",
     version="1.0.0",
@@ -62,6 +61,15 @@ async def strip_api_prefix(request, call_next):
     return await call_next(request)
 
 # CORS
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[FRONTEND_ORIGIN, "http://localhost:5173"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+
 @app.exception_handler(Exception)
 async def global_exception_handler(request, exc):
     """Global exception handler - return JSON errors only."""
