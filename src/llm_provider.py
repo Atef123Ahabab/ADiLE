@@ -11,7 +11,6 @@ import os
 import re
 from typing import Any
 
-
 def get_groq_key() -> str | None:
     try:
         secrets = getattr(st, "secrets", None)
@@ -23,14 +22,11 @@ def get_groq_key() -> str | None:
         pass
     return os.environ.get("GROQ_API_KEY")
 
-
 def provider() -> dict[str, Any]:
     return {"name": "groq", "available": bool(get_groq_key())}
 
-
 def _clean_json(raw: str) -> str:
     return re.sub(r"^```(?:json)?|```$", "", raw.strip(), flags=re.M).strip()
-
 
 def ask_json(prompt: str, schema_hint: str, timeout_s: float = 8.0
              ) -> tuple[dict[str, Any] | None, str]:
@@ -46,13 +42,12 @@ def ask_json(prompt: str, schema_hint: str, timeout_s: float = 8.0
         try:
             resp = client.chat.completions.create(
                 model=model,
-                temperature=0.0,
+                ,
                 response_format={"type": "json_object"},
                 messages=[
                     {"role": "system", "content": schema_hint},
                     {"role": "user", "content": prompt},
-                ],
-            )
+                ])
             raw = resp.choices[0].message.content or ""
             data = json.loads(_clean_json(raw))
             if isinstance(data, dict) and "intent" in data and "filters" in data:
@@ -60,7 +55,6 @@ def ask_json(prompt: str, schema_hint: str, timeout_s: float = 8.0
         except Exception:
             continue
     return None, "none"
-
 
 def ask_text(prompt: str, system_prompt: str | None = None,
              timeout_s: float = 10.0) -> tuple[str | None, str]:
@@ -79,9 +73,8 @@ def ask_text(prompt: str, system_prompt: str | None = None,
     try:
         resp = client.chat.completions.create(
             model="openai/gpt-oss-120b",
-            temperature=0.0,
-            messages=msgs,
-        )
+            ,
+            messages=msgs)
         text = (resp.choices[0].message.content or "").strip()
         return (text, "groq") if text else (None, "none")
     except Exception:

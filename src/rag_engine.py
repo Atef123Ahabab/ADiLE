@@ -22,8 +22,6 @@ RAG_MODEL = "gemini-3.5-flash-lite"
 # Simple in-memory cache for large dataset vectorization
 _VECTORIZER_CACHE: dict[str, tuple[TfidfVectorizer, Any]] = {}
 
-
-
 def _gemini_generate_text(prompt: str):
     """Call Gemini via google-genai. Returns None if key missing or call fails."""
     import os as _os
@@ -35,8 +33,7 @@ def _gemini_generate_text(prompt: str):
         client = genai.Client(api_key=key)
         resp = client.models.generate_content(
             model="gemini-3.5-flash-lite",
-            contents=prompt,
-        )
+            contents=prompt)
         text = getattr(resp, "text", None)
         if isinstance(text, str) and text.strip():
             return text.strip()
@@ -54,7 +51,6 @@ def _get_dataframe_hash(df: pd.DataFrame) -> str:
         sample = f"{df.iloc[0].to_dict()}-{df.iloc[-1].to_dict()}"
         hasher.update(sample.encode("utf-8"))
     return hasher.hexdigest()
-
 
 def retrieve_top_k(question: str, df: pd.DataFrame, k: int = 8) -> pd.DataFrame:
     """Retrieve top-k relevant asset rows using TF-IDF cosine similarity."""
@@ -83,8 +79,7 @@ def retrieve_top_k(question: str, df: pd.DataFrame, k: int = 8) -> pd.DataFrame:
             lowercase=True,
             ngram_range=(1, 2),
             sublinear_tf=True,
-            strip_accents="unicode",
-        )
+            strip_accents="unicode")
         tfidf_matrix = vectorizer.fit_transform(row_texts)
         if use_cache:
             _VECTORIZER_CACHE[df_hash] = (vectorizer, tfidf_matrix)
@@ -110,7 +105,6 @@ def retrieve_top_k(question: str, df: pd.DataFrame, k: int = 8) -> pd.DataFrame:
 
     return top_rows
 
-
 def _extract_amounts(text: str) -> list[int]:
     """Extract RM or numeric amounts from generated text."""
     # Matches RM 3,000 or 3000
@@ -126,7 +120,6 @@ def _extract_amounts(text: str) -> list[int]:
         except ValueError:
             continue
     return amounts
-
 
 def rag_answer(question: str, df: pd.DataFrame, api_key: str | None, deterministic_fn=None) -> dict[str, Any]:
     """Execute RAG pipeline: retrieve -> generate -> verify."""
@@ -147,8 +140,7 @@ def rag_answer(question: str, df: pd.DataFrame, api_key: str | None, determinist
             "rag_source": "none",
             "rag_reason": "LLM provider unavailable or no records retrieved.",
             "retrieved_ids": retrieved["Asset ID"].tolist() if "Asset ID" in retrieved.columns else [],
-            "deterministic": det,
-        }
+            "deterministic": det}
 
     # Format retrieved rows into compact table representation
     table_lines = ["Asset ID | Asset | Centre | Status | Value (RM)"]
@@ -184,8 +176,7 @@ def rag_answer(question: str, df: pd.DataFrame, api_key: str | None, determinist
             "rag_source": "none",
             "rag_reason": f"Generation unavailable (source={rag_src})",
             "retrieved_ids": retrieved["Asset ID"].tolist() if "Asset ID" in retrieved.columns else [],
-            "deterministic": det,
-        }
+            "deterministic": det}
 
     # Verification Step
     retrieved_ids = retrieved["Asset ID"].tolist() if "Asset ID" in retrieved.columns else []
@@ -201,8 +192,7 @@ def rag_answer(question: str, df: pd.DataFrame, api_key: str | None, determinist
                 "rag_source": rag_src,
                 "rag_reason": f"Hallucination check failed: Mentioned asset ID {aid} was not in retrieved set.",
                 "retrieved_ids": retrieved_ids,
-                "deterministic": det,
-            }
+                "deterministic": det}
 
     # Check 2: Numeric/Amount verification
     extracted_amounts = _extract_amounts(gen_text)
@@ -234,5 +224,4 @@ def rag_answer(question: str, df: pd.DataFrame, api_key: str | None, determinist
         "rag_source": rag_src,
         "rag_reason": None,
         "retrieved_ids": retrieved_ids,
-        "deterministic": det,
-    }
+        "deterministic": det}
