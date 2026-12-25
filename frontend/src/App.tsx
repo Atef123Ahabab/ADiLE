@@ -81,7 +81,7 @@ export default function App() {
               const r = await fetch(`${API_BASE}/upload-csv`, { method: 'DELETE' });
               const j = await r.json();
               console.log('cleared:', j);
-              setHasUploaded(false); window.location.reload();
+              setHasUploaded(false); setShowTable(false); window.location.reload();
             } catch (e) {
               console.error('Clear failed', e);
             }
@@ -91,13 +91,13 @@ export default function App() {
           Clear uploaded CSV
         </button>
 
-          <button onClick={() => setShowTable((v) => !v)} className="text-slate-400 hover:text-slate-200">
+          <button onClick={() => setShowTable((v) => { const n = !v; if (n) setHasUploaded(true); return n; })} className="text-slate-400 hover:text-slate-200">
             {showTable ? 'Hide asset table' : 'Show asset table'}
           </button>
         </div>
 
-        {showUpload && <CsvUpload onUploaded={() => setShowTable(true)} />}
-        {hasUploaded && showAssetTable && <AssetTable />}
+        {showUpload && <CsvUpload onUploaded={() => setHasUploaded(true)} />}
+        {hasUploaded && <AssetTable />}
         {err && <ErrorState message={err} />}
 
         <ChatHistory />
