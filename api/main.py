@@ -1,3 +1,4 @@
+import re
 import pandas as pd
 """FastAPI application for ADiLE."""
 
@@ -134,33 +135,23 @@ async def rag_ask_question(request: RagAskRequest):
         has_asset_schema = asset_cols.issubset(set(df.columns))
 
         if has_asset_schema:
-            # Check if question mentions extra columns beyond the standard 5
-            extra_col_words = {
-                "supplier": ["supplier", "supplied", "vendor"],
-                "purchase date": ["purchase", "purchased", "bought", "purchase date"],
-                "warranty": ["warranty"],
-                "serial": ["serial", "sn"],
-                "depreciation": ["depreciation", "depreciate"],
-                "category": ["category", "categories"],
-                "notes": ["note", "notes", "remark"],
-                "reasoning": [
-                    "highest", "lowest", "most", "least", "largest", "smallest",
-                    "average", "avg", "mean", "median",
-                    "top", "bottom", "first", "last", "max", "min",
-                    "group by", "grouped by", "per centre", "by centre", "per status", "by status",
-                    "after ", "before ", "since ", "until ", "during ", "in 20", "in 19",
-                    "not ", "except ", "excluding ", "without ",
-                    "compare", "comparison", "difference", "delta",
-                    "trend", "trends", "over time", "monthly", "yearly", "quarterly",
-                    "who ", "where ", "why ",
-                    "categorize", "classify", "summarize", "summary of",
-                ],
-            }
+            # Only take the freeform branch if:
+            #  (a) the CSV genuinely has columns beyond the canonical 5, OR
+            #  (b) the question explicitly names an extra-column concept
+            #      using whole-word matching (never substring, to avoid
+            #      "top " matching "laptop ", "sn" matching random words, etc.).
+            canonical = {"Asset ID", "Asset", "Centre", "Status", "Value (RM)"}
+            has_extra_columns = bool(set(df.columns) - canonical)
+
+            extra_col_patterns = [
+                r"\bsupplier\b", r"\bvendor\b", r"\bpurchase\b", r"\bbought\b",
+                r"\bwarranty\b", r"\bserial\b", r"\bdepreciat\w*\b",
+                r"\bnotes?\b", r"\bremarks?\b",
+            ]
             q_lower = request.question.lower()
-            use_freeform = any(
-                any(w in q_lower for w in words)
-                for words in extra_col_words.values()
-            )
+            mentions_extra = any(re.search(pat, q_lower) for pat in extra_col_patterns)
+
+            use_freeform = has_extra_columns or mentions_extra
 
             if use_freeform:
                 fb = asset_service._freeform_answer(request.question)
