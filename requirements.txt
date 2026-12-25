@@ -4,3 +4,4 @@ scikit-learn>=1.5,<2.0
 pytest>=8.0,<10.0
 google-generativeai>=0.8,<1.0
 groq>=0.11,<1.0
+fastapi>=0.115.0
