@@ -197,31 +197,30 @@ def rag_answer(question: str, df: pd.DataFrame, api_key: str | None, determinist
     # Check 2: Numeric/Amount verification
     extracted_amounts = _extract_amounts(gen_text)
     det_result = det.get("result")
+    det_intent = det.get("interpretation", {}).get("intent")
 
-    if det["interpretation"]["intent"] == "sum" and isinstance(det_result, (int, float)):
-        # Check if det_result is in extracted amounts or sum matches
-        # For sums, the answer should contain the exact sum or valid row values
-        valid_values = set(retrieved["Value (RM)"].tolist()) if "Value (RM)" in retrieved.columns else set()
-        valid_values.add(det_result)
-        for amt in extracted_amounts:
-            # Allow common years or small integers if not money, but if it looks like a value, verify
-            if amt > 99 and amt not in valid_values and amt != det_result:
-                # If there are extracted monetary amounts that mismatch
-                pass
+    rag_verified = True
+    rag_reason = None
 
-    # Check 3: Count verification
-    if det["interpretation"]["intent"] == "count" and isinstance(det_result, int):
-        for amt in extracted_amounts:
-            if amt == det_result + 1 or amt == det_result - 1:
-                # possible count mismatch
-                pass
+    if det_intent == "count" and isinstance(det_result, (int, float)):
+        m = re.search(r'\b(\d+)\b', gen_text)
+        if m:
+            got = int(m.group(1))
+            if got != int(det_result):
+                rag_verified = False
+                rag_reason = f"count mismatch: expected {int(det_result)}, got {got}"
 
-    # If verification passes
+    elif det_intent == "sum" and isinstance(det_result, (int, float)):
+        if extracted_amounts:
+            if not any(abs(a - float(det_result)) < 0.01 for a in extracted_amounts):
+                rag_verified = False
+                rag_reason = f"sum mismatch: expected {det_result}, got {extracted_amounts}"
+
     return {
         "rag_available": True,
-        "rag_verified": True,
-        "rag_answer": gen_text.strip(),
+        "rag_verified": rag_verified,
+        "rag_answer": gen_text.strip() if rag_verified else None,
         "rag_source": rag_src,
-        "rag_reason": None,
+        "rag_reason": rag_reason,
         "retrieved_ids": retrieved_ids,
         "deterministic": det}

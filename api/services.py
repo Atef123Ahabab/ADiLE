@@ -152,18 +152,25 @@ class AssetService:
             "filters": interpretation["filters"],
         }
 
+        # Compute deterministic answer FIRST so we can reuse its filters
+        try:
+            from src.nlp_engine import answer_question_ai as _det_fn
+            _det = _det_fn(question, df)
+            _filt = (_det.get("filters") or {}) if isinstance(_det, dict) else {}
+        except Exception:
+            _filt = {}
+
         # Apply deterministic entity filters BEFORE retrieving top-k rows
-        filt = (intent_result or {}).get("filters", {}) if isinstance(intent_result, dict) else {}
         pre = df
         try:
-            if filt.get("asset"):
-                pre = pre[pre["Asset"].astype(str).str.lower() == str(filt["asset"]).lower()]
-            if filt.get("centre"):
-                pre = pre[pre["Centre"].astype(str).str.lower() == str(filt["centre"]).lower()]
-            if filt.get("status"):
-                pre = pre[pre["Status"].astype(str).str.lower() == str(filt["status"]).lower()]
-            if filt.get("asset_id"):
-                pre = pre[pre["Asset ID"].astype(str).str.lower() == str(filt["asset_id"]).lower()]
+            if _filt.get("asset"):
+                pre = pre[pre["Asset"].astype(str).str.lower() == str(_filt["asset"]).lower()]
+            if _filt.get("centre"):
+                pre = pre[pre["Centre"].astype(str).str.lower() == str(_filt["centre"]).lower()]
+            if _filt.get("status"):
+                pre = pre[pre["Status"].astype(str).str.lower() == str(_filt["status"]).lower()]
+            if _filt.get("asset_id"):
+                pre = pre[pre["Asset ID"].astype(str).str.lower() == str(_filt["asset_id"]).lower()]
         except Exception:
             pre = df
         retrieved_df = retrieve_top_k(question, pre, k=k) if not pre.empty else pre
