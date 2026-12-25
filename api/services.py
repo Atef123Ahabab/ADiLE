@@ -152,7 +152,21 @@ class AssetService:
             "filters": interpretation["filters"],
         }
 
-        retrieved_df = retrieve_top_k(question, df, k=k)
+        # Apply deterministic entity filters BEFORE retrieving top-k rows
+        filt = (intent_result or {}).get("filters", {}) if isinstance(intent_result, dict) else {}
+        pre = df
+        try:
+            if filt.get("asset"):
+                pre = pre[pre["Asset"].astype(str).str.lower() == str(filt["asset"]).lower()]
+            if filt.get("centre"):
+                pre = pre[pre["Centre"].astype(str).str.lower() == str(filt["centre"]).lower()]
+            if filt.get("status"):
+                pre = pre[pre["Status"].astype(str).str.lower() == str(filt["status"]).lower()]
+            if filt.get("asset_id"):
+                pre = pre[pre["Asset ID"].astype(str).str.lower() == str(filt["asset_id"]).lower()]
+        except Exception:
+            pre = df
+        retrieved_df = retrieve_top_k(question, pre, k=k) if not pre.empty else pre
         retrieved_list = retrieved_df.to_dict(orient="records") if not retrieved_df.empty else []
 
         return {
