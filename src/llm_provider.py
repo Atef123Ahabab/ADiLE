@@ -42,7 +42,6 @@ def ask_json(prompt: str, schema_hint: str, timeout_s: float = 8.0
         try:
             resp = client.chat.completions.create(
                 model=model,
-                ,
                 response_format={"type": "json_object"},
                 messages=[
                     {"role": "system", "content": schema_hint},
@@ -73,7 +72,6 @@ def ask_text(prompt: str, system_prompt: str | None = None,
     try:
         resp = client.chat.completions.create(
             model="openai/gpt-oss-120b",
-            ,
             messages=msgs)
         text = (resp.choices[0].message.content or "").strip()
         return (text, "groq") if text else (None, "none")
