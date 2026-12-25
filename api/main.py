@@ -37,16 +37,6 @@ async def lifespan(app: FastAPI):
 
 
 app = FastAPI(
-app.add_middleware(
-    CORSMiddleware,
-    allow_origins=[
-        "https://a-di-le.vercel.app",
-        "http://localhost:5173",
-    ],
-    allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
-)
     title="ADiLE API",
     description="AI-Powered Asset Query & Reporting API",
     version="1.0.0",
