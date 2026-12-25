@@ -76,7 +76,7 @@ export default function App() {
 
         <button
           onClick={async () => {
-            if (!confirm('Remove the uploaded CSV and restore the canonical 8 rows?')) return;
+            if (!confirm('Remove the uploaded CSV and reset the dataset to empty?')) return;
             try {
               const r = await fetch(`${API_BASE}/upload-csv`, { method: 'DELETE' });
               const j = await r.json();
