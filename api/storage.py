@@ -20,7 +20,7 @@ ASSET_ID_PATTERN = r"^A\d{3}$"
 
 
 def get_data_file() -> Path:
-    """Return the active data file. Prefer uploaded.csv, else assets.csv."""
+    """Return the active data file. Prefer uploaded.csv, else big_assets.csv."""
     env_path = os.environ.get("ADILE_DATA_FILE")
     if env_path:
         return Path(env_path)

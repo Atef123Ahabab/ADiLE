@@ -22,7 +22,7 @@ class AssetService:
         env_path = os.environ.get("ADILE_DATA_FILE")
         if env_path:
             return str(env_path)
-        return str(Path(__file__).resolve().parent.parent / "data" / "assets.csv")
+        return str(Path(__file__).resolve().parent.parent / "data" / "big_assets.csv")
 
     def _get_df(self) -> pd.DataFrame:
         from .storage import get_data_file

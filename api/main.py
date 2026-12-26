@@ -226,8 +226,8 @@ async def upload_csv(file: UploadFile = File(...)):
     # Store in memory (freeform path)
     asset_service._set_freeform(df, file.filename or "")
 
-    # ALSO persist to data/assets.csv so /api/assets + the frontend table refresh
-        # Persist to data/assets.csv with absolute path + force cache refresh
+    # ALSO persist to data/big_assets.csv so /api/assets + the frontend table refresh
+        # Persist to data/big_assets.csv with absolute path + force cache refresh
     try:
         from pathlib import Path as _Path
         _root = _Path(__file__).resolve().parent.parent
@@ -257,7 +257,7 @@ async def upload_csv(file: UploadFile = File(...)):
 
 @app.delete("/upload-csv")
 async def delete_uploaded_csv():
-    """Remove the uploaded CSV and revert to canonical data/assets.csv."""
+    """Remove the uploaded CSV and revert to canonical data/big_assets.csv."""
     from pathlib import Path as _Path
     _root = _Path(__file__).resolve().parent.parent
     _uploaded = _root / "data" / "uploaded.csv"
@@ -294,7 +294,7 @@ async def delete_uploaded_csv():
 def download_assets_csv():
     import os
     from fastapi.responses import FileResponse
-    path = os.environ.get("ADILE_DATA_FILE", "data/assets.csv")
+    path = os.environ.get("ADILE_DATA_FILE", "data/big_assets.csv")
     return FileResponse(path, media_type="text/csv", filename="assets.csv")
 
 
