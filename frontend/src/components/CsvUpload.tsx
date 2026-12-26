@@ -7,7 +7,7 @@ import axios from 'axios'
 interface Props { onUploaded: () => void }
 
 export default function CsvUpload({ onUploaded }: Props) {
-  const [uploadKey, setUploadKey] = useState(0);
+  const [uploadKey, _setUploadKey] = useState(0);
 
   const onDrop = useCallback(async (files: File[]) => {
     const f = files[0]

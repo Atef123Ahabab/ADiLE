@@ -30,7 +30,7 @@ export default function AssetTable({ pageSize = 50 }: Props) {
   const [draft, setDraft] = useState<Partial<Asset>>({})
   const [saving, setSaving] = useState(false)
 
-  const load = async (p: number) => {
+  const load = async (p: number = 1) => {
     setLoading(true); setErr(null)
     try {
       const { data } = await axios.get(`${API_BASE}/assets`, { params: { page: p, page_size: pageSize } })

@@ -70,7 +70,13 @@ export default function App() {
             className="px-2 py-1 border border-slate-700 rounded hover:border-blue-500 text-slate-300">
             mode: <span className="font-mono">{mode}</span>
           </button>
-          <button onClick={() => { setHasUploaded(true); setShowUpload((v) => !v)} className="text-slate-400 hover:text-slate-200">
+          <button
+            onClick={() => {
+              setHasUploaded(true);
+              setShowUpload((v) => !v);
+            }}
+            className="text-slate-400 hover:text-slate-200"
+          >
             {showUpload ? 'Hide CSV upload' : 'Upload CSV'}
           </button>
 
