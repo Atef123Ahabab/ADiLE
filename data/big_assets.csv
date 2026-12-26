@@ -1,0 +1,601 @@
+Asset ID,Asset,Centre,Status,Value (RM)
+B0001,Desktop,Johor,Maintenance,3600
+B0002,Printer,Selangor,Available,9150
+B0003,Tablet,Kuala Lumpur,Retired,900
+B0004,Laptop,Kuala Lumpur,In use,3450
+B0005,Tablet,Pahang,Available,7650
+B0006,Printer,Kedah,Retired,3300
+B0007,Router,Pahang,Maintenance,10850
+B0008,Laptop,Selangor,Retired,4850
+B0009,Scanner,Selangor,In use,10250
+B0010,Monitor,Kuala Lumpur,Available,5350
+B0011,Desktop,Sarawak,Maintenance,8200
+B0012,Scanner,Johor,Retired,7350
+B0013,Desktop,Melaka,Available,7550
+B0014,Scanner,Pahang,Maintenance,7850
+B0015,Printer,Kuala Lumpur,Available,8950
+B0016,Printer,Sabah,Available,11400
+B0017,Printer,Kuala Lumpur,Retired,4050
+B0018,Router,Sarawak,In use,5200
+B0019,Monitor,Penang,Maintenance,9450
+B0020,Desktop,Pahang,In use,7300
+B0021,Printer,Selangor,Retired,5350
+B0022,Scanner,Kedah,In use,9250
+B0023,Monitor,Johor,In use,11000
+B0024,Laptop,Sarawak,Retired,3900
+B0025,Desktop,Penang,Maintenance,3200
+B0026,Router,Melaka,Retired,2300
+B0027,Scanner,Selangor,In use,10000
+B0028,Tablet,Kedah,Maintenance,10050
+B0029,Switch,Melaka,Retired,5100
+B0030,Printer,Selangor,Retired,1650
+B0031,Laptop,Kuala Lumpur,In use,8500
+B0032,Projector,Melaka,Available,5400
+B0033,Server,Pahang,Retired,7250
+B0034,Scanner,Kedah,Available,9200
+B0035,Desktop,Kedah,Maintenance,10300
+B0036,Monitor,Kuala Lumpur,Maintenance,6050
+B0037,Projector,Perak,Available,9700
+B0038,Scanner,Kedah,In use,6950
+B0039,Desktop,Sabah,In use,2450
+B0040,Monitor,Selangor,Available,8150
+B0041,Monitor,Perak,Available,1900
+B0042,Monitor,Sabah,In use,1200
+B0043,Printer,Pahang,Available,1550
+B0044,Router,Kuala Lumpur,In use,2100
+B0045,Router,Kedah,In use,3850
+B0046,Tablet,Pahang,Retired,3200
+B0047,Tablet,Penang,Maintenance,5600
+B0048,Monitor,Perak,Retired,2000
+B0049,Printer,Penang,Available,4800
+B0050,Laptop,Pahang,In use,8000
+B0051,Printer,Johor,Available,9550
+B0052,Laptop,Penang,Available,900
+B0053,Monitor,Kuala Lumpur,In use,4050
+B0054,Router,Penang,In use,9750
+B0055,Switch,Pahang,Retired,3600
+B0056,Router,Melaka,In use,1700
+B0057,Desktop,Melaka,Maintenance,5900
+B0058,Server,Perak,Available,9100
+B0059,Desktop,Johor,Retired,9800
+B0060,Monitor,Kuala Lumpur,In use,2950
+B0061,Printer,Kedah,Retired,2250
+B0062,Server,Selangor,Maintenance,6400
+B0063,Printer,Kuala Lumpur,Retired,10800
+B0064,Tablet,Kuala Lumpur,Available,8800
+B0065,Tablet,Johor,Available,10100
+B0066,Printer,Selangor,Retired,6700
+B0067,Router,Penang,Retired,1250
+B0068,Projector,Melaka,Available,5450
+B0069,Scanner,Perak,Maintenance,5900
+B0070,Tablet,Perak,In use,2900
+B0071,Scanner,Penang,Available,7900
+B0072,Tablet,Johor,Maintenance,1200
+B0073,Laptop,Pahang,Retired,6900
+B0074,Tablet,Selangor,Available,7000
+B0075,Desktop,Selangor,Available,8100
+B0076,Desktop,Penang,Retired,2000
+B0077,Switch,Penang,Available,8400
+B0078,Desktop,Melaka,Maintenance,3800
+B0079,Printer,Sarawak,In use,3850
+B0080,Server,Selangor,Maintenance,6350
+B0081,Monitor,Kuala Lumpur,Available,6350
+B0082,Switch,Pahang,Available,1400
+B0083,Tablet,Penang,Maintenance,2150
+B0084,Monitor,Kuala Lumpur,In use,5200
+B0085,Scanner,Selangor,Retired,11150
+B0086,Tablet,Sabah,Available,9000
+B0087,Tablet,Sabah,Available,11700
+B0088,Projector,Sabah,Available,11850
+B0089,Desktop,Kedah,In use,3950
+B0090,Scanner,Pahang,In use,9650
+B0091,Monitor,Penang,Maintenance,6950
+B0092,Router,Sabah,Available,1650
+B0093,Server,Sabah,Available,500
+B0094,Monitor,Selangor,Maintenance,2550
+B0095,Router,Kedah,Retired,7650
+B0096,Laptop,Kuala Lumpur,Available,11800
+B0097,Projector,Kedah,Available,11150
+B0098,Monitor,Pahang,In use,6000
+B0099,Projector,Johor,Maintenance,5150
+B0100,Laptop,Sarawak,In use,9200
+B0101,Printer,Kuala Lumpur,Maintenance,10450
+B0102,Tablet,Melaka,In use,3500
+B0103,Projector,Selangor,Retired,800
+B0104,Projector,Sarawak,Retired,10750
+B0105,Printer,Sabah,In use,10550
+B0106,Desktop,Melaka,Available,11450
+B0107,Router,Penang,In use,10950
+B0108,Router,Sarawak,Maintenance,11000
+B0109,Printer,Penang,Available,8900
+B0110,Printer,Melaka,Maintenance,4050
+B0111,Desktop,Sabah,Maintenance,8700
+B0112,Tablet,Melaka,Maintenance,850
+B0113,Desktop,Sabah,In use,7900
+B0114,Scanner,Johor,Available,8100
+B0115,Server,Sarawak,Maintenance,6050
+B0116,Switch,Kedah,Available,5400
+B0117,Switch,Penang,Maintenance,1050
+B0118,Server,Johor,In use,5150
+B0119,Server,Kuala Lumpur,Maintenance,8450
+B0120,Monitor,Kuala Lumpur,Maintenance,6950
+B0121,Scanner,Melaka,Maintenance,5650
+B0122,Scanner,Kedah,In use,2950
+B0123,Server,Melaka,In use,8350
+B0124,Switch,Sabah,Retired,7500
+B0125,Laptop,Sabah,Maintenance,3150
+B0126,Server,Pahang,Maintenance,6450
+B0127,Router,Perak,In use,7000
+B0128,Router,Selangor,Available,4100
+B0129,Tablet,Pahang,Maintenance,1650
+B0130,Printer,Sabah,In use,10800
+B0131,Printer,Selangor,Available,1050
+B0132,Printer,Perak,Available,6300
+B0133,Server,Pahang,In use,9650
+B0134,Server,Perak,Retired,3600
+B0135,Projector,Johor,Available,10450
+B0136,Server,Penang,In use,10750
+B0137,Tablet,Perak,Available,7600
+B0138,Printer,Kuala Lumpur,Retired,2200
+B0139,Router,Kedah,Maintenance,10150
+B0140,Router,Pahang,Retired,11100
+B0141,Tablet,Perak,In use,10000
+B0142,Router,Perak,Maintenance,10100
+B0143,Printer,Sabah,Retired,8500
+B0144,Printer,Sabah,Retired,1450
+B0145,Scanner,Penang,Maintenance,4750
+B0146,Monitor,Kedah,Available,2250
+B0147,Projector,Penang,Retired,9350
+B0148,Projector,Penang,Available,5800
+B0149,Server,Sarawak,Retired,5800
+B0150,Laptop,Penang,Retired,5450
+B0151,Switch,Johor,Retired,6600
+B0152,Laptop,Sarawak,Maintenance,10100
+B0153,Server,Melaka,In use,6700
+B0154,Printer,Sabah,Retired,6700
+B0155,Laptop,Melaka,Maintenance,9050
+B0156,Server,Selangor,Retired,2100
+B0157,Switch,Kedah,Available,5500
+B0158,Switch,Pahang,Available,1550
+B0159,Server,Selangor,Retired,2800
+B0160,Laptop,Sabah,Retired,4650
+B0161,Printer,Perak,Maintenance,4800
+B0162,Server,Sabah,Retired,3700
+B0163,Desktop,Perak,Available,10050
+B0164,Tablet,Johor,Maintenance,3350
+B0165,Desktop,Johor,Available,3650
+B0166,Printer,Johor,In use,3550
+B0167,Projector,Perak,Available,7700
+B0168,Printer,Perak,Maintenance,10300
+B0169,Monitor,Selangor,Available,10450
+B0170,Projector,Sabah,Available,7900
+B0171,Laptop,Sabah,Retired,5550
+B0172,Printer,Kuala Lumpur,In use,1800
+B0173,Scanner,Pahang,Available,10650
+B0174,Switch,Johor,Maintenance,7300
+B0175,Server,Sarawak,Available,6950
+B0176,Monitor,Johor,Retired,11000
+B0177,Router,Kuala Lumpur,Retired,5100
+B0178,Router,Selangor,Retired,2750
+B0179,Tablet,Sabah,Retired,6450
+B0180,Server,Pahang,Maintenance,4600
+B0181,Printer,Kuala Lumpur,Maintenance,11750
+B0182,Router,Penang,Retired,7750
+B0183,Switch,Melaka,Maintenance,850
+B0184,Router,Sarawak,In use,6700
+B0185,Printer,Sarawak,Maintenance,4850
+B0186,Scanner,Pahang,Maintenance,7600
+B0187,Laptop,Kedah,In use,1550
+B0188,Printer,Melaka,Retired,7600
+B0189,Printer,Perak,Retired,6200
+B0190,Laptop,Kuala Lumpur,Maintenance,3300
+B0191,Server,Penang,Maintenance,8950
+B0192,Switch,Sarawak,Retired,7550
+B0193,Tablet,Sarawak,Retired,10000
+B0194,Tablet,Sarawak,Maintenance,9450
+B0195,Router,Sabah,Maintenance,3700
+B0196,Printer,Kuala Lumpur,In use,4500
+B0197,Desktop,Kedah,In use,2950
+B0198,Printer,Perak,Maintenance,9750
+B0199,Switch,Kedah,Maintenance,1750
+B0200,Printer,Sabah,In use,5100
+B0201,Projector,Sabah,Available,9550
+B0202,Tablet,Selangor,Maintenance,1050
+B0203,Laptop,Kedah,Maintenance,9400
+B0204,Projector,Perak,Available,11650
+B0205,Laptop,Pahang,Maintenance,6500
+B0206,Router,Perak,Maintenance,2850
+B0207,Laptop,Sabah,Retired,1950
+B0208,Desktop,Melaka,Retired,1400
+B0209,Switch,Johor,In use,2400
+B0210,Switch,Sabah,Available,3650
+B0211,Desktop,Kedah,Retired,8250
+B0212,Switch,Pahang,In use,10400
+B0213,Tablet,Melaka,Retired,6150
+B0214,Scanner,Pahang,Retired,4400
+B0215,Switch,Pahang,Available,8300
+B0216,Desktop,Penang,In use,3850
+B0217,Desktop,Selangor,In use,2700
+B0218,Tablet,Kuala Lumpur,In use,500
+B0219,Server,Perak,Retired,4200
+B0220,Laptop,Penang,Maintenance,9500
+B0221,Scanner,Perak,Available,9250
+B0222,Printer,Sabah,In use,5900
+B0223,Desktop,Kedah,In use,8750
+B0224,Projector,Sabah,In use,1400
+B0225,Laptop,Selangor,Maintenance,8100
+B0226,Switch,Sabah,Retired,2050
+B0227,Router,Sabah,Retired,3950
+B0228,Tablet,Kedah,Retired,6100
+B0229,Desktop,Pahang,Available,11850
+B0230,Server,Sarawak,Maintenance,800
+B0231,Desktop,Penang,Available,10250
+B0232,Scanner,Pahang,Available,10250
+B0233,Projector,Perak,Retired,4050
+B0234,Projector,Pahang,Retired,8600
+B0235,Router,Kuala Lumpur,Retired,4950
+B0236,Server,Sarawak,Maintenance,9050
+B0237,Desktop,Selangor,Maintenance,5750
+B0238,Router,Sabah,Retired,10900
+B0239,Tablet,Johor,Retired,1600
+B0240,Monitor,Sabah,Maintenance,1950
+B0241,Server,Kedah,Available,8900
+B0242,Tablet,Perak,Retired,1150
+B0243,Printer,Kedah,Maintenance,8450
+B0244,Router,Perak,Available,3100
+B0245,Scanner,Kedah,In use,4150
+B0246,Router,Perak,Available,850
+B0247,Switch,Penang,In use,4450
+B0248,Tablet,Johor,Retired,1650
+B0249,Printer,Kuala Lumpur,Retired,2000
+B0250,Projector,Perak,Maintenance,7000
+B0251,Scanner,Melaka,Retired,6500
+B0252,Printer,Perak,In use,5400
+B0253,Printer,Pahang,In use,11550
+B0254,Desktop,Sabah,Retired,4850
+B0255,Tablet,Sabah,Available,4100
+B0256,Scanner,Pahang,Retired,11550
+B0257,Projector,Perak,Retired,4900
+B0258,Monitor,Kedah,Retired,6300
+B0259,Monitor,Penang,In use,7800
+B0260,Server,Penang,Retired,1050
+B0261,Monitor,Perak,Retired,5400
+B0262,Projector,Perak,Available,2100
+B0263,Tablet,Pahang,Maintenance,11600
+B0264,Desktop,Perak,Available,7200
+B0265,Router,Johor,In use,5700
+B0266,Projector,Kuala Lumpur,Retired,10500
+B0267,Scanner,Sarawak,Retired,8800
+B0268,Desktop,Sarawak,Retired,4550
+B0269,Router,Kedah,Available,8400
+B0270,Desktop,Penang,Maintenance,3400
+B0271,Desktop,Melaka,Available,10200
+B0272,Desktop,Perak,In use,9350
+B0273,Scanner,Johor,Available,4650
+B0274,Laptop,Sabah,Maintenance,5250
+B0275,Server,Selangor,In use,7250
+B0276,Server,Pahang,In use,2650
+B0277,Projector,Kuala Lumpur,Retired,8400
+B0278,Printer,Perak,In use,3450
+B0279,Router,Sabah,Retired,3750
+B0280,Laptop,Perak,Maintenance,9150
+B0281,Tablet,Selangor,Available,6150
+B0282,Monitor,Pahang,Maintenance,8650
+B0283,Server,Sabah,Retired,11300
+B0284,Scanner,Penang,Retired,11400
+B0285,Router,Kuala Lumpur,In use,5350
+B0286,Switch,Sarawak,Maintenance,9450
+B0287,Scanner,Johor,Retired,4000
+B0288,Laptop,Pahang,Available,8250
+B0289,Router,Sabah,In use,8250
+B0290,Monitor,Penang,In use,8400
+B0291,Scanner,Selangor,Available,8500
+B0292,Laptop,Sabah,Retired,900
+B0293,Switch,Sarawak,In use,1650
+B0294,Scanner,Sarawak,Retired,2700
+B0295,Printer,Selangor,Maintenance,7250
+B0296,Tablet,Sabah,In use,3750
+B0297,Router,Sabah,Maintenance,10750
+B0298,Desktop,Perak,Available,2300
+B0299,Printer,Melaka,Maintenance,1650
+B0300,Server,Johor,Maintenance,7350
+B0301,Desktop,Perak,Maintenance,9100
+B0302,Scanner,Pahang,Retired,11000
+B0303,Monitor,Kuala Lumpur,In use,6500
+B0304,Laptop,Pahang,Maintenance,8300
+B0305,Printer,Kuala Lumpur,Retired,9450
+B0306,Scanner,Melaka,Available,2250
+B0307,Laptop,Johor,Maintenance,6800
+B0308,Desktop,Kuala Lumpur,In use,11850
+B0309,Tablet,Selangor,Retired,6300
+B0310,Monitor,Kedah,Retired,8000
+B0311,Projector,Melaka,Available,11150
+B0312,Router,Pahang,Retired,4050
+B0313,Laptop,Sarawak,In use,6150
+B0314,Router,Penang,Maintenance,1750
+B0315,Monitor,Kedah,Maintenance,1250
+B0316,Server,Sabah,In use,2050
+B0317,Router,Kuala Lumpur,In use,8700
+B0318,Switch,Johor,Available,10550
+B0319,Monitor,Penang,In use,10550
+B0320,Switch,Penang,Available,11100
+B0321,Tablet,Penang,In use,10900
+B0322,Printer,Sarawak,In use,10550
+B0323,Switch,Johor,Maintenance,11450
+B0324,Projector,Selangor,Maintenance,10700
+B0325,Projector,Kuala Lumpur,Available,2150
+B0326,Laptop,Sarawak,In use,8000
+B0327,Monitor,Johor,In use,3850
+B0328,Laptop,Selangor,Retired,7200
+B0329,Desktop,Kuala Lumpur,Retired,6200
+B0330,Monitor,Kedah,Available,6250
+B0331,Tablet,Penang,Available,9800
+B0332,Tablet,Sabah,Retired,8700
+B0333,Laptop,Johor,Retired,11300
+B0334,Server,Melaka,Available,6750
+B0335,Router,Kuala Lumpur,Available,4600
+B0336,Switch,Selangor,Available,2100
+B0337,Scanner,Pahang,Maintenance,5350
+B0338,Switch,Kedah,Maintenance,6300
+B0339,Tablet,Pahang,Retired,1750
+B0340,Desktop,Kedah,In use,6000
+B0341,Router,Penang,Retired,4800
+B0342,Router,Melaka,Retired,9800
+B0343,Desktop,Sarawak,Retired,4500
+B0344,Scanner,Sarawak,In use,9250
+B0345,Router,Kuala Lumpur,Available,11100
+B0346,Desktop,Kuala Lumpur,Retired,1700
+B0347,Monitor,Selangor,Available,8000
+B0348,Tablet,Kedah,Maintenance,9050
+B0349,Desktop,Melaka,Maintenance,11650
+B0350,Server,Johor,Maintenance,8150
+B0351,Scanner,Sarawak,Available,7850
+B0352,Tablet,Penang,In use,8900
+B0353,Router,Penang,Available,4950
+B0354,Tablet,Sarawak,Available,10250
+B0355,Scanner,Pahang,In use,10800
+B0356,Server,Kedah,Available,8250
+B0357,Scanner,Johor,In use,3950
+B0358,Scanner,Sarawak,Maintenance,550
+B0359,Projector,Selangor,Retired,1350
+B0360,Projector,Johor,Available,10050
+B0361,Tablet,Penang,Retired,5850
+B0362,Router,Sarawak,In use,5200
+B0363,Scanner,Sarawak,Available,11800
+B0364,Laptop,Selangor,In use,10150
+B0365,Switch,Johor,Available,3950
+B0366,Router,Melaka,Retired,8250
+B0367,Router,Melaka,Maintenance,3250
+B0368,Tablet,Kuala Lumpur,Maintenance,6000
+B0369,Desktop,Sabah,Retired,7200
+B0370,Scanner,Johor,In use,5550
+B0371,Switch,Johor,Available,3100
+B0372,Scanner,Penang,In use,10250
+B0373,Scanner,Sabah,Maintenance,2000
+B0374,Laptop,Perak,Retired,2700
+B0375,Projector,Melaka,In use,6900
+B0376,Tablet,Sarawak,Available,5550
+B0377,Laptop,Melaka,Available,6350
+B0378,Desktop,Sarawak,Retired,7800
+B0379,Server,Melaka,Maintenance,1950
+B0380,Server,Johor,Maintenance,2650
+B0381,Switch,Perak,Maintenance,1600
+B0382,Server,Kuala Lumpur,In use,6050
+B0383,Switch,Melaka,Available,5550
+B0384,Scanner,Sarawak,In use,4750
+B0385,Projector,Kuala Lumpur,Available,7250
+B0386,Tablet,Penang,Maintenance,4950
+B0387,Projector,Penang,Available,2350
+B0388,Scanner,Penang,In use,8200
+B0389,Projector,Kuala Lumpur,In use,10350
+B0390,Router,Perak,Retired,9200
+B0391,Switch,Pahang,Maintenance,11550
+B0392,Monitor,Selangor,Retired,1350
+B0393,Router,Perak,Maintenance,10650
+B0394,Scanner,Pahang,Available,5000
+B0395,Tablet,Kuala Lumpur,Maintenance,6400
+B0396,Router,Johor,Available,5200
+B0397,Scanner,Kuala Lumpur,Available,8350
+B0398,Switch,Kedah,Retired,6400
+B0399,Switch,Kedah,Available,6250
+B0400,Switch,Penang,Maintenance,8200
+B0401,Router,Kedah,In use,1250
+B0402,Router,Kuala Lumpur,Maintenance,9600
+B0403,Desktop,Kedah,In use,1000
+B0404,Printer,Perak,Retired,7200
+B0405,Tablet,Pahang,In use,5150
+B0406,Monitor,Sabah,Retired,5700
+B0407,Monitor,Pahang,Available,10600
+B0408,Monitor,Kuala Lumpur,Maintenance,1700
+B0409,Tablet,Melaka,Maintenance,3700
+B0410,Switch,Selangor,Maintenance,1500
+B0411,Switch,Selangor,Maintenance,4450
+B0412,Server,Selangor,Available,4450
+B0413,Tablet,Melaka,Maintenance,10900
+B0414,Projector,Kedah,Available,8750
+B0415,Server,Kedah,Maintenance,700
+B0416,Monitor,Sabah,In use,3200
+B0417,Monitor,Perak,In use,3350
+B0418,Projector,Selangor,Available,4250
+B0419,Desktop,Kedah,Available,8950
+B0420,Monitor,Pahang,In use,8100
+B0421,Server,Selangor,In use,2800
+B0422,Switch,Selangor,Retired,1050
+B0423,Server,Sarawak,In use,6150
+B0424,Switch,Sabah,Retired,3450
+B0425,Tablet,Penang,Maintenance,10850
+B0426,Router,Penang,Maintenance,9150
+B0427,Switch,Perak,Retired,10300
+B0428,Scanner,Melaka,Retired,2550
+B0429,Printer,Pahang,In use,11650
+B0430,Scanner,Johor,Retired,11650
+B0431,Monitor,Kedah,Available,9600
+B0432,Tablet,Kuala Lumpur,Maintenance,1550
+B0433,Projector,Sabah,Retired,7050
+B0434,Projector,Melaka,Available,3300
+B0435,Router,Sarawak,Available,5800
+B0436,Laptop,Melaka,Maintenance,3500
+B0437,Server,Kuala Lumpur,Maintenance,3350
+B0438,Laptop,Sarawak,Available,11200
+B0439,Monitor,Selangor,In use,950
+B0440,Scanner,Perak,In use,10200
+B0441,Router,Perak,Available,1500
+B0442,Laptop,Sabah,In use,11150
+B0443,Projector,Kedah,Retired,1900
+B0444,Scanner,Penang,Maintenance,2050
+B0445,Laptop,Penang,Retired,8650
+B0446,Switch,Perak,Available,1900
+B0447,Router,Pahang,Available,8550
+B0448,Tablet,Pahang,In use,9650
+B0449,Projector,Sabah,Retired,500
+B0450,Switch,Sarawak,In use,7800
+B0451,Server,Selangor,Available,7200
+B0452,Monitor,Kuala Lumpur,Available,5450
+B0453,Router,Johor,Retired,5250
+B0454,Scanner,Johor,Maintenance,10550
+B0455,Desktop,Sarawak,In use,9850
+B0456,Desktop,Pahang,Maintenance,2200
+B0457,Laptop,Sarawak,Maintenance,10900
+B0458,Projector,Perak,Retired,8550
+B0459,Projector,Selangor,Available,9650
+B0460,Router,Johor,Maintenance,3050
+B0461,Laptop,Penang,Available,4500
+B0462,Scanner,Kedah,Retired,10900
+B0463,Tablet,Perak,Maintenance,950
+B0464,Printer,Sabah,Maintenance,11500
+B0465,Laptop,Sarawak,Maintenance,2050
+B0466,Monitor,Melaka,Retired,10000
+B0467,Router,Melaka,Maintenance,2850
+B0468,Router,Perak,Maintenance,10700
+B0469,Tablet,Sabah,Available,9800
+B0470,Server,Kuala Lumpur,Retired,8200
+B0471,Projector,Kedah,Maintenance,4600
+B0472,Desktop,Kuala Lumpur,Maintenance,8950
+B0473,Scanner,Sabah,Retired,8200
+B0474,Server,Selangor,Retired,4950
+B0475,Router,Johor,Maintenance,8350
+B0476,Server,Sabah,Available,1450
+B0477,Server,Sarawak,In use,850
+B0478,Projector,Pahang,Retired,900
+B0479,Projector,Kuala Lumpur,In use,10450
+B0480,Monitor,Sarawak,Retired,7750
+B0481,Laptop,Pahang,In use,9150
+B0482,Router,Sarawak,Maintenance,6150
+B0483,Desktop,Pahang,In use,7250
+B0484,Monitor,Melaka,Maintenance,8800
+B0485,Scanner,Penang,Available,800
+B0486,Projector,Perak,Retired,7650
+B0487,Desktop,Sabah,Maintenance,9500
+B0488,Router,Penang,Maintenance,9350
+B0489,Router,Penang,Available,2200
+B0490,Desktop,Perak,In use,9600
+B0491,Router,Kuala Lumpur,Maintenance,9000
+B0492,Monitor,Kuala Lumpur,Maintenance,11900
+B0493,Scanner,Selangor,In use,10650
+B0494,Monitor,Kedah,In use,2050
+B0495,Printer,Selangor,In use,10600
+B0496,Router,Johor,Maintenance,7550
+B0497,Switch,Sarawak,Retired,10750
+B0498,Tablet,Selangor,Available,1300
+B0499,Scanner,Melaka,Retired,7200
+B0500,Server,Melaka,Available,2100
+B0501,Monitor,Kuala Lumpur,Retired,6450
+B0502,Tablet,Sarawak,In use,11700
+B0503,Tablet,Pahang,In use,10300
+B0504,Projector,Melaka,Available,11100
+B0505,Desktop,Kedah,In use,4350
+B0506,Projector,Selangor,Maintenance,9550
+B0507,Printer,Sarawak,Maintenance,11300
+B0508,Desktop,Sabah,In use,8600
+B0509,Tablet,Sabah,In use,8500
+B0510,Scanner,Pahang,Available,6900
+B0511,Projector,Pahang,In use,2650
+B0512,Switch,Pahang,Maintenance,11250
+B0513,Switch,Johor,Available,1500
+B0514,Laptop,Pahang,Maintenance,8800
+B0515,Printer,Pahang,Retired,8400
+B0516,Laptop,Perak,Maintenance,8700
+B0517,Scanner,Perak,In use,10800
+B0518,Server,Sabah,Retired,1400
+B0519,Laptop,Selangor,Retired,5800
+B0520,Router,Perak,In use,4850
+B0521,Switch,Selangor,Maintenance,11500
+B0522,Monitor,Sarawak,Retired,2150
+B0523,Monitor,Kedah,Available,4550
+B0524,Printer,Perak,Available,3900
+B0525,Router,Penang,In use,1700
+B0526,Laptop,Sabah,Retired,11550
+B0527,Switch,Melaka,In use,11550
+B0528,Projector,Sarawak,Maintenance,2900
+B0529,Projector,Perak,Retired,6850
+B0530,Scanner,Perak,Available,1650
+B0531,Server,Kedah,Retired,3550
+B0532,Printer,Pahang,Maintenance,1100
+B0533,Laptop,Sabah,Retired,8100
+B0534,Router,Sabah,Available,11300
+B0535,Desktop,Melaka,In use,11750
+B0536,Scanner,Sarawak,Retired,5150
+B0537,Laptop,Melaka,Available,7750
+B0538,Tablet,Penang,Maintenance,7550
+B0539,Scanner,Kuala Lumpur,Retired,6950
+B0540,Router,Kedah,Maintenance,11050
+B0541,Switch,Pahang,Available,2100
+B0542,Desktop,Melaka,Maintenance,10650
+B0543,Monitor,Kedah,Maintenance,10150
+B0544,Projector,Penang,Retired,6900
+B0545,Laptop,Johor,Available,2250
+B0546,Monitor,Perak,Retired,2400
+B0547,Switch,Kedah,In use,4650
+B0548,Switch,Sarawak,In use,5500
+B0549,Switch,Sabah,Maintenance,6950
+B0550,Tablet,Kedah,Retired,9550
+B0551,Switch,Sabah,Retired,10900
+B0552,Laptop,Sarawak,Maintenance,9100
+B0553,Desktop,Melaka,Maintenance,10650
+B0554,Laptop,Pahang,Retired,3850
+B0555,Switch,Pahang,In use,9700
+B0556,Laptop,Pahang,Retired,2650
+B0557,Tablet,Pahang,Retired,2350
+B0558,Printer,Johor,Available,2900
+B0559,Laptop,Perak,Maintenance,5850
+B0560,Projector,Melaka,In use,5750
+B0561,Tablet,Pahang,Retired,11650
+B0562,Laptop,Selangor,In use,7650
+B0563,Monitor,Perak,Retired,4500
+B0564,Projector,Perak,Maintenance,7450
+B0565,Monitor,Sabah,Retired,2950
+B0566,Printer,Sabah,Maintenance,3350
+B0567,Scanner,Sabah,In use,9300
+B0568,Router,Sarawak,Retired,4950
+B0569,Tablet,Sabah,Maintenance,2050
+B0570,Switch,Kedah,Retired,11950
+B0571,Server,Sarawak,In use,4200
+B0572,Laptop,Sabah,Available,4900
+B0573,Router,Sabah,Retired,3200
+B0574,Printer,Kedah,Maintenance,7650
+B0575,Scanner,Selangor,Available,8350
+B0576,Switch,Penang,In use,1100
+B0577,Tablet,Penang,In use,1150
+B0578,Desktop,Melaka,Maintenance,9650
+B0579,Router,Kuala Lumpur,In use,550
+B0580,Tablet,Selangor,Retired,8850
+B0581,Router,Perak,In use,10150
+B0582,Scanner,Sarawak,Maintenance,8750
+B0583,Laptop,Kuala Lumpur,In use,7300
+B0584,Laptop,Selangor,Retired,11750
+B0585,Projector,Johor,Retired,10550
+B0586,Router,Selangor,Maintenance,11700
+B0587,Laptop,Johor,Maintenance,7750
+B0588,Switch,Kuala Lumpur,Maintenance,4100
+B0589,Router,Kedah,Retired,11850
+B0590,Projector,Kedah,Retired,3950
+B0591,Printer,Kuala Lumpur,Maintenance,2550
+B0592,Router,Sabah,In use,650
+B0593,Monitor,Sabah,In use,2700
+B0594,Switch,Melaka,Retired,7050
+B0595,Monitor,Kuala Lumpur,Retired,9050
+B0596,Desktop,Selangor,In use,6600
+B0597,Monitor,Penang,Available,3800
+B0598,Server,Penang,Retired,10100
+B0599,Scanner,Sarawak,Maintenance,7950
+B0600,Switch,Johor,Maintenance,8850
