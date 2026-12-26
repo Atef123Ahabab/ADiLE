@@ -295,7 +295,7 @@ def download_assets_csv():
     import os
     from fastapi.responses import FileResponse
     path = os.environ.get("ADILE_DATA_FILE", "data/big_assets.csv")
-    return FileResponse(path, media_type="text/csv", filename="assets.csv")
+    return FileResponse(path, media_type="text/csv", filename="big_assets.csv")
 
 
 # ---- Serve built React frontend (frontend/dist) ----
