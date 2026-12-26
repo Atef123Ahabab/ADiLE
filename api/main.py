@@ -216,10 +216,23 @@ async def rag_ask_question(request: RagAskRequest):
 async def upload_csv(file: UploadFile = File(...)):
     import io, pandas as pd
     raw = await file.read()
+
+    max_mb = max_upload_mb()
+    if max_mb <= 0 or len(raw) > max_mb * 1024 * 1024:
+        raise HTTPException(status_code=400, detail="CSV exceeds the upload size limit")
+
     try:
         df = pd.read_csv(io.BytesIO(raw))
     except Exception as e:
         raise HTTPException(status_code=400, detail=f"Could not parse CSV: {e}")
+
+    required = {"Asset ID", "Asset", "Centre", "Status", "Value (RM)"}
+    if not required.issubset(set(df.columns)):
+        raise HTTPException(
+            status_code=400,
+            detail=f"CSV missing required columns: {sorted(required - set(df.columns))}",
+        )
+
     if df.empty:
         raise HTTPException(status_code=400, detail="CSV has no data rows")
 
