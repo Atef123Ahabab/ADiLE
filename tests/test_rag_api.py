@@ -29,6 +29,14 @@ def mock_assets_csv(tmp_path):
     yield f
     if "ADILE_DATA_FILE" in os.environ:
         del os.environ["ADILE_DATA_FILE"]
+    # teardown: remove any uploaded.csv created during tests
+    try:
+        from pathlib import Path as _P
+        up = _P("data/uploaded.csv")
+        if up.exists():
+            up.unlink()
+    except Exception:
+        pass
 
 
 def test_health_ok(mock_assets_csv):
