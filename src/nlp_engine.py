@@ -63,6 +63,12 @@ ASSET_ALIASES = {
     "projector": ["projector", "projectors"],
     "printer": ["printer", "printers"],
     "scanner": ["scanner", "scanners"],
+    "desktop": ["desktop", "desktops", "pc", "pcs"],
+    "tablet": ["tablet", "tablets"],
+    "router": ["router", "routers"],
+    "monitor": ["monitor", "monitors", "screen", "screens"],
+    "switch": ["switch", "switches"],
+    "server": ["server", "servers"],
 }
 
 CENTRES = {
@@ -70,6 +76,15 @@ CENTRES = {
     "kuala lumpur": "Kuala Lumpur",
     "kl": "Kuala Lumpur",
     "selangor": "Selangor",
+    "pahang": "Pahang",
+    "kedah": "Kedah",
+    "sarawak": "Sarawak",
+    "sabah": "Sabah",
+    "melaka": "Melaka",
+    "malacca": "Melaka",
+    "penang": "Penang",
+    "pulau pinang": "Penang",
+    "perak": "Perak",
 }
 
 STATUSES = {
@@ -79,6 +94,9 @@ STATUSES = {
     "maintenance": "Maintenance",
     "under maintenance": "Maintenance",
     "under repair": "Maintenance",
+    "retired": "Retired",
+    "retire": "Retired",
+    "decommissioned": "Retired",
 }
 
 
@@ -218,9 +236,9 @@ def interpret_question_ai(question: str) -> dict[str, Any]:
     plan, src = llm_ask_json(
         question,
         'Return ONLY JSON. Shape: {"intent": one of "count"|"sum"|"list"|"unknown", '
-        '"filters": {"asset": one of "Laptop"|"Projector"|"Printer"|"Scanner"|null, '
-        '"centre": one of "Johor"|"Kuala Lumpur"|"Selangor"|null, '
-        '"status": one of "Available"|"In use"|"Maintenance"|null, '
+        '"filters": {"asset": one of "Laptop"|"Projector"|"Printer"|"Scanner"|"Desktop"|"Tablet"|"Router"|"Monitor"|"Switch"|"Server"|null, '
+        '"centre": one of "Johor"|"Kuala Lumpur"|"Selangor"|"Pahang"|"Kedah"|"Sarawak"|"Sabah"|"Melaka"|"Penang"|"Perak"|null, '
+        '"status": one of "Available"|"In use"|"Maintenance"|"Retired"|null, '
         '"asset_id": "A###" or null}}. '
         'Use ONLY those exact values. No numbers. No extra keys. '
         'If nothing matches, intent "unknown".',
