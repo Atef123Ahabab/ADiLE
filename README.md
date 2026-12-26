@@ -468,7 +468,7 @@ VITE_API_BASE_URL=http://localhost:8000
 For production, use:
 
 ```env
-VITE_API_BASE_URL=https://adile-1.onrender.com
+VITE_API_BASE_URL=https://adile-isb3.onrender.com
 ```
 
 For local development, `.env` files can be used if the application is configured to load them.
@@ -1060,7 +1060,7 @@ ADiLE is deployed with the backend on **Render** and the frontend on **Vercel**.
 | Component | Host | URL |
 |---|---|---|
 | Frontend (React + Vite) | Vercel | [https://a-di-le.vercel.app](https://a-di-le.vercel.app) |
-| Backend (FastAPI + Gemini) | Render | [https://adile-1.onrender.com](https://adile-1.onrender.com) |
+| Backend (FastAPI + Gemini) | Render | [https://adile-isb3.onrender.com](https://adile-isb3.onrender.com) |
 
 ### Backend Deployment — Render
 
@@ -1093,7 +1093,7 @@ The Python version is configured through `.python-version` where used.
 | Framework | Vite |
 | Build Command | `npm run build` |
 | Output Directory | `dist` |
-| Environment Variable | `VITE_API_BASE_URL=https://adile-1.onrender.com` |
+| Environment Variable | `VITE_API_BASE_URL=https://adile-isb3.onrender.com` |
 
 ### Free-Tier Notes
 
