@@ -25,7 +25,8 @@ from .services import asset_service
 # Environment configuration
 def max_upload_mb() -> int:
     return int(os.environ.get("ADILE_MAX_UPLOAD_MB", "25"))
-FRONTEND_ORIGIN = os.environ.get("FRONTEND_ORIGIN", "http://localhost:5173")
+_raw_origin = os.environ.get("FRONTEND_ORIGIN", "http://localhost:5173")
+FRONTEND_ORIGIN = [o.strip() for o in _raw_origin.split(",") if o.strip()]
 
 
 @asynccontextmanager
@@ -55,7 +56,7 @@ async def strip_api_prefix(request, call_next):
 # CORS
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[FRONTEND_ORIGIN, "http://localhost:5173"],
+    allow_origins=list(dict.fromkeys(FRONTEND_ORIGIN + ["http://localhost:5173"])),
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
